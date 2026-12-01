@@ -1,5 +1,7 @@
 ﻿using LostbeltTraveler.Globals.Configs;
 using LostbeltTraveler.Items.Accessories;
+using LostbeltTraveler.Items.Useables;
+using LostbeltTraveler.Items.Weapons.Melee;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -62,6 +64,16 @@ namespace LostbeltTraveler.Globals.Instances.Items
         }
         public override void UpdateInventory(Item item, Player player)
         {
+            if (item.type == ItemID.EnchantedSword)
+                player.Lostbelt().enchantedSword = true;
+            if (item.type == ItemType<EnchantedSwordfish>())
+                player.Lostbelt().enchantedSwordfish = true;
+            if (item.type == ItemType<EnchantedReaverShark>())
+                player.Lostbelt().enchantedReaverShark = true;
+            if (item.type == ItemType<EnchantedSawtoothShark>())
+                player.Lostbelt().enchantedSawtooth = true;
+            if (item.type == ItemType<EnchantedRockfish>())
+                player.Lostbelt().enchantedRockfish = true;
             if (LostbeltConfigClient.Instance.DrawIcon && CanDrawGhost)
             {
                 //在UpdateInventory内更新帧图的绘制，因为tooltip的draw实际上只会执行一次
@@ -88,7 +100,5 @@ namespace LostbeltTraveler.Globals.Instances.Items
             }
             setTintIcon = false;
         }
-
     }
-
 }

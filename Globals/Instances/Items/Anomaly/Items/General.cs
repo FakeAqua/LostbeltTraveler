@@ -25,6 +25,10 @@ namespace LostbeltTraveler.Globals.Instances.Items.Anomaly.Items
                     break;
             }
         }
+        public override void UpdateInventory(Item item, Player player)
+        {
+            base.UpdateInventory(item, player);
+        }
         public override void UpdateAccessory(Item item, Player player, bool hideVisual)
         {
             if (item.type == ItemID.PocketMirror)

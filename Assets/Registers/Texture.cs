@@ -26,6 +26,7 @@ namespace LostbeltTraveler.Assets.Registers
         public static Tex2DWithPath Texture_FireBallPixel { get; set; }
         public static Tex2DWithPath Texture_ScreenMask { get; set; }
         public static Tex2DWithPath Texture_LiliesHoodTrail { get; set; }
+        public static Tex2DWithPath Texture_BladeAura { get; set; }
         public void LoadTexture()
         {
             Texture_BloomRing = new Tex2DWithPath($"{Path_General}{nameof(Texture_BloomRing)}");
@@ -50,6 +51,7 @@ namespace LostbeltTraveler.Assets.Registers
             Texture_FireBallPixel = new Tex2DWithPath($"{Path_General}{nameof(Texture_FireBallPixel)}");
             Texture_ScreenMask = new Tex2DWithPath($"{Path_General}{nameof(Texture_ScreenMask)}");
             Texture_LiliesHoodTrail = new Tex2DWithPath($"{Path_General}{nameof(Texture_LiliesHoodTrail)}");
+            Texture_BladeAura= new Tex2DWithPath($"{Path_General}{nameof(Texture_BladeAura)}");
 
         }
         public static void UnloadTexture()
@@ -76,6 +78,7 @@ namespace LostbeltTraveler.Assets.Registers
             Texture_FireBallPixel = null;
             Texture_ScreenMask = null;
             Texture_LiliesHoodTrail = null;
+            Texture_BladeAura = null;
         }
     }
 }

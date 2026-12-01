@@ -16,6 +16,8 @@ namespace LostbeltTraveler.Globals.Players
         public override void UpdateLifeRegen()
         {
             int totalRegen = 0;
+            if (frostHealing > 0)
+                totalRegen += frostHealing;
             if (wingsType == ItemID.AngelWings && wingsChargeType == ItemType<ChargeFeatherAngel>())
             {
                 totalRegen += ChargeFeatherAngel.LifeRegen;

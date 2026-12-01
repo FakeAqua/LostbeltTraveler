@@ -76,7 +76,8 @@ Typeless: {
 	FinalBarBalloonThunder.DisplayName: Final Bar Balloon Thunder
 	DesterrannachtCursedBullet.DisplayName: Desterrannacht Cursed Bullet
 	SupremeGemYoyoProjDiamond.DisplayName: Supreme Gem Yoyo Proj Diamond
-	AXCannonHeldProj.DisplayName: A X Cannon Held Proj
+	XCanonHeldProj.DisplayName: A X Cannon Held Proj
+	LostbeltStaffProj.DisplayName: Lostbelt Staff Proj
 }
 
 Executor: {
@@ -296,6 +297,14 @@ Executor: {
 	PrestigiousEnergyRifleThunder.DisplayName: Prestigious Energy Rifle Thunder
 	PrestigiousEnergyRifleBurstHeldProj.DisplayName: Prestigious Energy Rifle Burst Held Proj
 	OutlawSniperBulletExtra.DisplayName: Outlaw Sniper Bullet Extra
+	BloodMoonBlood.DisplayName: Blood Moon Blood
+	BloodMoonMachetHeldProj.DisplayName: Blood Moon Machet Held Proj
+	FrostbiteBlossomCaneFireball.DisplayName: Frostbite Blossom Cane Fireball
+	FrostbiteBlossomCaneHeldProj.DisplayName: Frostbite Blossom Cane Held Proj
+	FrostbiteBlossomCaneHeldSword.DisplayName: Frostbite Blossom Cane Held Sword
+	HellfireBlossomCaneFireball.DisplayName: Hellfire Blossom Cane Fireball
+	HellfireBlossomCaneHeldProj.DisplayName: Hellfire Blossom Cane Held Proj
+	HellfireBlossomCaneHeldSword.DisplayName: Hellfire Blossom Cane Held Sword
 }
 
 Ranged: {
@@ -336,9 +345,20 @@ Magic: {
 	LivingBoomerangMagicHeldProj.DisplayName: Living Boomerang Magic Held Proj
 	LivingBoomerangMagicPetal.DisplayName: Living Boomerang Magic Petal
 	LivingBoomerangMagicLeaf.DisplayName: Living Boomerang Magic Leaf
-	AXCannonFullCharge.DisplayName: A X Cannon Full Charge
-	AXCannonHalfCharge.DisplayName: A X Cannon Half Charge
-	AXCannonNoCharge.DisplayName: A X Cannon No Charge
+	XCanonFullCharge.DisplayName: A X Cannon Full Charge
+	XCanonHalfCharge.DisplayName: A X Cannon Half Charge
+	XCanonNoCharge.DisplayName: A X Cannon No Charge
+	CrystalPikeProj.DisplayName: Crystal Pike Proj
+	GhostKnifePhantom.DisplayName: Ghost Knife Phantom
+	GhostKnifeProj.DisplayName: Ghost Knife Proj
+	HypnagogiaStar.DisplayName: Sleeping Night Star
+	UndyingFlameFireball.DisplayName: Undying Flame Fireball
+	UndyingFlameHeldProj.DisplayName: Undying Flame Held Proj
+	AquaShowerHeldProj.DisplayName: Aqua Shower Held Proj
+	AquaShowerLiquid.DisplayName: Aqua Shower Liquid
+	LeafStormHeldProj.DisplayName: Leaf Storm Held Proj
+	LeafStormLeaf.DisplayName: Leaf Storm Leaf
+	UndyingFlameSpirit.DisplayName: Undying Flame Spirit
 }
 
 Melee: {
@@ -441,6 +461,17 @@ Melee: {
 	SupremeGemYoyoProjAmethystSmear.DisplayName: Supreme Gem Yoyo Proj Amethyst Smear
 	SupremeGemYoyoProjAmberMounted.DisplayName: Supreme Gem Yoyo Proj Amber Mounted
 	SupremeGemYoyoProjDiamond.DisplayName: Supreme Gem Yoyo Proj Diamond
+	PrismBladeCrystal.DisplayName: Prism Blade Crystal
+	PrismBladeHeldProj.DisplayName: Prism Blade Held Proj
+	HypnagogiaHeldProj.DisplayName: Sleeping Night Held Proj
+	SpookingAxeProj.DisplayName: Spooking Axe Proj
+	SpookingAxePumpkin.DisplayName: Spooking Axe Pumpkin
+	PrismBladeSpining.DisplayName: Prism Blade Spining
+	GlacialAnthemBullet.DisplayName: Glacial Anthem Bullet
+	GlacialAnthemProj.DisplayName: Glacial Anthem Proj
+	GlacialAnthemSnowflake.DisplayName: Glacial Anthem Snowflake
+	EnchantedSawtoothSharkHeldProj.DisplayName: Enchanted Sawtooth Shark Held Proj
+	VineMonumentHeldProj.DisplayName: Vine Monument Held Proj
 }
 
 Pets: {

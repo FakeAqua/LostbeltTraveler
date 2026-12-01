@@ -1,4 +1,5 @@
-﻿using LostbeltTraveler.Core.ParticleECS;
+﻿using LostbeltTraveler.Core.NetCode;
+using LostbeltTraveler.Core.ParticleECS;
 using LostbeltTraveler.Core.ScreenEffect;
 using LostbeltTraveler.Globals.Executor;
 using LostbeltTraveler.Globals.Graphics.Particles;

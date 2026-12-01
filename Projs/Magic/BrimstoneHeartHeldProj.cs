@@ -182,15 +182,9 @@ namespace LostbeltTraveler.Projs.Magic
             Vector2 origin = tex.Size() / 2;
             Vector2 realDrawPos = drawPos;
             SpriteEffects se = Projectile.spriteDirection == -1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
-            float t = (float)(Math.Sin(Main.timeForVisualEffects));
-            // ---- 心跳计算 ----
-            // 周期（帧），越小跳得越快
             const float beatCycle = 60f;
-            // 心跳时间相位
             float phase = Main.GlobalTimeWrappedHourly * 60f % beatCycle / beatCycle; // 0~1
-                                                                                      // 双拍强度：第一拍在 0.05 附近，第二拍在 0.25 附近
             float pulse = GetHeartbeatPulse(phase);
-            // 最大缩放增幅（例如 0.18 = 最多放大 18%）
             const float maxPulse = 0.25f;
             float beatScale = 1f + pulse * maxPulse;
             SB.FastDraw(tex, realDrawPos, Color.Crimson.ToAddColor(150) * .75f * pulse, rotation, origin, Projectile.scale * beatScale, se);
@@ -216,22 +210,18 @@ namespace LostbeltTraveler.Projs.Magic
             GD.DrawUserPrimitives(PrimitiveType.TriangleStrip, vertices.ToArray(), 0, vertices.Count - 2);
         }
 
-        // 心跳曲线：两次衰减的峰值（第一拍强，第二拍弱）
         static float GetHeartbeatPulse(float p)
         {
-            // 第一拍：中心在 0.05，宽度 0.08
             float p1 = Pulse(p, 0.05f, 0.08f);
-            // 第二拍：中心在 0.22，宽度 0.10，强度稍弱
             float p2 = Pulse(p, 0.22f, 0.10f) * 0.6f;
-            return MathHelper.Clamp(p1 + p2, 0f, 1f);
+            return Clamp(p1 + p2, 0f, 1f);
         }
 
-        // 在 [center-halfW, center+halfW] 内产生一个正弦脉冲，超出返回 0
         static float Pulse(float p, float center, float halfW)
         {
             float d = Math.Abs(p - center);
             if (d >= halfW) return 0f;
-            return (float)Math.Sin((1f - d / halfW) * MathHelper.PiOver2);
+            return (float)Math.Sin(a: (1f - (d / halfW)) * PiOver2);
         }
     }
 }

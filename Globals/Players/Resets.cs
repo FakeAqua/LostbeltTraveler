@@ -52,6 +52,11 @@ namespace LostbeltTraveler.Globals.Players
             celesitalShellEffect = false;
             cycleMadnessLevel = -1;
             spellBreakerLevel = 0;
+            enchantedReaverShark = false;
+            enchantedRockfish = false;
+            enchantedSawtooth = false;
+            enchantedSword = false;
+            enchantedSwordfish = false; 
             bloodThronCrown = false;
             terraRecipe = false;
             emblemVanguard = false;
@@ -59,7 +64,6 @@ namespace LostbeltTraveler.Globals.Players
             emblemFirearm = false;
             emblemGalaxy = false;
             combatSlot = false;
-            combatSlot2 = false;
             parryShieldType = -1;
             dotMultExtra = 0;
             dotMult = 0;
@@ -108,7 +112,6 @@ namespace LostbeltTraveler.Globals.Players
         {
             climaticHawstringLaserCounter *= (Player.HeldItem.type == ItemType<ClimaticHawstring>()).ToInt();
             creationHat = false;
-            LifeBalloonAcc = false;
             critDamageAll = 0;
             critDamageExecutor = 0;
             healingPotionMult = 1;
@@ -124,11 +127,9 @@ namespace LostbeltTraveler.Globals.Players
             flybackhandBuffTime = 0;
             flybackhandBuffTimeCurrent = 0;
             cycleMadnessCrit = 0;
-            LifeBalloonAcc = false;
             monkStaffHeal = false;
             galvanizedHandDashCD = 0;
             crimsonScytheAttackCounter = 0;
-            isExecutionStrikeTriggered = false;
             KnifeMarkIndex = -1;
             theGreatDipperBuff = false;
             bloodThornCrownHit = 0;

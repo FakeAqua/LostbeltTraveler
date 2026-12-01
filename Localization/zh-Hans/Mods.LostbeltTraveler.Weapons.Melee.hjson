@@ -234,6 +234,12 @@ EnchantedSwordfish: {
 		桑百颗够吗？
 		他的眼睛怎么散发着诡异的红光？
 		'''
+	BuffDescription:
+		'''
+		背包内同时拥有{0}时赋予
+		增加{1}的开采速度，{2}的防御力
+		手持{3}时，增强其总体数值
+		'''
 }
 
 EthrealSwordfish: {
@@ -407,4 +413,64 @@ SupremeGem: {
 OnyxYoyo: {
 	DisplayName: 玛瑙悠悠球
 	Tooltip: 玛瑙将粉碎敌人
+}
+
+PrismBlade: {
+	DisplayName: 光棱风暴
+	Tooltip:
+		'''
+		释放绚丽的水晶冲击
+		所有攻击对剩余{0}生命以上的敌人造成{2}伤害
+		真近战攻击剩余{1}生命以下的敌人时治疗你{3}生命
+		用于合成时可视作[i:Meowmere]喵刀
+		'''
+}
+
+Hypnagogia: {
+	DisplayName: 梦醒时分
+	Tooltip:
+		'''
+		召唤群星
+		用于合成时可视作[i:StarWrath]狂星之怒
+		'''
+	FlavorTooltips: 长夜漫漫终有时
+}
+
+SpookingAxe: {
+	DisplayName: 哀木王斧
+	Tooltip:
+		'''
+		投掷追踪的哀木南瓜斧
+		命中时召唤着魔南瓜
+		'''
+}
+
+GlacialAnthem: {
+	DisplayName: 寒霜礼赞
+	Tooltip:
+		'''
+		直接命中时生成多个雪花，一定时间后迸裂
+		所有的攻击命中时施加[ScarletDebuff/LostbeltTraveler/AbsoluteZeroBuff]
+		用于合成时可视作[i:NorthPole]北极
+		'''
+	BuffDescription:
+		'''
+		命中时给予自身
+		增益效果持续期间，再次命中时根据敌人承受
+		的减益伤害总量，为自己提供生命恢复加成
+		'''
+}
+
+VineMonument: {
+	DisplayName: 藤条纪念碑
+	Tooltip:
+		'''
+		非常巨大
+		用于合成时可视作[i:BladeofGrass]
+		'''
+}
+
+LeafStorm: {
+	// DisplayName: Leaf Storm
+	// Tooltip: ""
 }

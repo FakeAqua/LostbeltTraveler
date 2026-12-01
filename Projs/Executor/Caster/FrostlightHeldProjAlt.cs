@@ -1,4 +1,5 @@
-﻿using LostbeltTraveler.Core.ParticleECS;
+﻿using LostbeltTraveler.Core.NetCode;
+using LostbeltTraveler.Core.ParticleECS;
 using LostbeltTraveler.Globals.Executor;
 using LostbeltTraveler.Globals.Graphics.Particles;
 using LostbeltTraveler.Items.Weapons.Executor.Caster;

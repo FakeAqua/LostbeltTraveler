@@ -227,11 +227,19 @@ namespace LostbeltTraveler.Globals.Players.VanitySets
             if (accVanityID != -1 && isPausingGame)
                 UpdateVanityItem();
         }
+        public static List<string> HasBackHair =
+        [
+            "TairitsuItem",
+            "TendouKeiItem",
+            "TendouArisuItem",
+            "KajuItem"
+        ];
+
         public void UpdateVanityItem()
         {
             string name = LostbeltList.VanityItemDictionary[accVanityID];
             //怎么都是特殊情况。
-            if (name == nameof(TairitsuItem) || name == nameof(TendouKeiItem) || name == nameof(TendouArisuItem) || name == nameof(KajuItem))
+            if (HasBackHair.Contains(name))
                 Player.back = EquipLoader.GetEquipSlot(Mod, name, EquipType.Back);
             Player.legs = EquipLoader.GetEquipSlot(Mod, name, EquipType.Legs);
             Player.body = EquipLoader.GetEquipSlot(Mod, name, EquipType.Body);

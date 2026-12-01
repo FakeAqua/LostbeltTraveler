@@ -46,13 +46,6 @@ namespace LostbeltTraveler.Globals.Database.IDSets
 
         public static bool[] GrantsBoosterAfterSon = ItemID.Sets.Factory.CreateBoolSet();
         /// <summary>
-        /// 如果为<see langword="true"/>，该武器将会与其他武器一样，分享玩家类内同一个Timer作为增强计时器
-        /// <br>使用这个的情况下，Timer的减少只会在玩家手持对应武器时发生</br>
-        /// <br>只作用于<see cref="Executor"/>代行者伤害</br>
-        /// </summary>
-
-        public static bool[] SharedSameBuffTimer = ItemID.Sets.Factory.CreateBoolSet();
-        /// <summary>
         /// 如果为<see langword="true"/>，标记该物品发射的是一个手持射弹
         /// <br>用于过滤某些特殊的需求</br>
         /// </summary>
@@ -69,7 +62,5 @@ namespace LostbeltTraveler.Globals.Database.IDSets
             ItemID.FinWings, ItemID.FishronWings, ItemID.FlameWings, ItemID.FrozenWings, ItemID.TatteredFairyWings, ItemID.GhostarsWings, ItemID.GhostWings, ItemID.GroxTheGreatWings, ItemID.HarpyWings, ItemID.JimsWings, ItemID.LeafWings,
             ItemID.LeinforsWings, ItemID.LokisWings, ItemID.LongRainbowTrailWings, ItemID.MothronWings, ItemID.Yoraiz0rWings, ItemID.RainbowWings, ItemID.RedsWings, ItemID.SafemanWings, ItemID.SkiphsWings, ItemID.SpookyWings, ItemID.SteampunkWings,
             ItemID.BejeweledValkyrieWing, ItemID.WillsWings, ItemType<LightofHorizon>(), ItemType<Altitude>(), ItemType<SacarbWings>());
-
-
     }
 }

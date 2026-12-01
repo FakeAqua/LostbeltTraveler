@@ -87,6 +87,7 @@ namespace LostbeltTraveler.Globals.Instances.Items
                 Recipe recipe = Main.recipe[i];
                 CopyTheRecipe(recipe, ItemID.RocketLauncher, ItemType<Sundowner>());
                 CopyTheRecipe(recipe, ItemID.FlintlockPistol, ItemType<TheCompanion>());
+                CopyTheRecipe(recipe, ItemID.Meowmere, ItemType<PrismBlade>());
             }
         }
         public void CopyTheRecipe(Recipe recipe, int keyIngredient, int oriResultItem)

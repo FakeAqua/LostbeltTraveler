@@ -120,7 +120,7 @@ namespace LostbeltTraveler.Projs.Executor.ColdSteel
                     ((FrostoftheStormExecution)proj.ModProjectile).Flip = false;
                 ((FrostoftheStormExecution)proj.ModProjectile).BeginTargetRotation = TargetRotation;
             }
-            else if (Owner.MouseLeftOf() && !Owner.dead && !Owner.CCed)
+            else if (Owner.JustPressLeftClick() && !Owner.dead && !Owner.CCed)
             {
                 //挥舞结束的时候处死并立刻生成新的射弹。这样我们不用重置大部分的动画进程，实现起来稍微方便点
                 if (!Flip)

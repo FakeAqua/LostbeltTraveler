@@ -218,7 +218,7 @@ namespace LostbeltTraveler.Projs.Executor.ColdSteel
                 ((PureDaggerExecution)proj.ModProjectile).Flip = !Flip;
                 ((PureDaggerExecution)proj.ModProjectile).BeginTargetRotation = TargetRotation;
             }
-            else if (Owner.MouseLeftOf() && !Owner.dead)
+            else if (Owner.JustPressLeftClick() && !Owner.dead)
             {
                 Projectile proj = Projectile.NewProjectileDirect(Projectile.GetSource_FromThis(), Projectile.Center, Projectile.velocity, Type, Projectile.originalDamage, Projectile.knockBack, Projectile.owner);
                 proj.Lostbelt().HasExecutionMechanic = true;

@@ -1,4 +1,5 @@
-﻿using LostbeltTraveler.Globals.Executor;
+﻿using LostbeltTraveler.Core.NetCode;
+using LostbeltTraveler.Globals.Executor;
 using LostbeltTraveler.Projs.Executor.Caster;
 using ReLogic.Content;
 using Terraria;

@@ -26,14 +26,14 @@ namespace LostbeltTraveler.Globals.Players
                 if (item.DamageType.CountsAsClass<RangedDamageClass>())
                     crit += DragonHunterHead.RangedCrit;
             }
-            if (Player.HasProj<GhostKnifeMark>() && item.DamageType.CountsAsClass<ExecutorDamageClass>())
-            {
-                crit += 10;
-            }
             if (monkExecutor)
             {
                 if (item.type == ItemID.MonkStaffT3 || item.type == ItemID.MonkStaffT1)
                     crit += 15;
+            }
+            if(EnchantedBundle()&&item.type==ItemID.EnchantedSword)
+            {
+                crit += 30;
             }
             if (cycleMadnessLevel > 0)
             {
@@ -46,10 +46,7 @@ namespace LostbeltTraveler.Globals.Players
         public override void ModifyManaCost(Item item, ref float reduce, ref float mult)
         {
             int totalReduce = 0;
-            if (heartoftheCrystal)
-            {
-                mult = 0;
-            }
+            
             if (CreationHat.Staffs.Contains(item.type))
             {
                 totalReduce += 3;
@@ -57,6 +54,15 @@ namespace LostbeltTraveler.Globals.Players
             if (artificalManaStar)
             {
                 totalReduce += 1;
+            }
+            if (heartoftheCrystal)
+            {
+                int curMana = item.mana - totalReduce;
+                if(curMana>1)
+                {
+                    totalReduce += heartoftheCrystalManaCounts*HeartoftheCrystal.ReduceMana;
+                }
+
             }
             reduce -= totalReduce;
         }
@@ -78,6 +84,32 @@ namespace LostbeltTraveler.Globals.Players
                 ApplyWeaponDamageMult(ref damage, item.damage, DamageClass.Magic, 10);
             if (creationHat && item.type == ItemType<OnyxStaff>())
                 ApplyWeaponDamageMult(ref damage, item.damage, DamageClass.Magic, 5);
+            if (EnchantedBundle() && item.type == ItemID.EnchantedSword)
+            {
+                ApplyWeaponDamageMult(ref damage, item.damage, DamageClass.Melee, 15f);
+            }
+        }
+        public override void ModifyItemScale(Item item, ref float scale)
+        {
+            if (EnchantedBundle() && item.type == ItemID.EnchantedSword)
+            {
+                scale *= 3;
+            }
+
+            base.ModifyItemScale(item, ref scale);
+        }
+        public override float UseSpeedMultiplier(Item item)
+        {
+            if (EnchantedBundle() && item.type == ItemID.EnchantedSword)
+            {
+                return 2.5f;
+            }
+
+            return base.UseSpeedMultiplier(item);
+        }
+        public override float UseTimeMultiplier(Item item)
+        {
+            return base.UseTimeMultiplier(item);
         }
         public void ApplyWeaponDamageMult(ref StatModifier damage, int originalDamage, DamageClass damageClass, float mult)
         {
@@ -88,8 +120,17 @@ namespace LostbeltTraveler.Globals.Players
         }
         public override bool Shoot(Item item, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
         {
+            if (EnchantedBundle() && item.type == ItemID.EnchantedSword)
+            {
+                for (int i = 0; i < (7); i++)
+                {
+                    Vector2 randomVelocity = velocity.ToSafeNormalize().RotatedByRandom(ToRadians(12.5f)) * Main.rand.NextFloat(0.88f, 1.12f);
+                    Projectile proj = Projectile.NewProjectileDirect(source, position, randomVelocity * item.shootSpeed, type, damage, knockback, Player.whoAmI);
+                }
+            }
             return base.Shoot(item, source, position, velocity, type, damage, knockback);
         }
+        //public override modifyshoo
         public override void GetHealLife(Item item, bool quickHeal, ref int healValue)
         {
             healValue = (int)(healValue * healingPotionMult);

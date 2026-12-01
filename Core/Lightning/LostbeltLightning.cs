@@ -26,7 +26,7 @@ namespace LostbeltTraveler.Core.Lightning
         public float Opacity;
         public void Reset()
         {
-            CachedTrails.Clear(); // 清理缓存
+            CachedTrails.Clear();
             Nodes.Clear();
             RandomFlowOffset = Main.rand.NextFloat(0f, 1000f);
             Active = false;
@@ -39,7 +39,6 @@ namespace LostbeltTraveler.Core.Lightning
         public void Update()
         {
             float progress = (float)lifeTime / MaxlifeTime;
-            // 基础淡出曲线
             float baseAlpha = Lerp(1f, 0f, EaseInCubic(progress));
 
             Opacity = baseAlpha;
@@ -54,7 +53,6 @@ namespace LostbeltTraveler.Core.Lightning
             if (Nodes == null || Nodes.Count == 0)
                 return;
 
-            // 1. 缓存主干
             List<TrailDrawDate> trunk = new List<TrailDrawDate>(Nodes.Count);
             for (int i = 0; i < Nodes.Count; i++)
             {

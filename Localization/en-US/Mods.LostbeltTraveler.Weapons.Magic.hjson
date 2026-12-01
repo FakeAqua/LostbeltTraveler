@@ -70,7 +70,32 @@ LivingBoomerangMagic: {
 		'''
 }
 
-AXCannon: {
+XCanon: {
 	DisplayName: A X Cannon
+	Tooltip: ""
+}
+
+CrystalPike: {
+	DisplayName: Crystal Pike
+	Tooltip: ""
+}
+
+GhostKnife: {
+	DisplayName: Ghost Knife
+	Tooltip: ""
+}
+
+UndyingFlame: {
+	DisplayName: Undying Flame
+	Tooltip: ""
+}
+
+AquaShower: {
+	DisplayName: Aqua Shower
+	Tooltip: ""
+}
+
+LeafStorm: {
+	DisplayName: Leaf Storm
 	Tooltip: ""
 }

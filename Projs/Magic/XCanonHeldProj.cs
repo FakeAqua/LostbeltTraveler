@@ -1,4 +1,5 @@
-﻿using LostbeltTraveler.Core.ParticleECS;
+﻿using LostbeltTraveler.Core.NetCode;
+using LostbeltTraveler.Core.ParticleECS;
 using LostbeltTraveler.Core.PixelatedRender;
 using LostbeltTraveler.Core.ScreenEffect;
 using LostbeltTraveler.Globals.Classes;
@@ -9,11 +10,11 @@ using Terraria.ID;
 
 namespace LostbeltTraveler.Projs.Magic
 {
-    public class AXCannonHeldProj : LostbeltHeldProj, IPixelatedRenderer
+    public class XCanonHeldProj : LostbeltHeldProj, IPixelatedRenderer
     {
         public int ShootCounter = 0;
-        public override int OriginalItemID => ItemType<AXCannon>();
-        public override string Texture => GetInstance<AXCannon>().Texture;
+        public override int OriginalItemID => ItemType<XCanon>();
+        public override string Texture => GetInstance<XCanon>().Texture;
         public Vector2 HoldoutOffset => new Vector2(17, -3);
         public bool ChargingReady
         {
@@ -137,7 +138,7 @@ namespace LostbeltTraveler.Projs.Magic
                 {
                     ECSParticle.TurbulenceShinyOrb(orbPosition.ToRandCirclePos(60), 1.9f, Color.SkyBlue, 60, 1, .1f);
                 }
-                Projectile proj = Projectile.NewProjectileDirect(Projectile.GetSource_FromThis(), Projectile.Center, Projectile.rotation.ToRotationVector2() * 12f, ProjectileType<AXCannonFullCharge>(), Projectile.originalDamage, Projectile.knockBack, Projectile.owner);
+                Projectile proj = Projectile.NewProjectileDirect(Projectile.GetSource_FromThis(), Projectile.Center, Projectile.rotation.ToRotationVector2() * 12f, ProjectileType<XCanonFullCharge>(), Projectile.originalDamage, Projectile.knockBack, Projectile.owner);
                 ScreenDarknessSystem.AddScreenDarkness(0.6f, 5, 10, 5, player: Owner);
             }
             UpdateRecoil(60);
@@ -167,7 +168,7 @@ namespace LostbeltTraveler.Projs.Magic
             {
                 ScarletSound(LostbeltSoundAssets.AX_HalfChargeAttack, Projectile.Center, .5f);
                 ScreenShakeSystem.AddScreenShakes(Projectile.Center, 6, 6, RandRotTwoPi);
-                Projectile proj = Projectile.NewProjectileDirect(Projectile.GetSource_FromThis(), Projectile.Center, Projectile.rotation.ToRotationVector2() * 12f, ProjectileType<AXCannonHalfCharge>(), Projectile.originalDamage, Projectile.knockBack, Projectile.owner);
+                Projectile proj = Projectile.NewProjectileDirect(Projectile.GetSource_FromThis(), Projectile.Center, Projectile.rotation.ToRotationVector2() * 12f, ProjectileType<XCanonHalfCharge>(), Projectile.originalDamage, Projectile.knockBack, Projectile.owner);
                 for (int i = 0; i < 6; i++)
                 {
                     ECSParticle.TurbulenceShinyOrb(orbPosition.ToRandCirclePosEdge(20), 4.6f, Color.LightGreen, 50, 1, 0.1f, glowMult: .5f);
@@ -208,7 +209,7 @@ namespace LostbeltTraveler.Projs.Magic
             {
                 ScarletSound(LostbeltSoundAssets.AX_Attack, Projectile.Center, .5f);
                 ScreenShakeSystem.AddScreenShakes(Projectile.Center, 6, 6, RandRotTwoPi);
-                Projectile.NewProjectileDirect(Projectile.GetSource_FromThis(), Projectile.Center, Projectile.rotation.ToRotationVector2() * 12f, ProjectileType<AXCannonNoCharge>(), Projectile.originalDamage, Projectile.knockBack, Projectile.owner);
+                Projectile.NewProjectileDirect(Projectile.GetSource_FromThis(), Projectile.Center, Projectile.rotation.ToRotationVector2() * 12f, ProjectileType<XCanonNoCharge>(), Projectile.originalDamage, Projectile.knockBack, Projectile.owner);
                 for (int i = 0; i < 3; i++)
                 {
                     ECSParticle.TurbulenceShinyOrb(orbPosition.ToRandCirclePosEdge(20), 4.6f, Color.OrangeRed, 50, 1, 0.1f, glowMult: .5f);
@@ -252,10 +253,10 @@ namespace LostbeltTraveler.Projs.Magic
                 float lerping = EaseInCubic(Utils.GetLerpValue(ChargingMax, ChargingMax + AttackSpeed / 2, Timer, true));
                 OrbScale = Lerp(halfChargeScale, maxChargeScale, lerping);
                 OrbColor = Color.Lerp(Color.LimeGreen, Color.RoyalBlue, (lerping));
-                OrbPosOffsetX = maxChargeScale;
+                OrbPosOffsetX = FullChargeOrbPosOffset;
             }
             float rot = Projectile.rotation + (Projectile.spriteDirection > 0 ? 0 : Pi);
-            Vector2 offset = (HoldoutOffset + new Vector2(5 * OrbPosOffsetX, 0)) * new Vector2(Owner.direction, 1);
+            Vector2 offset = (HoldoutOffset + new Vector2( OrbPosOffsetX, 0)) * new Vector2(Owner.direction, 1);
             Vector2 orbPosition = Projectile.Center + offset.RotatedBy(rot);
 
             if (Timer > AttackSpeed)
@@ -342,7 +343,7 @@ namespace LostbeltTraveler.Projs.Magic
             {
                 ScarletSound(LostbeltSoundAssets.AX_Attack, Projectile.Center, .5f);
                 ScreenShakeSystem.AddScreenShakes(Projectile.Center, 2, 2, RandRotTwoPi);
-                Projectile proj = Projectile.NewProjectileDirect(Projectile.GetSource_FromThis(), Projectile.Center, Projectile.rotation.ToRotationVector2() * 12f, ProjectileType<AXCannonNoCharge>(), Projectile.originalDamage, Projectile.knockBack, Projectile.owner);
+                Projectile proj = Projectile.NewProjectileDirect(Projectile.GetSource_FromThis(), Projectile.Center, Projectile.rotation.ToRotationVector2() * 12f, ProjectileType<XCanonNoCharge>(), Projectile.originalDamage, Projectile.knockBack, Projectile.owner);
                 for (int i = 0; i < 3; i++)
                 {
                     ECSParticle.TurbulenceShinyOrb(orbPosition.ToRandCirclePosEdge(20), 4.6f, Color.OrangeRed, 50, 1, 0.1f, glowMult: .5f);
@@ -378,7 +379,7 @@ namespace LostbeltTraveler.Projs.Magic
             Texture2D star = LostbeltModAssets.Particle_HRShinyOrbSmall.Value;
             Color mainColor = OrbColor;
             float rot = Projectile.rotation + (Projectile.spriteDirection > 0 ? 0 : Pi);
-            Vector2 offset = (HoldoutOffset + new Vector2(5 * OrbPosOffsetX, 0)) * new Vector2(Owner.direction, 1);
+            Vector2 offset = (HoldoutOffset + new Vector2( OrbPosOffsetX, 0)) * new Vector2(Owner.direction, 1);
             Vector2 pos2 = Projectile.Center - Main.screenPosition + offset.BetterRotatedBy(rot);
             //是的，每个阶段的绘制都是不一样的
             //这里的爆发是走射弹，然后每个爆发都会有不一样的特效

@@ -881,3 +881,21 @@ PrestigiousEnergyRifle: {
 	Tooltip: ""
 	ExecutionStrike: ""
 }
+
+BloodMoonMachet: {
+	DisplayName: Blood Moon Machet
+	Tooltip: ""
+	ExecutionStrike: ""
+}
+
+FrostbiteBlossomCane: {
+	DisplayName: Frostbite Blossom Cane
+	Tooltip: ""
+	ExecutionStrike: ""
+}
+
+HellfireBlossomCane: {
+	DisplayName: Hellfire Blossom Cane
+	Tooltip: ""
+	ExecutionStrike: ""
+}

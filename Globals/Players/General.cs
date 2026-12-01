@@ -29,7 +29,6 @@ namespace LostbeltTraveler.Globals.Players
         public bool celesitalShellEffect = false;
         public bool chlorophyteHeadExecutor = false;
         public bool combatSlot = false;
-        public bool combatSlot2 = false;
         public bool cowboyExecutor = false;
         public bool creationHat = false;
         public bool crimsonCharm = false;
@@ -41,6 +40,15 @@ namespace LostbeltTraveler.Globals.Players
         public bool emblemFirearm = false;
         public bool emblemGalaxy = false;
         public bool emblemVanguard = false;
+        public bool enchantedSawtooth = false;
+        public bool enchantedSwordfish = false;
+        public bool enchantedSword = false;
+        public bool enchantedReaverShark= false;
+        public bool enchantedRockfish = false;
+        public bool EnchantedBundle()
+        {
+            return enchantedSword && enchantedSwordfish && enchantedSawtooth && enchantedReaverShark && enchantedRockfish;
+        }
         public bool executorSwordMark = false;
         public bool executorSwordMarkPing = false;
         public bool Executor_DrawFadeIn = false;
@@ -59,7 +67,6 @@ namespace LostbeltTraveler.Globals.Players
         public bool infiniteBreath = false;
         public bool infiniteFlightTime = false;
         public bool isBeingLove = false;
-        public bool LifeBalloonAcc = false;
         public bool LightofHorizon = false;
         public bool loveRing = false;
         public bool maidReaperArmor = false;
@@ -105,22 +112,17 @@ namespace LostbeltTraveler.Globals.Players
         public int ASMDBuffTime = 0;
         public int blackKeyHeal = 0;
         public int blackKeyReduceDefense = 0;
-        public int blackKeyTimer = 0;
         public int bloodThornCrownHit = 0;
         public int climaticHawstringLaserCounter = 0;
         public int conferenceCallBuffTime = 0;
-        public int containedBlastBuffTime = 0;
-        public int cowboyRevolverTimer = 0;
         public int crimsonCharmReduceTime = 0;
         public int crimsonScytheAttackCounter = 0;
         public int crimsonScytheDefense = 0;
         public int crimsonScytheSlayNPCType = 0;
         public int crystallizeLoreReforgeIndex = 0;
         public int cursorID = -1;
-        public int curLifeRegenSpeed = 0;
         public int cycleMadnessLevel = -1;
         public int cycleMadnessCrit = 0;
-        public int defenderEmblemCD = 0;
         public int desterrannachtStack = 0;
         public int dotMultCount = -1;
         public int drawUseableItemIcon = -1;
@@ -130,15 +132,14 @@ namespace LostbeltTraveler.Globals.Players
         public int flybackhandBuffTimeCurrent = 0;
         public int flybackhandHealthRecord = 0;
         public int flybackHandManaRecord = 0;
-        public int flybackInGameTimeBuff = 0;
         public int galvanizedHandDashCD = 0;
-        public int genderChangeTimer = 0;
         public int goldenAppleDamageAbsorb = 0;
+        public int heartoftheCrystalManaCounts = 0;
         public int iFrameHurtAdd = 0;
         public int jellyfishGroupIndex = -1;
         public int lastHeldItemIndex = -1;
         public int LifeBalloonAccJumps;
-        public int maidReaperHealTimer = 0;
+        public int frostHealing = 0;
         public int maidReaperIndex = -1;
         public int manaSavingsJar = 0;
         public int mayaPumperDashType = -1;
@@ -150,7 +151,7 @@ namespace LostbeltTraveler.Globals.Players
         public int powerLilyTimer = 0;
         public int preciousTargetLevel = 0;
         public int protectorPlantID = -1;
-        public int providenceHolyWaterHealMana = 0;
+        public bool providenceHolyWater = false;
         public int saintChurchLastStanding = 0;
         public int selfPortraitType = -1;
         public int spellBreakerLevel = 0;
@@ -166,7 +167,6 @@ namespace LostbeltTraveler.Globals.Players
         public float dotMult = 0;
         public float dotMultExtra = 0;
         public float healingPotionMult = 1f;
-        public float heldProjReUseTime = 0;
         public float maxFallspeedModify = 0;
 
         public string gemYoyoStrings = "None";

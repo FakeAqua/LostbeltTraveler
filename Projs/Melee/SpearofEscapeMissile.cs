@@ -1,4 +1,5 @@
 ﻿using LostbeltTraveler.Core.DeepGlowSystem;
+using LostbeltTraveler.Core.NetCode;
 using LostbeltTraveler.Globals.Classes;
 using LostbeltTraveler.Globals.Database.Enums;
 using LostbeltTraveler.Globals.Graphics.Particles;

@@ -1,3 +1,0 @@
-﻿namespace LostbeltTraveler.Projs.Melee
-{
-}

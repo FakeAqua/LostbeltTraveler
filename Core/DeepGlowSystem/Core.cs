@@ -57,7 +57,6 @@ namespace LostbeltTraveler.Core.DeepGlowSystem
                     _upTargets[i].Dispose();
                 }
             });
-            // On_FilterManager.EndCapture -= DrawDeepGlow;
             GlowRequest.Clear();
         }
         public static void BuildRenderTargets()
@@ -84,7 +83,6 @@ namespace LostbeltTraveler.Core.DeepGlowSystem
                 float width = Main.screenWidth;
                 float height = Main.screenHeight;
                 _upTargets = new RenderTarget2D[Iterations - 1];
-                //这边vibe了一次
                 //需要进行反向遍历，并且要确保迭代次数少一个元素，这里是很重要的，因为uptargets本就比downtargets少一个元素了
                 for (int i = Iterations - 2; i >= 0; i--)
                 {
@@ -164,11 +162,11 @@ namespace LostbeltTraveler.Core.DeepGlowSystem
             for (int i = 0; i < Iterations; i++)
             {
                 _downTargets[i].SwapToTarget();
-                // 更新像素尺寸且降采样的同时模糊一次，得到更加平滑的效果，防止后续升采样时出现块状失真
+                //更新像素尺寸且降采样的同时模糊一次，得到更加平滑的效果，防止后续升采样时出现块状失真
                 if (i == 0)
                 {
                     Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, SamplerState.LinearClamp, DepthStencilState.None, RasterizerState.CullNone);
-                    // 以半分辨率为单位的像素尺寸
+                    //以半分辨率为单位的像素尺寸
                     GlowEffect.Parameters["uTexelSize"].SetValue(new Vector2(1f / _downTargets[i].Width, 1f / _downTargets[i].Height));
                     GlowEffect.CurrentTechnique.Passes["Downsample"].Apply();
                     Main.spriteBatch.Draw(HighlightTarget, new Rectangle(0, 0, _downTargets[i].Width, _downTargets[i].Height), Color.White);
@@ -186,7 +184,7 @@ namespace LostbeltTraveler.Core.DeepGlowSystem
         }
         public static void UpSampler()
         {
-            // 从最小的图开始往上叠，开始为最小的降采样图
+            //从最小的图开始往上叠，开始为最小的降采样图
             RenderTarget2D currentSource = _downTargets[Iterations - 1];
             RenderTarget2D currentSource2;
             Effect effect = GlowEffect;

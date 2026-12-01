@@ -1,4 +1,5 @@
 ﻿using ContinentOfJourney.Projectiles;
+using LostbeltTraveler.Core.NetCode;
 using LostbeltTraveler.Core.Primitives.Trail;
 using LostbeltTraveler.Core.ScreenEffect;
 using LostbeltTraveler.Globals.Graphics.Particles;

@@ -29,9 +29,6 @@ namespace LostbeltTraveler.Globals.Executor
         public virtual (int ExecutorProgressAdd, float PenetrateDamageRedcution) WhipHitDefaults => (1, 0.35f);
         /// <summary>
         /// 获取鞭头（尖端）在鞭子顶点列表中的索引值。
-        /// <para>该值表示从鞭子根部（索引0）到鞭头所在的顶点索引偏移量。</para>
-        /// <para>此值必须大于等于1，因为索引0始终预留给鞭子的根部节点；若设置为0或负值，将导致顶点索引越界或逻辑错误。</para>
-        /// <para>子类可以重写此属性以调整鞭头在顶点链中的实际位置。</para>
         /// </summary>
         public virtual int HeadPosOffsetFactor => 1;
         /// <summary>

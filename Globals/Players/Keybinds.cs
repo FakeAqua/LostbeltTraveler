@@ -19,8 +19,6 @@ namespace LostbeltTraveler.Globals.Players
     public partial class LostbeltPlayer : ModPlayer
     {
         public bool CanSwitchWeaponType = false;
-        public bool CanRevisual = false;
-        public bool CanExecution = false;
         public bool CanWeaponSpecialAbility = false;
         public bool CanArmorAbility = false;
         public override void ProcessTriggers(TriggersSet triggersSet)
@@ -67,7 +65,7 @@ namespace LostbeltTraveler.Globals.Players
                     }
                 }
             }
-            if (LostbeltKeybinds.GeneralActionKeybind.JustPressed)
+            if (LostbeltNetInput.ActionJustPressed)
             {
                 bool tier1 = PiorityTier1();
                 if (tier1)

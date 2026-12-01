@@ -1,4 +1,5 @@
-﻿using LostbeltTraveler.Globals.Database.IDSets;
+﻿using LostbeltTraveler.Core.NetCode;
+using LostbeltTraveler.Globals.Database.IDSets;
 using LostbeltTraveler.Globals.Handlers;
 using System;
 using Terraria;
@@ -60,7 +61,7 @@ namespace LostbeltTraveler.Globals.Classes
             float value = WrapAngle(tarRot - beginRot);
             Projectile.rotation = beginRot + value;
             bool reverse = !Helper.IsDone[0] && !Owner.IsHolding(OriginalItemID) || Owner.controlUseTile;
-            Vector2 tarPos = Owner.MountedCenter + Owner.Center.GetNormalVector2(Main.MouseWorld).ToSafeNormalize() * 60;
+            Vector2 tarPos = Owner.MountedCenter + Owner.Center.GetNormalVector2(Main.MouseWorld).ToSafeNormalize() * 45;
             if (reverse)
                 tarPos = Owner.MountedCenter + Owner.Center.GetNormalVector2(Main.MouseWorld).ToSafeNormalize() * 0;
             Projectile.Center = Vector2.Lerp(Projectile.Center, tarPos, .05f);
@@ -76,7 +77,8 @@ namespace LostbeltTraveler.Globals.Classes
         }
         protected virtual void GlobalReset()
         {
-
+            if (Timer < AttackSpeed)
+                Timer++;
         }
         public float PrevProgress1 = 0;
         public override void OnFirstFrame()

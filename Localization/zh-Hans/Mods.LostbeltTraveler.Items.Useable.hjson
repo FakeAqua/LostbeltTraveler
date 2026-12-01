@@ -138,8 +138,9 @@ ProvidenceHolyWater: {
 	DisplayName: 天命圣水
 	Tooltip:
 		'''
-		手持时，对着背包内的魔力药水按下<SCARLETMOD:MODKEY>以继承该魔力药水的恢复量
-		使用时额外恢复10点魔力值，且不会被消耗
+		永久提升玩家魔力的传导率
+		在需要时自动使用魔力药水
+		在魔法伤害加成为负时，其负面的效果减少25%
 		'''
 	FlavorTooltips:
 		'''
@@ -411,4 +412,23 @@ Interlude: {
 		显示所有信息
 		“旅程中那一小块的轻松故事。”
 		'''
+}
+
+EnchantedReaverShark: {
+	DisplayName: 附魔掠夺鲨
+	Tooltip:
+		'''
+		手持时提供[ScarletBuff/Terraria/Mining]
+		他的眼睛怎么散发着诡异的红光？
+		'''
+}
+
+EnchantedRockfish: {
+	DisplayName: 附魔岩石鱼
+	Tooltip: 他的眼睛怎么散发着诡异的红光？
+}
+
+EnchantedSawtoothShark: {
+	DisplayName: 附魔锯齿鲨
+	Tooltip: 他的眼睛怎么散发着诡异的红光？
 }

@@ -1,4 +1,5 @@
-﻿using LostbeltTraveler.Core.PixelatedRender;
+﻿using LostbeltTraveler.Core.NetCode;
+using LostbeltTraveler.Core.PixelatedRender;
 using LostbeltTraveler.Core.Primitives.Trail;
 using LostbeltTraveler.Globals.Classes;
 using LostbeltTraveler.Globals.Graphics.Particles;

@@ -5,8 +5,6 @@ using Terraria.ModLoader;
 
 namespace LostbeltTraveler.Core.NetCode.Content
 {
-    // 同步某个玩家鼠标左键的按住状态，供队友端的挂载射弹读 MouseLeftOf()。
-    // 整体结构与 ReadSyncMouseWorld 相同：先落地，服务器再广播（排除发起者）。
     public class ReadSyncMouseLeft : BaseLostbeltHandlePack
     {
         public override void Read(BinaryReader reader, int whoAmI)

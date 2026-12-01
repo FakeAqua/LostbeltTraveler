@@ -362,3 +362,18 @@ Interlude: {
 	DisplayName: Interlude
 	Tooltip: ""
 }
+
+EnchantedReaverShark: {
+	DisplayName: Enchanted Reaver Shark
+	Tooltip: ""
+}
+
+EnchantedRockfish: {
+	DisplayName: Enchanted Rockfish
+	Tooltip: ""
+}
+
+EnchantedSawtoothShark: {
+	DisplayName: Enchanted Sawtooth Shark
+	Tooltip: ""
+}

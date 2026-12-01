@@ -1,4 +1,5 @@
-﻿using Terraria;
+﻿using LostbeltTraveler.Core.NetCode;
+using Terraria;
 
 namespace LostbeltTraveler.Globals.Classes
 {

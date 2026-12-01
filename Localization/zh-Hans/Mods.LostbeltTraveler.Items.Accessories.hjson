@@ -15,9 +15,10 @@ HeartoftheCrystal: {
 	DisplayName: 水晶之心
 	Tooltip:
 		'''
-		所有的魔法武器不再消耗任何魔力
-		增加15%魔法暴击概率
-		使你造成的魔法伤害乘算降低20%
+		增加{0}魔法暴击概率
+		现在使用任意魔力药水时，禁用魔力药水{3}秒
+		使用任意魔力药水施加[ScarletBuff/LostbeltTraveler/HeartoftheCrystalBuff]{1}秒
+		在[ScarletBuff/LostbeltTraveler/HeartoftheCrystalBuff]存在期间，再次使用魔力药水，将减少{2}点魔法武器的魔力消耗量
 		'''
 }
 

@@ -9,7 +9,7 @@ using Terraria;
 
 namespace LostbeltTraveler.Projs.Magic
 {
-    public class AXCannonFullCharge : LostbeltProjs, IPixelatedRenderer
+    public class XCanonFullCharge : LostbeltProjs, IPixelatedRenderer
     {
         public override EnumDamageClass Category => EnumDamageClass.Magic;
         public float OverallProgress = 0;

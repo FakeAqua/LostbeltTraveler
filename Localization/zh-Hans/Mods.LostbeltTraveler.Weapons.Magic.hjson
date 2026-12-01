@@ -75,7 +75,7 @@ LivingBoomerangMagic: {
 		'''
 }
 
-AXCannon: {
+XCanon: {
 	DisplayName: 艾克斯炮
 	Tooltip:
 		'''
@@ -83,5 +83,39 @@ AXCannon: {
 		最大充能时，等离子弹将能消除大部分的弹幕
 		获得耐魔性减益时无法使用消弹功能
 		右键以最低的充能等级自动攻击
+		'''
+}
+
+CrystalPike: {
+	DisplayName: 晶体化
+	Tooltip: 发射大量的碎晶
+}
+
+GhostKnife: {
+	DisplayName: 幽魂短匕
+	Tooltip: 命中时召唤额外的小刀
+}
+
+UndyingFlame: {
+	DisplayName: 余烬忆册
+	Tooltip: 释放紫色火球
+}
+
+AquaShower: {
+	DisplayName: 极地洋流
+	Tooltip:
+		'''
+		释放冻流
+		命中时施加[ScarletDebuff/ContinentOfJourney/VulnerableBuff]
+		'''
+}
+
+LeafStorm: {
+	DisplayName: 开枝散叶
+	Tooltip:
+		'''
+		释放遇墙后追踪敌人的树叶
+		命中时，为敌人施加[ScarletDebuff/Terraria/Venom]
+		为自己施加[ScarletBuff/Terraria/DryadsWard]
 		'''
 }

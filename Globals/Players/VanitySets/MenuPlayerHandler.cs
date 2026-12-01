@@ -8,7 +8,7 @@ using Terraria.ModLoader.IO;
 
 namespace LostbeltTraveler.Globals.Players.VanitySets
 {
-    public abstract class MenuVanityPlayer : ModPlayer
+    public class MenuVanityPlayer : ModPlayer
     {
         public virtual int VanityItemType => -1;
         public bool Equipped = false;
@@ -29,32 +29,33 @@ namespace LostbeltTraveler.Globals.Players.VanitySets
             bool equip = false;
             if (Main.gameMenu)
             {
-                GetArmorSlotItem(ref equip);
-            }
-            if (equip && VanityItemType != -1)
-            {
-                string name = LostbeltList.VanityItemDictionary[VanityItemType];
-                //怎么都是特殊情况。
-                if (name == nameof(TairitsuItem) || name == nameof(TendouKeiItem) || name == nameof(TendouArisuItem) || name == nameof(KajuItem))
-                    Player.back = EquipLoader.GetEquipSlot(Mod, name, EquipType.Back);
-                Player.legs = EquipLoader.GetEquipSlot(Mod, name, EquipType.Legs);
-                Player.body = EquipLoader.GetEquipSlot(Mod, name, EquipType.Body);
-                Player.head = EquipLoader.GetEquipSlot(Mod, name, EquipType.Head);
-                ExArmor();
+                GetArmorSlotItem(ref equip, out int type);
+                if (equip && type != -1)
+                {
+                    string name = LostbeltList.VanityItemDictionary[type];
+                    //怎么都是特殊情况。
+                    if(ScarletVanityPlayer.HasBackHair.Contains(name))
+                        Player.back = EquipLoader.GetEquipSlot(Mod, name, EquipType.Back);
+                    Player.legs = EquipLoader.GetEquipSlot(Mod, name, EquipType.Legs);
+                    Player.body = EquipLoader.GetEquipSlot(Mod, name, EquipType.Body);
+                    Player.head = EquipLoader.GetEquipSlot(Mod, name, EquipType.Head);
+                    ExArmor();
+                }
             }
         }
         public virtual void ExArmor()
         {
 
         }
-        public void GetArmorSlotItem(ref bool equip)
+        public void GetArmorSlotItem(ref bool equip, out int type)
         {
+            type = -1;
             foreach (Item item in Player.armor)
             {
-                if (item.type == VanityItemType)
+                if (LostbeltList.VanityItemDictionary.ContainsKey(item.type))
                 {
                     equip = true;
-                    break;
+                    type = item.type;
                 }
             }
         }

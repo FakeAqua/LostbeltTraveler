@@ -5,10 +5,10 @@ using Terraria.ModLoader;
 namespace LostbeltTraveler.Globals.Players
 {
     // 输入同步的发送端：把本机准星与鼠标左右键发给服务器，再由 Core/NetCode 里的处理器落到所有端。
-    // 别人端的这些值靠 LostbeltNetInput.AimWorldOf() / MouseLeftOf() / MouseRightOf() 读，不要直接读 Main.MouseWorld。
+    // 别人端的这些值靠 LostbeltNetInput.LocalMouseWorld() / JustPressLeftClick() / MouseRightOf() 读，不要直接读 Main.MouseWorld。
     public partial class LostbeltPlayer : ModPlayer
     {
-        // 上一帧的值，用来做到“只在变化时发包”，不要每帧广播。
+        // 上一帧的值，用来做到“只在变化时发包”
         internal Vector2 oldSyncedMouseWorld;
         // 本机的准星世界坐标（别人端的那一份由 ReadSyncMouseWorld 写进来）。
         public Vector2 SyncedMouseWorld;

@@ -1,4 +1,5 @@
-﻿using LostbeltTraveler.Core.ParticleECS;
+﻿using LostbeltTraveler.Core.NetCode;
+using LostbeltTraveler.Core.ParticleECS;
 using LostbeltTraveler.Core.PixelatedRender;
 using LostbeltTraveler.Globals.Classes;
 using LostbeltTraveler.Globals.Database.Enums;

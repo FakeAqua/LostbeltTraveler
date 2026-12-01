@@ -38,14 +38,12 @@ namespace LostbeltTraveler.Globals.Players
     public partial class LostbeltPlayer : ModPlayer
     {
 
-        // ==================== 字段 ====================
         public int CalamityValue = ModLoader.HasMod("CalamityMod").ToInt();
         public float blackKeyExecutorDamageAdd = 0;
         public int blackKeyExecutorCriticalChanceAdd = 0;
         public float holdingUseableTimer = 0;
         public int HoverItemIndex = -1;
 
-        // ==================== PostUpdateMiscEffects ====================
         public override void PostUpdateMiscEffects()
         {
             UpdateFlybackBuff();
@@ -75,6 +73,17 @@ namespace LostbeltTraveler.Globals.Players
         #region PostUpdateMiscEffects 辅助方法
         public void UpdateMiscBuff()
         {
+            if (providenceHolyWater)
+            {
+                Player.manaFlower = true;
+                if (Player.HeldItem.IsLegal() && Player.HeldItem.IsWeapon() && Player.HeldItem.CountsAsClass<MagicDamageClass>())
+                {
+                    if (Player.GetTotalDamage<MagicDamageClass>().ApplyTo(Player.HeldItem.damage) < (int)(Player.HeldItem.damage*.75f))
+                    {
+                        Player.GetDamage<MagicDamageClass>() *= 1.25f;
+                    }
+                }
+            }
             if (absoluteZeroBuff)
             {
                 Player.moveSpeed *= AbsoluteZeroBuff.BadMoveSpeed;
@@ -291,7 +300,6 @@ namespace LostbeltTraveler.Globals.Players
         #endregion
 
 
-        // ==================== PostUpdate ====================
         public override void PostUpdate()
         {
             UpdateNetPacket();
@@ -397,10 +405,6 @@ namespace LostbeltTraveler.Globals.Players
                 return;
             if (!itemHover.IsLegal())
                 return;
-            if (itemMouse.type == ItemType<ProvidenceHolyWater>())
-            {
-                ProvidenceHolyWaterHandler(itemHover);
-            }
             if (itemMouse.type == ItemType<UnregisteredSpiritOrigin>())
             {
                 UnRegisteredSpiritOriginHandler(itemHover);
@@ -418,24 +422,6 @@ namespace LostbeltTraveler.Globals.Players
             //    CrystallizedLoreHandler(ref itemHover);
             //}
         }
-
-
-        public void ProvidenceHolyWaterHandler(Item itemHover)
-        {
-            bool isManaPotion = itemHover.damage < 1 && itemHover.pick == 0 && itemHover.axe == 0 && itemHover.hammer == 0 && itemHover.healMana > 0;
-            if (isManaPotion)
-            {
-                if (LostbeltKeybinds.GeneralActionKeybind.JustPressed)
-                {
-                    providenceHolyWaterHealMana = itemHover.healMana;
-                    SoundEngine.PlaySound(LostbeltSoundAssets.Misc_Spell with { Pitch = .2f }, Player.Center);
-                    for (int i = 0; i < 20; i++)
-                        new TurbulenceGlowOrb(Main.MouseWorld.ToRandCirclePos(30), 1.2f, Color.White, 45, 0.1f, RandRotTwoPi).Spawn();
-
-                }
-            }
-        }
-
         public void UnRegisteredSpiritOriginHandler(Item itemHover)
         {
             //必须得有伤害，必须得是武器
@@ -665,7 +651,6 @@ namespace LostbeltTraveler.Globals.Players
         }
         #endregion
 
-        // ==================== PostUpdateRunSpeeds ====================
         public override void PostUpdateRunSpeeds()
         {
             if (NoSlowFall > 0)
@@ -677,7 +662,6 @@ namespace LostbeltTraveler.Globals.Players
             maxFallspeedModify = 0;
         }
 
-        // ==================== HoverSlot ====================
         public override bool HoverSlot(Item[] inventory, int context, int slot)
         {
             mouseHoveringBanWeaponAbility = inventory[slot].IsLegal();
@@ -692,8 +676,6 @@ namespace LostbeltTraveler.Globals.Players
             }
             return false;
         }
-
-
 
         #region HoverSlot 辅助方法
         public void HoverCryLore(ref Item[] inventory, int context, int slot)

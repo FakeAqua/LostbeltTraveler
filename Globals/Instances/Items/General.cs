@@ -1,12 +1,15 @@
 ﻿using ContinentOfJourney.Items;
 using ContinentOfJourney.Items.Whips;
+using LostbeltTraveler.Buffs.GoodBuffs;
 using LostbeltTraveler.Buffs.Status;
 using LostbeltTraveler.Globals.Configs;
 using LostbeltTraveler.Globals.Database.Enums;
 using LostbeltTraveler.Globals.Database.IDSets;
 using LostbeltTraveler.Globals.Database.List;
+using LostbeltTraveler.Globals.Players.InnerCooldown.Methods;
 using LostbeltTraveler.Items.Accessories;
 using LostbeltTraveler.Items.Weapons.Executor.Thrown;
+using Newtonsoft.Json.Serialization;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -77,7 +80,14 @@ namespace LostbeltTraveler.Globals.Instances.Items
         {
             base.RightClick(item, player);
         }
-
+        public override bool CanUseItem(Item item, Player player)
+        {
+            if(player.Lostbelt().heartoftheCrystal&& player.HasInnerCooldown( InnerCooldownType.HeartoftheCrystal)&&item.healMana>0)
+            {
+                return false;
+            }
+            return base.CanUseItem(item, player);
+        }
         public override bool ConsumeItem(Item item, Player player)
         {
             var usPlayer = player.Lostbelt();
@@ -121,6 +131,16 @@ namespace LostbeltTraveler.Globals.Instances.Items
                 player.AddBuff(BuffType<CrimsonCharmBuff>(), GreedyMask.OverSatuTime * 60);
                 player.Lostbelt().crimsonCharmReduceTime += 1;
             }
+            if(player.Lostbelt().heartoftheCrystal)
+            {
+                if(player.HasBuff<HeartoftheCrystalBuff>())
+                {
+                    player.Lostbelt().heartoftheCrystalManaCounts += 1;
+                }
+                player.AddBuff(BuffType<HeartoftheCrystalBuff>(), GetSeconds(HeartoftheCrystal.BuffTime));
+                player.AddInnerCooldown(InnerCooldownType.HeartoftheCrystal, GetSeconds(HeartoftheCrystal.Cooldown));
+            }
+
             return true;
         }
         public override void OnHitNPC(Item item, Player player, NPC target, NPC.HitInfo hit, int damageDone)
@@ -140,9 +160,9 @@ namespace LostbeltTraveler.Globals.Instances.Items
         public override void HoldItem(Item item, Player player)
         {
             var usPlayer = player.Lostbelt();
-            if (usPlayer.GeneralWeaponBuffTimer == 0 && ScarletItemIDSets.SharedSameBuffTimer[item.type])
+            if(usPlayer.EnchantedBundle())
             {
-                usPlayer.GeneralWeaponIndex = item.type;
+                player.AddBuff(BuffType<EnchantOrderBuff>(), 2);
             }
             //这里的判断如下：
             //tacticalExecutionManual (LostbeltPlayer类内) 只用于板正斧头，给代行者玩家自由切换手动处决与自动处决的模式

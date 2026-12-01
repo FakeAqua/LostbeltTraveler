@@ -1,4 +1,5 @@
 ﻿using ContinentOfJourney.Items;
+using LostbeltTraveler.Core.NetCode;
 using LostbeltTraveler.Globals.Database.Enums;
 using LostbeltTraveler.Globals.Database.List;
 using LostbeltTraveler.Projs.Melee;

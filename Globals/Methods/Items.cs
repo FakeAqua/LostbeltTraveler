@@ -1,4 +1,5 @@
-﻿using LostbeltTraveler.Globals.Database.IDSets;
+﻿using LostbeltTraveler.Core.NetCode;
+using LostbeltTraveler.Globals.Database.IDSets;
 using LostbeltTraveler.Globals.Database.List;
 using LostbeltTraveler.Globals.Executor;
 using LostbeltTraveler.Globals.Instances.Items;

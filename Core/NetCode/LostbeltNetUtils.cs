@@ -1,17 +1,21 @@
 ﻿using LostbeltTraveler.Core.NetCode.Content;
+using LostbeltTraveler.Globals.Players;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace LostbeltTraveler.Core.NetCode
 {
-    // 发送端工具，和 Content 里的处理器一一对应。
-    // 统一的包格式：包头 int（包号）+ byte（玩家编号）+ 各自的载荷，写入顺序必须和 Read 里的读取顺序一致。
-    // 这些都是“把本机输入告诉别人”，所以只在多人客户端发；服务器上没本地输入可发，单人模式也没必要发。
-    // 调用方应该只在变化时发（见 Globals/Players/NetPacket.cs），不要每帧都发。
+    /// <summary>
+    /// 发送端静态方法组，这里目前只给<see cref="LostbeltPlayer.UpdateNetPacket"/>用了
+    /// </summary>
     public static partial class LostbeltNetUtils
     {
-        // 同步准星世界坐标，队友端 player.AimWorldOf() 和 ToMouseVector2() 读的就是它。
+        /// <summary>
+        /// /同步指针世界坐标
+        /// </summary>
+        /// <param name="player"></param>
+        /// <param name="mouseWorld"></param>
         public static void SyncedMouseWorld(this Player player, Vector2 mouseWorld)
         {
             if (Main.netMode != NetmodeID.MultiplayerClient)
@@ -22,7 +26,11 @@ namespace LostbeltTraveler.Core.NetCode
             packet.WriteVector2(mouseWorld);
             packet.Send();
         }
-        // 同步鼠标左键的按住状态。
+        /// <summary>
+        /// 同步鼠标左键按住状态
+        /// </summary>
+        /// <param name="player"></param>
+        /// <param name="mouseLeft"></param>
         public static void SyncedMouseLeft(this Player player, bool mouseLeft)
         {
             if (Main.netMode != NetmodeID.MultiplayerClient)
@@ -33,7 +41,11 @@ namespace LostbeltTraveler.Core.NetCode
             packet.Write(mouseLeft);
             packet.Send();
         }
-        // 同步鼠标右键的按住状态。
+        /// <summary>
+        /// 同步鼠标右键按住状态
+        /// </summary>
+        /// <param name="player"></param>
+        /// <param name="mouseRight"></param>
         public static void SyncedMouseRight(this Player player, bool mouseRight)
         {
             if (Main.netMode != NetmodeID.MultiplayerClient)
@@ -44,8 +56,11 @@ namespace LostbeltTraveler.Core.NetCode
             packet.Write(mouseRight);
             packet.Send();
         }
-        // 同步“武器技能键按下”的那一帧。现在只有处理器、没有发送方，
-        // 需要在联机里让别人看见你的技能起手时，自己在按键那帧调一次 player.SyncedWeaponSkill(true)。
+        /// <summary>
+        /// 同步武器技能键，但我们没有这个东西，喂喂喂
+        /// </summary>
+        /// <param name="player"></param>
+        /// <param name="weaponSkill"></param>
         public static void SyncedWeaponSkill(this Player player, bool weaponSkill)
         {
             if (Main.netMode != NetmodeID.MultiplayerClient)
@@ -56,6 +71,12 @@ namespace LostbeltTraveler.Core.NetCode
             packet.Write(weaponSkill);
             packet.Send();
         }
+        /// <summary>
+        /// 同步冷却时间
+        /// </summary>
+        /// <param name="player"></param>
+        /// <param name="type"></param>
+        /// <param name="timeLeft"></param>
         public static void SyncedCooldown(this Player player, int type, int timeLeft)
         {
             if (Main.netMode == NetmodeID.SinglePlayer)
@@ -70,6 +91,12 @@ namespace LostbeltTraveler.Core.NetCode
                 mp.Send();
             }
         }
+        /// <summary>
+        /// 同步立刻处死的冷却时间
+        /// </summary>
+        /// <param name="player"></param>
+        /// <param name="type"></param>
+        /// <param name="complete"></param>
         public static void SyncedKillCooldown(this Player player, int type, bool complete)
         {
             if (Main.netMode == NetmodeID.SinglePlayer)

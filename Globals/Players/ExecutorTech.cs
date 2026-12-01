@@ -1,4 +1,5 @@
 ﻿using LostbeltTraveler.Globals.Database.List;
+using LostbeltTraveler.Items.Useables;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.Audio;
@@ -15,20 +16,14 @@ namespace LostbeltTraveler.Globals.Players
         /// </summary>
         public bool tacticalExecution = false;
         /// <summary>
-        /// <para>临时手动处决形态切换标志（与 <see cref="tacticalExecution"/> 无关）。</para>
-        /// <para>该字段专门用于处决攻击时动态切换玩家的手持形态（包括手持射弹）。 </para>
-        /// <para>当玩家按下处决键且满足条件时，此字段会被设为 <c>true</c>，并在处决动画结束后需由调用者手动重置为 <c>false</c></para>
-        /// <para>此开关不依赖任何装备，适用于需要临时改变攻击形态的场景（例如使用特殊射弹替换普通投掷物）</para>
+        /// 强制手动处决的标记
+        /// <br>这个只考虑给<see cref="AxeCharm"/>使用，在结果上等同于<see cref="tacticalExecutionManual"/></br>
         /// </summary>
         public bool tacticalExecutionManual = false;
         /// <summary>
         /// 手动处决模式的预输入帧
         /// </summary>
         public int tacticalExecutionInputCache = 0;
-        /// <summary>
-        /// 触发处决时这里的值会设置为true，以在某些地方提供加成效果
-        /// </summary>
-        public bool isExecutionStrikeTriggered = false;
         /// <summary>
         /// 处决字段存储的核心字典。
         /// <br><see langword="Key"/>键为武器的ID，而<see langword="Value"/>值为当前键值下的处决进程</br>
@@ -41,7 +36,6 @@ namespace LostbeltTraveler.Globals.Players
         /// </summary>
         public Dictionary<int, int> ExecutionBuffTimeStored = new Dictionary<int, int>();
         public bool hasSendExecutionTint = false;
-        public int hasSendExecutionTintTimer = 0;
         public bool CanExecutionStrike = false;
         /// <summary>
         /// 支援道具-投刀类的支援效果标记
@@ -56,7 +50,6 @@ namespace LostbeltTraveler.Globals.Players
         /// <br>因此，你可以通过这个东西来多地操作一些需要特殊增强的武器。</br>
         /// </summary>
         public int GeneralWeaponBuffTimer = 0;
-        public int GeneralWeaponIndex = 0;
         public void OnEnterWorldReset()
         {
             //每次进入世界的时候初始化这个列表

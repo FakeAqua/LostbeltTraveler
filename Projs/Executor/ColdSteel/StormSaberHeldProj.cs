@@ -55,7 +55,7 @@ namespace LostbeltTraveler.Projs.Executor.ColdSteel
                 Helper.MaxProgress[0] = (int)(AttackSpeed * .85f);
                 Helper.MaxProgress[1] = (int)(AttackSpeed * .15f);
             }
-            BeginTargetRotation = (Owner.AimWorldOf() - Owner.Center).SafeNormalize(Vector2.UnitX).ToRotation();
+            BeginTargetRotation = (Owner.LocalMouseWorld() - Owner.Center).SafeNormalize(Vector2.UnitX).ToRotation();
             TargetRotation = BeginTargetRotation;
         }
         public override void ProjAI()
@@ -145,7 +145,7 @@ namespace LostbeltTraveler.Projs.Executor.ColdSteel
             Vector2 tarPos = Vector2.Transform(Vector2.UnitX, tForm) * SwingScale * heldScale;
             Projectile.scale = tarPos.Length();
             Projectile.rotation = tarPos.ToRotation() + TargetRotation;
-            TargetRotation = TargetRotation.AngleTowards((Owner.AimWorldOf() - Projectile.Center).SafeNormalize(Vector2.UnitX).ToRotation(), .01f);
+            TargetRotation = TargetRotation.AngleTowards((Owner.LocalMouseWorld() - Projectile.Center).SafeNormalize(Vector2.UnitX).ToRotation(), .01f);
         }
 
         public void UpdateBeginAnimation()
@@ -161,7 +161,7 @@ namespace LostbeltTraveler.Projs.Executor.ColdSteel
             Projectile.scale = tarPos.Length();
             Projectile.rotation = tarPos.ToRotation() + TargetRotation;
             if (easedProgress < .01f)
-                TargetRotation = TargetRotation.AngleTowards((Owner.AimWorldOf() - Projectile.Center).SafeNormalize(Vector2.UnitX).ToRotation(), .5f);
+                TargetRotation = TargetRotation.AngleTowards((Owner.LocalMouseWorld() - Projectile.Center).SafeNormalize(Vector2.UnitX).ToRotation(), .5f);
             else
             {
                 //下面基本上是粒子生成了。
@@ -201,7 +201,7 @@ namespace LostbeltTraveler.Projs.Executor.ColdSteel
         {
             if (!Projectile.IsOwnerSide())
                 return;
-            if (LostbeltNetInput.LocalMouseLeft && !Owner.dead)
+            if (Owner.JustPressLeftClick() && !Owner.dead)
             {
                 if (SwingTime >= 8 && !Projectile.Lostbelt().ExecutionStrike)
                 {

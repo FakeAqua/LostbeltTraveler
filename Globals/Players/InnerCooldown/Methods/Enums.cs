@@ -20,6 +20,7 @@
         BeniEmmaRice,
         WeHaveBookshelf,
         TerraFlamethrowerReuse,
-        FlybackHandTimeBuff
+        FlybackHandTimeBuff,
+        HeartoftheCrystal
     }
 }

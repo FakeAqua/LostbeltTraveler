@@ -240,6 +240,7 @@ DragonSword: {
 EnchantedSwordfish: {
 	DisplayName: Enchanted Swordfish
 	Tooltip: ""
+	BuffDescription: ""
 }
 
 EthrealSwordfish: {
@@ -404,5 +405,37 @@ SupremeGem: {
 
 OnyxYoyo: {
 	DisplayName: Onyx Yoyo
+	Tooltip: ""
+}
+
+PrismBlade: {
+	DisplayName: Prism Blade
+	Tooltip: ""
+}
+
+Hypnagogia: {
+	DisplayName: Sleeping Night
+	Tooltip: ""
+	FlavorTooltips: ""
+}
+
+SpookingAxe: {
+	DisplayName: Spooking Axe
+	Tooltip: ""
+}
+
+GlacialAnthem: {
+	DisplayName: Glacial Anthem
+	Tooltip: ""
+	BuffDescription: ""
+}
+
+VineMonument: {
+	DisplayName: Vine Monument
+	Tooltip: ""
+}
+
+LeafStorm: {
+	DisplayName: Leaf Storm
 	Tooltip: ""
 }

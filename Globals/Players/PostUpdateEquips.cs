@@ -32,7 +32,6 @@ namespace LostbeltTraveler.Globals.Players
 {
     public partial class LostbeltPlayer : ModPlayer
     {
-        // ==================== PostUpdateEquips ====================
         public override void PostUpdateEquips()
         {
             HandleTerraRecipe();
@@ -342,7 +341,7 @@ namespace LostbeltTraveler.Globals.Players
 
         public void TitaniumHeadExecutorShard()
         {
-            bool canUseTitan = titaniumHeadExecutor && Player.HeldItem.IsExecutorWeapon() && Player.MouseLeftOf() && Player.miscCounter % 9 == 0 && !Player.IsInInventory();
+            bool canUseTitan = titaniumHeadExecutor && Player.HeldItem.IsExecutorWeapon() && Player.JustPressLeftClick() && Player.miscCounter % 9 == 0 && !Player.IsInInventory();
             if (!canUseTitan)
                 return;
             int damage = (int)Player.GetTotalDamage<ExecutorDamageClass>().ApplyTo(TitaniumHeadExecutor.ShardDamage);
@@ -462,7 +461,7 @@ namespace LostbeltTraveler.Globals.Players
                 Player.endurance += (1 + Condition.Hardmode.IsMet().ToInt() + DownedBossSystem.downedBarrier.ToInt()) * .05f;
             }
             //幽灵短匕
-            if (Player.MouseLeftOf() && !Player.IsInInventory()
+            if (Player.JustPressLeftClick() && !Player.IsInInventory()
                 && Player.miscCounter % GhostKnife.MarkGhostKnifeAttackSpeed == 0f
                 && KnifeMarkIndex == GetInstance<GhostKnifeMark>().Type
                 && Player.IsOwnerSide())

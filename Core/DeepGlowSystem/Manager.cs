@@ -35,14 +35,11 @@ namespace LostbeltTraveler.Core.DeepGlowSystem
                 action.Clear();
                 return;
             }
-            // 设置着色器参数
             GlowEffect.Parameters["uThreshold"].SetValue(Threshold);
             GlowEffect.Parameters["uIntensity"].SetValue(Intensity);
             GlowEffect.Parameters["uBlurRadius"].SetValue(BlurRadius);
             GlowEffect.Parameters["uSoftKnee"].SetValue(SoftKnee);
-            // 保存当前原版的RT
             var originalTargets = Main.instance.GraphicsDevice.GetRenderTargets();
-            // 提取高亮并绘制
             HighlightTarget.SwapToTarget();
             Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, SamplerState.LinearClamp, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
             while (action.Count > 0)

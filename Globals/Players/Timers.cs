@@ -14,10 +14,6 @@ namespace LostbeltTraveler.Globals.Players
 {
     public partial class LostbeltPlayer : ModPlayer
     {
-        public int swapTimer = 0;
-        public int ruShiWoWenBanTimer = 0;
-        public int globalSoundDelay = 0;
-        public int bookcaseBuffTime = 0;
         public int emblemFirearmTimer = 0;
         public int jellyfishGroupBuffTime = 0;
         public int selfPortraitHealTiming = -1;
@@ -80,6 +76,8 @@ namespace LostbeltTraveler.Globals.Players
                 desterrannachtStack = 0;
             if (!Player.HasBuff<JellyfishGroupBuff>())
                 jellyfishGroupIndex = -1;
+            if (!Player.HasBuff<GlacialAnthemBuff>())
+                frostHealing = 0;
             if (!emblemFirearm)
                 emblemFirearmTimer = 0;
             if (tearEyeBuff > 0)
@@ -130,6 +128,10 @@ namespace LostbeltTraveler.Globals.Players
             {
                 if (Player.miscCounter % 10 == 0 && crimsonCharmReduceTime > 0)
                     crimsonCharmReduceTime--;
+            }
+            if (!heartoftheCrystal||!Player.HasBuff<HeartoftheCrystalBuff>())
+            {
+                heartoftheCrystalManaCounts = 0;
             }
             if (!Player.HasInnerCooldown(InnerCooldownType.ContainedBlastBuff))
                 containedBlastBoomCount = 0;

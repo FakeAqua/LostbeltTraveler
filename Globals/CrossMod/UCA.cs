@@ -1,6 +1,7 @@
 ﻿using ContinentOfJourney.Items;
 using ContinentOfJourney.Items.Material;
 using LostbeltTraveler.Globals.Configs;
+using LostbeltTraveler.Globals.Database.Enums;
 using LostbeltTraveler.Globals.Database.IDSets;
 using LostbeltTraveler.Globals.Database.List;
 using LostbeltTraveler.Items.Materials;
@@ -42,24 +43,24 @@ namespace LostbeltTraveler.Globals.CrossMod
             if (LostbeltTraveler.CrossMod_UCA is null)
                 return;
             int carnage = LostbeltTraveler.CrossMod_UCA.Find<ModItem>("CarnageRay").Type;
-            LostbeltList.ShinyRarityItemDictionary.Add(carnage, Globals.Database.Enums.ShinyRarityType.ScarletRed);
+            LostbeltList.ShinyRarityItemDictionary.Add(carnage, ShinyRarityType.ScarletRed);
             int night = LostbeltTraveler.CrossMod_UCA.Find<ModItem>("NightsRayAlt").Type;
             int shadow = LostbeltTraveler.CrossMod_UCA.Find<ModItem>("ShadowBoltStaffAlt").Type;
-            LostbeltList.ShinyRarityItemDictionary.Add(night, Globals.Database.Enums.ShinyRarityType.ForeverNight);
-            LostbeltList.ShinyRarityItemDictionary.Add(shadow, Globals.Database.Enums.ShinyRarityType.ForeverNight);
+            LostbeltList.ShinyRarityItemDictionary.Add(night, ShinyRarityType.ForeverNight);
+            LostbeltList.ShinyRarityItemDictionary.Add(shadow, ShinyRarityType.ForeverNight);
             int vivid = LostbeltTraveler.CrossMod_UCA.Find<ModItem>("VividClarityAlt").Type;
             int element = LostbeltTraveler.CrossMod_UCA.Find<ModItem>("ElementRayAlt").Type;
             int sword = LostbeltTraveler.CrossMod_UCA.Find<ModItem>("StormRulerAlt").Type;
-            LostbeltList.ShinyRarityItemDictionary.Add(vivid, Globals.Database.Enums.ShinyRarityType.FateWhite);
-            LostbeltList.ShinyRarityItemDictionary.Add(element, Globals.Database.Enums.ShinyRarityType.FateWhite);
-            LostbeltList.ShinyRarityItemDictionary.Add(sword, Globals.Database.Enums.ShinyRarityType.FateWhite);
+            LostbeltList.ShinyRarityItemDictionary.Add(vivid, ShinyRarityType.FateWhite);
+            LostbeltList.ShinyRarityItemDictionary.Add(element, ShinyRarityType.FateWhite);
+            LostbeltList.ShinyRarityItemDictionary.Add(sword, ShinyRarityType.FateWhite);
             ScarletItemIDSets.GiantKiller[sword] = true;
             int terra = LostbeltTraveler.CrossMod_UCA.Find<ModItem>("TerraRay").Type;
-            LostbeltList.ShinyRarityItemDictionary.Add(terra, Globals.Database.Enums.ShinyRarityType.Life);
+            LostbeltList.ShinyRarityItemDictionary.Add(terra, ShinyRarityType.Life);
             int plasma = LostbeltTraveler.CrossMod_UCA.Find<ModItem>("PlasmaRodAlt").Type;
             int soul = LostbeltTraveler.CrossMod_UCA.Find<ModItem>("SoulPiercerAlt").Type;
-            LostbeltList.ShinyRarityItemDictionary.Add(plasma, Globals.Database.Enums.ShinyRarityType.Nebula);
-            LostbeltList.ShinyRarityItemDictionary.Add(soul, Globals.Database.Enums.ShinyRarityType.Nebula);
+            LostbeltList.ShinyRarityItemDictionary.Add(plasma, ShinyRarityType.Nebula);
+            LostbeltList.ShinyRarityItemDictionary.Add(soul, ShinyRarityType.Nebula);
 
         }
     }

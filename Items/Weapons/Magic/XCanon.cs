@@ -9,7 +9,7 @@ using Terraria.ID;
 
 namespace LostbeltTraveler.Items.Weapons.Magic
 {
-    public class AXCannon : LostbeltWeapon
+    public class XCanon : LostbeltWeapon
     {
         public override EnumDamageClass Category => EnumDamageClass.Magic;
         public override void SetStaticDefaults()
@@ -23,7 +23,7 @@ namespace LostbeltTraveler.Items.Weapons.Magic
             Item.SetUpRarityPrice(ItemRarityID.Yellow);
             Item.useStyle = ItemUseStyleID.Shoot;
             Item.knockBack = 3;
-            Item.shoot = ProjectileType<AXCannonHeldProj>();
+            Item.shoot = ProjectileType<XCanonHeldProj>();
             Item.useTime = Item.useAnimation = 12;
             Item.mana = 12;
             Item.shootSpeed = 16;
@@ -36,7 +36,7 @@ namespace LostbeltTraveler.Items.Weapons.Magic
         {
             if (!player.IsOwnerSide())
                 return;
-            if (player.HasProj<AXCannonHeldProj>(out int projID))
+            if (player.HasProj<XCanonHeldProj>(out int projID))
                 return;
             int projDamage = (int)player.GetTotalDamage(Item.DamageType).ApplyTo(Item.damage);
             Projectile proj = Projectile.NewProjectileDirect(player.GetSource_ItemUse(Item), player.Center, Vector2.Zero, projID, 0, Item.knockBack, player.whoAmI);

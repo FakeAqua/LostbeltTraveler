@@ -945,3 +945,21 @@ PrestigiousEnergyRifle: {
 		雷罚会短暂禁锢旧日军团的敌人
 		'''
 }
+
+BloodMoonMachet: {
+	// DisplayName: Blood Moon Machet
+	// Tooltip: ""
+	// ExecutionStrike: ""
+}
+
+FrostbiteBlossomCane: {
+	// DisplayName: Frostbite Blossom Cane
+	// Tooltip: ""
+	// ExecutionStrike: ""
+}
+
+HellfireBlossomCane: {
+	// DisplayName: Hellfire Blossom Cane
+	// Tooltip: ""
+	// ExecutionStrike: ""
+}

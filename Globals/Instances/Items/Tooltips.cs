@@ -417,6 +417,14 @@ namespace LostbeltTraveler.Globals.Instances.Items
                     RarityDrawHelper.DrawCustomTooltipLine(line, Color.White, Color.White, Color.Black, 1f);
                 }
             }
+            if(LocalPlayer.Lostbelt().EnchantedBundle()&&item.type == ItemID.EnchantedSword)
+            {
+                if ((line.Mod == "Terraria" && line.Name == "CritChance")||(line.Mod == "Terraria" && line.Name == "Damage")||(line.Mod=="Terraria"&&line.Name=="ItemName"))
+                {
+                    RarityDrawHelper.DrawCustomTooltipLine(line, Color.LightSkyBlue, Color.White, Color.MidnightBlue, 1f);
+                }
+
+            }
             if (!LostbeltConfigClient.Instance.SpecialRarity)
                 return;
             if (line.Name == item.Lostbelt().ItemBelongTo + "Name" && line.Mod == Mod.Name)

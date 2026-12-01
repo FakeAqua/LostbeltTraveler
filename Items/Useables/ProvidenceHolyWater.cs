@@ -22,38 +22,28 @@ namespace LostbeltTraveler.Items.Useables
         {
             Item.SetUpRarityPrice(ItemRarityID.Cyan);
             Item.Lostbelt().drawFlavorTooltip = true;
-            Item.healMana = 10;
-            Item.consumable = false;
+            Item.useStyle = ItemUseStyleID.DrinkLiquid;
+            Item.useTime = Item.useAnimation = 30;
+            Item.consumable = true;
         }
-        public override void GetHealMana(Player player, bool quickHeal, ref int healValue)
+        public override bool CanUseItem(Player player)
         {
-            healValue = player.Lostbelt().providenceHolyWaterHealMana + 10;
+            return !player.Lostbelt().providenceHolyWater;
         }
-        public override void HoldItem(Player player)
+        public override bool? UseItem(Player player)
         {
-            player.Lostbelt().drawUseableItemIcon = Type;
-            for (int i = 0; i < player.inventory.Length; i++)
-            {
-                Item item = player.inventory[i];
-                if (item.IsAir || item is null)
-                    continue;
-                bool isWeapon = item.damage < 1 && item.pick == 0 && item.axe == 0 && item.hammer == 0 && item.healMana > 0;
-                if (isWeapon && item.type != Type)
-                {
-                    item.Lostbelt().setTintIcon = true;
-                }
-            }
-        }
-        public override void ModifyTooltips(List<TooltipLine> tooltips)
-        {
-            tooltips.FindReplaceWithHotkeyString(LostbeltKeybinds.GeneralActionKeybind);
+            if (player.Lostbelt().providenceHolyWater)
+                return null;
+            player.Lostbelt().providenceHolyWater = true;
+            return true;
         }
         public override void AddRecipes()
         {
             CreateRecipe().
+                AddIngredient(ItemID.ManaFlower).
                 AddIngredient(ItemID.GreaterManaPotion, 30).
-                AddIngredient(ItemID.Star, 30).
-                AddTile(TileID.CrystalBall).
+                AddIngredient(ItemID.FragmentNebula, 30).
+                AddTile(TileID.LunarCraftingStation).
                 Register();
         }
     }

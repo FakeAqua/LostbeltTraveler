@@ -38,7 +38,6 @@ namespace LostbeltTraveler.Globals.Systems
                 return;
             ILCursor cursor = new(il);
 
-            // ───── 第一段：定位位置计算完成点 ─────
             if (!cursor.TryGotoNext(
                 MoveType.After,
                 i => i.MatchCall<Vector2>("op_Division"),
@@ -47,15 +46,14 @@ namespace LostbeltTraveler.Globals.Systems
                 i => i.MatchLdcR4(0f),
                 i => i.MatchCall<Vector2>(".ctor")))
             {
-                LostbeltTraveler.Instance.Logger.Warn("[LostbeltTraveler] 未找到热键栏物品名位置计算点，IL 注入失败。");
+                LostbeltTraveler.Instance.Logger.Warn("[LostbeltTraveler]未找到热键栏物品名位置计算点，IL注入失败。");
                 return;
             }
 
-            // 插入跳转，跳过原版 DrawString 段
+            //插入跳转，跳过原版DrawString段
             ILLabel skipLabel = cursor.DefineLabel();
             cursor.EmitBr(skipLabel);
 
-            // ───── 第二段：定位原版 DrawString 调用点 ─────
             if (!cursor.TryGotoNext(
                 MoveType.After,
                 i => i.MatchLdloc(4),
@@ -64,19 +62,15 @@ namespace LostbeltTraveler.Globals.Systems
                 i => i.MatchLdcR4(0f),
                 i => i.MatchCall(typeof(DynamicSpriteFontExtensionMethods), "DrawString")))
             {
-                LostbeltTraveler.Instance.Logger.Warn("[LostbeltTraveler] 未找到原版 DrawString 调用点，IL 注入失败。");
+                LostbeltTraveler.Instance.Logger.Warn("[LostbeltTraveler]未找到原版DrawString调用点，IL注入失败。");
                 return;
             }
 
-            // 标记跳转目标：执行到这里时原版白色绘制已被跳过
             cursor.MarkLabel(skipLabel);
 
-            // ───── 第三段：插入自定义绘制 ─────
-            // 原版在 GUIHotbarDrawInner 里的局部变量布局：ldloc.0 = text, ldloc.3 = position
-            // 这两个局部变量在原版整个方法内有效，跳转过来后仍然可以读取
             cursor.EmitLdloc(0);
             cursor.EmitLdloc(3);
-            cursor.EmitDelegate<Action<string, Vector2>>(DrawColoredHotbarName);
+            cursor.EmitDelegate(DrawColoredHotbarName);
         }
         public static void DrawColoredHotbarName(string text, Vector2 position)
         {
@@ -108,6 +102,8 @@ namespace LostbeltTraveler.Globals.Systems
         }
         private bool On_ShimmerTransforms_IsItemTransformLocked(On_ShimmerTransforms.orig_IsItemTransformLocked orig, int type)
         {
+            if (!LostbeltConfigServer.Instance.AnomalousInfestation)
+                return orig(type);
             if (type == ItemType<MonkHead>() || type == ItemType<ShinobiHead>())
             {
                 return !Condition.DownedGolem.IsMet();
@@ -124,6 +120,10 @@ namespace LostbeltTraveler.Globals.Systems
             if (type == ItemID.PrincessWeapon)
             {
                 return !Condition.DownedPlantera.IsMet();
+            }
+            if(type == ItemID.Starfury)
+            {
+                return !Condition.DownedGolem.IsMet();
             }
             return orig(type);
 

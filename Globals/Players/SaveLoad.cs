@@ -17,6 +17,7 @@ namespace LostbeltTraveler.Globals.Players
             tag.Add(nameof(crimsonScytheSlayNPCType), crimsonScytheSlayNPCType);
             tag.Add(nameof(brimstoneHeartKilling), brimstoneHeartKilling);
             ScarletSave(ref tag, giveMagicStorage);
+            tag.Add("Scarlet:" + nameof(providenceHolyWater), providenceHolyWater);
             tag.Add("Scarlet:" + nameof(terrariaRecipeEatenList), terrariaRecipeEatenList);
             tag.Add("Scarlet:" + nameof(terrariaRecipeEatenListTrash), terrariaRecipeEatenListTrash);
             tag.Add("Scarlet:" + nameof(terrariaRecipeNotEatenList), terrariaRecipeNotEatenList);
@@ -42,6 +43,7 @@ namespace LostbeltTraveler.Globals.Players
             terrariaRecipeEatenList = (List<string>)tag.GetList<string>("Scarlet:" + nameof(terrariaRecipeEatenList));
             terrariaRecipeEatenListTrash = (List<string>)tag.GetList<string>("Scarlet:" + nameof(terrariaRecipeEatenListTrash));
             terrariaRecipeEatenFoodCounts = tag.GetInt("Scarlet:" + nameof(terrariaRecipeEatenFoodCounts));
+            providenceHolyWater = tag.GetBool("Scarlet:" + nameof(providenceHolyWater));
             ScarletLoadBool(ref tag, ref giveMagicStorage);
             ScarletLoadBool(ref tag, ref giveMollyScythe);
         }

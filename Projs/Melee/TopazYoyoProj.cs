@@ -99,6 +99,7 @@ namespace LostbeltTraveler.Projs.Melee
             DoBehaviourSapphire();
             DoBehaviourAmber();
             DoBehaviourDiamond();
+            DoBehaviourOnyx();
             base.ProjAI();
         }
         #region 宝石悠悠球的行为逻辑

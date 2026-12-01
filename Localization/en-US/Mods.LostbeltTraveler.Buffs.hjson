@@ -271,3 +271,18 @@ CursedHeavyUpgrade: {
 	DisplayName: Cursed Heavy Upgrade
 	Description: Mods.LostbeltTraveler.Buffs.CursedHeavyUpgrade.Description
 }
+
+HeartoftheCrystalBuff: {
+	DisplayName: Heartofthe Crystal Buff
+	Description: Mods.LostbeltTraveler.Buffs.HeartoftheCrystalBuff.Description
+}
+
+GlacialAnthemBuff: {
+	DisplayName: Glacial Anthem Buff
+	Description: Mods.LostbeltTraveler.Buffs.GlacialAnthemBuff.Description
+}
+
+EnchantOrderBuff: {
+	DisplayName: Enchant Order Buff
+	Description: Mods.LostbeltTraveler.Buffs.EnchantOrderBuff.Description
+}

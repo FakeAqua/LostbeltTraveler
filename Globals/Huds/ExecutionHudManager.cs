@@ -187,23 +187,5 @@ namespace LostbeltTraveler.Globals.Huds
             else
                 CurExecutionCounter = 0;
         }
-        public override void ModifyInterfaceLayers(List<GameInterfaceLayer> layers)
-        {
-            if (Main.dedServ)
-                return;
-            if (!LostbeltConfigClient.Instance.DrawExecutionCounter)
-                return;
-            if (LocalPlayer.HeldItem.DamageType != ExecutorDamageClass.Instance)
-                return;
-            int mouseIndex = layers.FindIndex(layer => layer.Name == "Vanilla: Mouse Text");
-            if (mouseIndex != -1)
-            {
-                layers.Insert(mouseIndex, new LegacyGameInterfaceLayer("Lostbelt: ExecutorBar", delegate ()
-                {
-                    //Main.spriteBatch.Draw(ExecutionTarget2D, new Vector2(Main.screenWidth / 2, Main.screenHeight / 2), null, Color.White, 0, ExecutionTarget2D.Size() / 2, 1f, 0, 0f);
-                    return true;
-                }, InterfaceScaleType.UI));
-            }
-        }
     }
 }

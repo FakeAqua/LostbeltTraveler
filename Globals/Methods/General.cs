@@ -1,4 +1,5 @@
-﻿using LostbeltTraveler.Globals.Database.IDSets;
+﻿using LostbeltTraveler.Core.NetCode;
+using LostbeltTraveler.Globals.Database.IDSets;
 using LostbeltTraveler.Globals.Instances.Items;
 using LostbeltTraveler.Globals.Instances.NPCs;
 using LostbeltTraveler.Globals.Instances.Projs;
@@ -54,19 +55,6 @@ namespace LostbeltTraveler.Globals.Methods
         /// <param name="distance"></param>
         /// <returns></returns>
         public static float TilePixel(float distance) => distance * 16f;
-        public static Vector2 LocalMouseWorld(this Player player) => player.Lostbelt().SyncedMouseWorld;
-        public static bool PressLeftAndRightClick(this Player player)
-        {
-            return player.Lostbelt().MouseLeft && player.Lostbelt().MouseRight;
-        }
-        public static bool JustPressLeftClick(this Player player)
-        {
-            return player.Lostbelt().MouseLeft && !player.Lostbelt().MouseRight;
-        }
-        public static bool JustPressRightClick(this Player player)
-        {
-            return !player.Lostbelt().MouseLeft && player.Lostbelt().MouseRight;
-        }
         public static void RestoreHealthByPercent(this Player player, float ratios)
         {
             float clampValue = Clamp(ratios, 0, 1);

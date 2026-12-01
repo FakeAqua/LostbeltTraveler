@@ -292,3 +292,22 @@ CursedHeavyUpgrade: {
 		最大可堆叠至10层
 		'''
 }
+
+HeartoftheCrystalBuff: {
+	DisplayName: 水晶祝福
+	Description:
+		'''
+		根据使用的魔力药水减少魔力消耗量
+		当前减少0点
+		'''
+}
+
+GlacialAnthemBuff: {
+	DisplayName: 寒霜馈赠
+	Description: 一份极地的礼物
+}
+
+EnchantOrderBuff: {
+	DisplayName: 附魔指令
+	Description: 附魔的力量指引着你
+}
