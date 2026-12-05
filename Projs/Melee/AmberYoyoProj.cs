@@ -45,7 +45,9 @@ namespace LostbeltTraveler.Projs.Melee
         }
         public override bool PreDraw(ref Color lightColor)
         {
-            Projectile.GetProjDrawData(out Texture2D projTex, out Vector2 drawPos, out Vector2 ori);
+            Projectile.GetProjDrawData(out Texture2D projTex, out Vector2 drawPos, out Vector2 _);
+            Rectangle frame = projTex.Frame(8, 1, 4, 0);
+           Vector2 ori = frame.Size() / 2f;
             Color innerColor = Color.Lerp(Color.OrangeRed, Color.White, .325f) * .7f;
             Color outterColor = Color.Goldenrod * .8f;
             if (GemStringAmethyst)
@@ -56,7 +58,6 @@ namespace LostbeltTraveler.Projs.Melee
                 DrawAmethystSmear(Projectile, innerColor, outterColor, 2.5f, -PiOver2);
             }
 
-            int length = Projectile.oldPos.Length;
             SB.EnterShaderArea();
             DrawTrails(LostbeltModAssets.Trail_MegaBeam.Texture, Color.Orange, 1.9f, 1f, -50);
             DrawTrails(LostbeltModAssets.Trail_BloomDualLine.Texture, Color.Orange, 1f, 1f, 0);
@@ -68,8 +69,8 @@ namespace LostbeltTraveler.Projs.Melee
             SB.EndShaderArea();
             SB.EndShaderArea();
             for (int i = 0; i < 8; i++)
-                SB.FastDraw(projTex, drawPos + Main.rand.NextVector2Circular(1.5f, 1.5f) + (TwoPi / 8f * i).ToRotationVector2() * 1.5f, Color.Orange.ToAddColor(), Projectile.rotation, projTex.Size() / 2f, Projectile.scale, 0);
-            SB.FastDraw(projTex, drawPos, Color.White, Projectile.rotation, projTex.Size() / 2f, Projectile.scale, 0);
+                SB.Draw(projTex, drawPos + Main.rand.NextVector2Circular(1.5f, 1.5f) + (TwoPi / 8f * i).ToRotationVector2() * 1.5f,frame, Color.Orange.ToAddColor(), Projectile.rotation, ori, Projectile.scale,0, 0);
+            SB.Draw(projTex, drawPos,frame, Color.White, Projectile.rotation, ori, Projectile.scale, 0,0);
             return false;
         }
         public void DrawString()

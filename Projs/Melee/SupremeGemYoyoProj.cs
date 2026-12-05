@@ -11,9 +11,7 @@ using Terraria.ID;
 namespace LostbeltTraveler.Projs.Melee
 {
     public class SupremeGemYoyoProj : LostbeltProjs, IPixelatedRenderer
-
     {
-        public override string Texture => GetInstance<DiamondYoyoProj>().Texture;
         public override EnumDamageClass Category => EnumDamageClass.Melee;
         public float RotationSpeed = 0;
         public List<Vector2> OldPos = new List<Vector2>();

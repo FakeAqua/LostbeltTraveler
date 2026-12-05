@@ -4,17 +4,13 @@ using LostbeltTraveler.Core.Primitives.Trail;
 using LostbeltTraveler.Globals.Classes;
 using LostbeltTraveler.Globals.Database.Enums;
 using ReLogic.Content;
-using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.ID;
 
 namespace LostbeltTraveler.Projs.Magic
 {
-    public class UndyingFlameSpirit:LostbeltProjs, IPixelatedRenderer
+    public class UndyingFlameSpirit : LostbeltProjs, IPixelatedRenderer
     {
         public override EnumDamageClass Category => EnumDamageClass.Magic;
         public override string Texture => LostbeltModAssets.InvisAsset.Path;
@@ -72,7 +68,7 @@ namespace LostbeltTraveler.Projs.Magic
         }
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
-            target.AddBuff(BuffID.ShadowFlame,300);
+            target.AddBuff(BuffID.ShadowFlame, 300);
         }
         public void RenderPixelated(SpriteBatch sb)
         {
@@ -136,7 +132,7 @@ namespace LostbeltTraveler.Projs.Magic
             Vector2 shrinkScale = new Vector2(OverallProgress, EaseOutBack(OverallProgress));
             Vector2 drawPos = Projectile.Center - Main.screenPosition;
             Texture2D orb = LostbeltModAssets.Particle_ShinyOrb.Value;
-            Vector2 overallOrb = new Vector2(1.25f, .5f) * Projectile.scale*.7f;
+            Vector2 overallOrb = new Vector2(1.25f, .5f) * Projectile.scale * .7f;
             SpriteEffects se = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
             SB.FastDraw(orb, drawPos + Projectile.SafeDir() * 0, Color.DarkViolet.ToAddColor(), Projectile.rotation, orb.Size() / 2f, 0.9f * OverallProgress * overallOrb);
             SB.FastDraw(orb, drawPos + Projectile.SafeDir() * 0, Color.Violet.ToAddColor() * .95f, Projectile.rotation, orb.Size() / 2f, 0.7f * OverallProgress * overallOrb);
@@ -148,7 +144,7 @@ namespace LostbeltTraveler.Projs.Magic
                 Vector2 oldPos = Projectile.oldPos[i] + Projectile.Size / 2f - Main.screenPosition;
                 float oldRot = Projectile.oldRot[i] - PiOver2;
                 Color c = Color.Lerp(Color.SkyBlue, Color.CornflowerBlue, EaseOutCubic(progress));
-                Vector2 scale = (1f - (EaseOutCubic(progress) * 0.5f)) * Projectile.scale * shrinkScale * .85f*.7f;
+                Vector2 scale = (1f - (EaseOutCubic(progress) * 0.5f)) * Projectile.scale * shrinkScale * .85f * .7f;
                 float opac = Lerp(.85f, 0f, progress) * .85f;
                 SB.Draw(projTex, oldPos + Main.rand.NextVector2Circular(1.5f, 1.5f), frame, c.ToAddColor(50) * .6f * opac * opac, oldRot, ori, scale * 1.05f, se, 0);
                 Color c2 = Color.Lerp(Color.White, Color.DarkViolet, EaseOutCubic(progress));

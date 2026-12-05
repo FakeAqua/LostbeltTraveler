@@ -2,19 +2,13 @@
 using LostbeltTraveler.Globals.Classes;
 using LostbeltTraveler.Globals.Database.Enums;
 using LostbeltTraveler.Projs.Melee;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.DataStructures;
-using Terraria.GameContent.UI;
 using Terraria.ID;
 
 namespace LostbeltTraveler.Items.Weapons.Melee
 {
-    internal class VineMonument:LostbeltWeapon
+    public class VineMonument : LostbeltWeapon
     {
         public override EnumDamageClass Category => EnumDamageClass.Melee;
         public override void ExSD()
@@ -34,7 +28,7 @@ namespace LostbeltTraveler.Items.Weapons.Melee
         }
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
         {
-             Vector2 dir = (player.LocalMouseWorld() - player.Center).SafeNormalize(Vector2.UnitX);
+            Vector2 dir = (player.LocalMouseWorld() - player.Center).SafeNormalize(Vector2.UnitX);
             Projectile proj = Projectile.NewProjectileDirect(source, position, velocity, type, damage, knockback, player.whoAmI);
             ((VineMonumentHeldProj)proj.ModProjectile).TargetRotation = dir.ToRotation();
             ((VineMonumentHeldProj)proj.ModProjectile).Flip = Main.rand.NextBool();

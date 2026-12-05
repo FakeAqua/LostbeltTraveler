@@ -5,7 +5,6 @@ using LostbeltTraveler.Core.Cooldowns;
 using LostbeltTraveler.Core.NetCode;
 using LostbeltTraveler.Core.ParticleECS;
 using LostbeltTraveler.Globals.Graphics.Particles;
-using LostbeltTraveler.Globals.Keybinds;
 using LostbeltTraveler.Items.Accessories;
 using LostbeltTraveler.Items.Weapons.Executor.ColdSteel;
 using LostbeltTraveler.Projs.General;

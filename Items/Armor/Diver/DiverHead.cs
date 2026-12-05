@@ -13,8 +13,6 @@ namespace LostbeltTraveler.Items.Armor.Diver
     [AutoloadEquip(EquipType.Head)]
     public class DiverHead : LostbeltArmor
     {
-        public override int[] ArmorSlots => [Type, ItemType<DiverBody>(), ItemType<DiverLegs>()];
-        public override bool SetUpArmorSet => true;
         public float DamageAdd = .05f;
         public override void ExSD()
         {
@@ -22,22 +20,19 @@ namespace LostbeltTraveler.Items.Armor.Diver
             Item.SetUpRarityPrice(ItemRarityID.Orange);
             Item.Lostbelt().drawBuffIconAndDetail = true;
         }
-        public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(DamageAdd.ToPercent());
-        public override void UpdateArmorSetBetter(Player player, string setBonusPath)
+        public override bool IsArmorSet(Item head, Item body, Item legs)
         {
-            player.setBonus += "\n" + setBonusPath.ToLangValue();
+            return head.type == Type && body.type == ItemType<DiverBody>() && legs.type == ItemType<DiverLegs>();
+        }
+        public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(DamageAdd.ToPercent());
+        public override void UpdateArmorSet(Player player)
+        {
+            player.setBonus += "\n" + this.GetLocalization("SetBonus").Value;
             player.Lostbelt().diverArmor = true;
         }
         public override void UpdateEquip(Player player)
         {
             player.GetDamage<ExecutorDamageClass>() += DamageAdd;
-        }
-        public override void AddRecipes()
-        {
-            CreateRecipe().
-                AddIngredient(ItemType<AnglerCoin>(), 36).
-                AddTile(TileType<FishmenFreeMarketTradingSystem>()).
-                Register();
         }
     }
 }

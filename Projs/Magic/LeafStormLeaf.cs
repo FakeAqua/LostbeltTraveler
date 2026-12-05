@@ -3,20 +3,14 @@ using LostbeltTraveler.Core.PixelatedRender;
 using LostbeltTraveler.Core.Primitives.Trail;
 using LostbeltTraveler.Globals.Classes;
 using LostbeltTraveler.Globals.Database.Enums;
-using LostbeltTraveler.Globals.Graphics.ParticleECS;
-using rail;
 using ReLogic.Content;
-using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.ID;
 
 namespace LostbeltTraveler.Projs.Magic
 {
-    public class LeafStormLeaf: LostbeltProjs, IPixelatedRenderer
+    public class LeafStormLeaf : LostbeltProjs, IPixelatedRenderer
     {
         public override EnumDamageClass Category => EnumDamageClass.Magic;
         public override string Texture => LostbeltModAssets.InvisAsset.Path;
@@ -50,17 +44,17 @@ namespace LostbeltTraveler.Projs.Magic
             Projectile.spriteDirection = Projectile.direction = (Projectile.velocity.X > 0).ToDirectionInt();
             Projectile.AddFrames(3, 5);
             bool useGrav = true;
-            if(HitTile)
+            if (HitTile)
             {
-                if(Projectile.GetTargetSafe(out NPC target))
-                    {
+                if (Projectile.GetTargetSafe(out NPC target))
+                {
                     useGrav = false;
-                    Projectile.HomingTarget(target.Center, -1, 8, 10,5);
+                    Projectile.HomingTarget(target.Center, -1, 8, 10, 5);
                 }
             }
-            if(useGrav)
+            if (useGrav)
             {
-            Projectile.AffactedByGrav(1, 1, 0.05f);
+                Projectile.AffactedByGrav(1, 1, 0.05f);
 
             }
             if (Projectile.IsOutScreen())
@@ -92,7 +86,7 @@ namespace LostbeltTraveler.Projs.Magic
         }
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
-            target.AddBuff(BuffID.Venom,300);
+            target.AddBuff(BuffID.Venom, 300);
             Owner.AddBuff(BuffID.DryadsWard, 300);
             ScarletSound(SoundID.Grass, Projectile.Center);
             for (int i = 0; i < 4; i++)

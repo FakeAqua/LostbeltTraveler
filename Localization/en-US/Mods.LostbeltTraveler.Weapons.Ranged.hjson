@@ -56,3 +56,8 @@ RadiantBlazeDawn: {
 	DisplayName: Radiant Blaze Dawn
 	Tooltip: Allows passing through walls
 }
+
+BurningLife: {
+	DisplayName: Burning Life
+	Tooltip: ""
+}

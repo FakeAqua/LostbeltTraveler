@@ -129,7 +129,7 @@ namespace LostbeltTraveler.Globals.Players
                 if (Player.miscCounter % 10 == 0 && crimsonCharmReduceTime > 0)
                     crimsonCharmReduceTime--;
             }
-            if (!heartoftheCrystal||!Player.HasBuff<HeartoftheCrystalBuff>())
+            if (!heartoftheCrystal || !Player.HasBuff<HeartoftheCrystalBuff>())
             {
                 heartoftheCrystalManaCounts = 0;
             }

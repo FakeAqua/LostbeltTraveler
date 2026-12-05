@@ -6,7 +6,6 @@ namespace LostbeltTraveler.Globals.Graphics.Particles
 {
     public class ShinyOrbParticle : BaseParticle
     {
-        public int BlendStateType;
         public override BlendState UseBlendStateID => TheBlendState;
         public BlendState TheBlendState = BlendState.Additive;
         public bool AffectedByGravity = false;
@@ -21,7 +20,6 @@ namespace LostbeltTraveler.Globals.Graphics.Particles
             DrawColor = InitColor = color;
             Lifetime = lifeTime;
             Scale = scale;
-            BlendStateType = BlendStateID.Additive;
             FadeOut = 1f;
         }
         public ShinyOrbParticle(Vector2 position, Vector2 velocity, Color color, int lifeTime, float scale, BlendState blendState = null, bool affactedByGravity = false, bool glowCenter = true, float glowCenterScale = 0.5f)

@@ -8,6 +8,7 @@ namespace LostbeltTraveler.Projs.Pets
 {
     public class WatcherProj : LostbeltPetProjs
     {
+        public override int LinkedBuff => BuffType<WatcherBuff>();
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();

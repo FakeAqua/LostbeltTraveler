@@ -1,19 +1,12 @@
-﻿using Humanizer;
-using LostbeltTraveler.Core.ParticleECS;
+﻿using LostbeltTraveler.Core.ParticleECS;
 using LostbeltTraveler.Globals.Classes;
 using LostbeltTraveler.Globals.Database.Enums;
 using LostbeltTraveler.Projs.Executor.Thrown;
-using Microsoft.Build.Construction;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 
 namespace LostbeltTraveler.Projs.Melee
 {
-    internal class GlacialAnthemSnowflake:LostbeltProjs
+    internal class GlacialAnthemSnowflake : LostbeltProjs
     {
         public override EnumDamageClass Category => EnumDamageClass.Melee;
         public override string Texture => GetInstance<FrostHammerExecution>().Texture;
@@ -39,10 +32,10 @@ namespace LostbeltTraveler.Projs.Melee
         {
             Timer++;
             OverallScale = Lerp(OverallScale, 1, 0.12f);
-            float progress = 1-Utils.GetLerpValue(0f, Projectile.MaxUpdates * 20f, Timer, true);
-            Projectile.rotation += Lerp(.05f,.2f,progress) * (Projectile.velocity.X > 0 ? 1 : -1);
+            float progress = 1 - Utils.GetLerpValue(0f, Projectile.MaxUpdates * 20f, Timer, true);
+            Projectile.rotation += Lerp(.05f, .2f, progress) * (Projectile.velocity.X > 0 ? 1 : -1);
             Projectile.velocity *= .94f;
-if (Main.rand.NextBool())
+            if (Main.rand.NextBool())
                 ECSParticle.SmokeParticle(Projectile.Center.ToRandCirclePos(16) - Projectile.velocity, Projectile.velocity / 2f,
                     RandLerpColor(Color.SkyBlue, Color.White), 40, RandRotTwoPi, .65f, 0.35f * Main.rand.NextFloat(.9f, 1.1f), Main.rand.NextBool(), BlendState.Additive);
             if (Main.rand.NextBool())
@@ -59,20 +52,20 @@ if (Main.rand.NextBool())
         }
         public override void OnKill(int timeLeft)
         {
-            for(int i =0;i<5;i++)
+            for (int i = 0; i < 5; i++)
             {
-                    float args = Projectile.rotation+ (TwoPi / 5f * i);
-                Projectile proj = Projectile.NewProjectileDirect(Projectile.GetSource_FromThis(), Projectile.Center, args.ToRotationVector2() * 8, 
+                float args = Projectile.rotation + (TwoPi / 5f * i);
+                Projectile proj = Projectile.NewProjectileDirect(Projectile.GetSource_FromThis(), Projectile.Center, args.ToRotationVector2() * 8,
                     ProjectileType<GlacialAnthemBullet>(), Projectile.originalDamage, Projectile.knockBack, Projectile.owner);
                 proj.ai[1] = 1;
                 proj.tileCollide = false;
                 proj.penetrate = 1;
-                for (int j =0;j<16;j++)
+                for (int j = 0; j < 16; j++)
                 {
                     ECSParticle.LightntingGlow(Projectile.Center.ToRandCirclePos(5), args.ToRotationVector2() * Main.rand.NextFloat() * 8f, Color.LightSkyBlue, 40, 1, 0.4f);
                 }
             }
-             float scale = .42f;
+            float scale = .42f;
             ECSParticle.CrossGlow(Projectile.Center, Color.RoyalBlue, 45, 1, scale, 0.1f, BlendState.Additive);
             ECSParticle.CrossGlow(Projectile.Center, Color.SkyBlue, 45, 1, scale * .95f, 0.1f, BlendState.Additive);
             ECSParticle.CrossGlow(Projectile.Center, Color.White, 45, 1, scale * .9f, 0.1f, BlendState.Additive);
@@ -83,12 +76,12 @@ if (Main.rand.NextBool())
                 ECSParticle.SmokeParticle(Projectile.Center.ToRandCirclePos(2f), RandVelTwoPi(9f), RandLerpColor(Color.RoyalBlue, Color.SkyBlue), 45, RandRotTwoPi, .81f, .41f, Main.rand.NextBool(), BlendState.Additive);
             for (int i = 0; i < 16; i++)
                 ECSParticle.LiliesFire(Projectile.Center.ToRandCirclePos(2f), RandVelTwoPi(13f), RandLerpColor(Color.RoyalBlue, Color.SkyBlue), 45, RandRotTwoPi, .81f, .31f, true, BlendState.Additive);
-            ScarletSound(LostbeltSoundAssets.Frostwave_LightRelease, Projectile.Center,.46f,1,pitch:-.4f);
+            ScarletSound(LostbeltSoundAssets.Frostwave_LightRelease, Projectile.Center, .46f, 1, pitch: -.4f);
             base.OnKill(timeLeft);
         }
         public override bool PreDraw(ref Color lightColor)
         {
-                        Projectile.GetProjDrawData(out Texture2D projTex, out Vector2 drawPos, out Vector2 ori);
+            Projectile.GetProjDrawData(out Texture2D projTex, out Vector2 drawPos, out Vector2 ori);
             Texture2D star = LostbeltModAssets.Particle_ShinyOrb.Value;
             Vector2 starScale = new Vector2(1.35f, 1.35f);
             float rot = 0;

@@ -899,3 +899,21 @@ HellfireBlossomCane: {
 	Tooltip: ""
 	ExecutionStrike: ""
 }
+
+JoustingNormalExecutor: {
+	ExecutionStrike: Mods.LostbeltTraveler.Weapons.Executor.JoustingNormalExecutor.ExecutionStrike
+	DisplayName: Jousting Normal Executor
+	Tooltip: ""
+}
+
+JoustingHallowedExecutor: {
+	ExecutionStrike: Mods.LostbeltTraveler.Weapons.Executor.JoustingHallowedExecutor.ExecutionStrike
+	DisplayName: Jousting Hallowed Executor
+	Tooltip: ""
+}
+
+JoustingShadowExecutor: {
+	ExecutionStrike: Mods.LostbeltTraveler.Weapons.Executor.JoustingShadowExecutor.ExecutionStrike
+	DisplayName: Jousting Shadow Executor
+	Tooltip: ""
+}

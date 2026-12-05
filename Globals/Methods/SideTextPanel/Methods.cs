@@ -47,7 +47,7 @@ namespace LostbeltTraveler.Globals.Methods.SideTextPanel
                     lengthX = size.X;
             }
             //临时存一下这个tooltip的文本长度，我们需要用来修正tooltip框的位置
-            float cacheX = lengthX+30;
+            float cacheX = lengthX + 30;
             //x已经是Tooltip的左起点了。算出最大的长度之后需要再补上30个像素
             x += (int)cacheX;
 
@@ -111,7 +111,7 @@ namespace LostbeltTraveler.Globals.Methods.SideTextPanel
                     lengthX = size.X;
             }
             //临时存一下这个tooltip的文本长度，我们需要用来修正tooltip框的位置
-            float cacheX = lengthX+30;
+            float cacheX = lengthX + 30;
             //x已经是Tooltip的左起点了。算出最大的长度之后需要再补上30个像素
             x += (int)cacheX;
 
@@ -211,7 +211,7 @@ namespace LostbeltTraveler.Globals.Methods.SideTextPanel
                     lengthX = size.X;
             }
             //临时存一下这个tooltip的文本长度，我们需要用来修正tooltip框的位置
-            float cacheX = lengthX+30;
+            float cacheX = lengthX + 30;
             //x已经是Tooltip的左起点了。算出最大的长度之后需要再补上30个像素
             x += (int)cacheX;
             //在这里再重新设置字体为我们需要实际绘制的版本
@@ -266,7 +266,7 @@ namespace LostbeltTraveler.Globals.Methods.SideTextPanel
                     lengthX = size.X;
             }
             //临时存一下这个tooltip的文本长度，我们需要用来修正tooltip框的位置
-            float cacheX = lengthX+30;
+            float cacheX = lengthX + 30;
             //x已经是Tooltip的左起点了。算出最大的长度之后需要再补上30个像素
             x += (int)cacheX;
             //在这里再重新设置字体为我们需要实际绘制的版本
@@ -441,7 +441,7 @@ namespace LostbeltTraveler.Globals.Methods.SideTextPanel
                     lengthX = size.X;
             }
             //临时存一下这个tooltip的文本长度，我们需要用来修正tooltip框的位置
-            float cacheX = lengthX+30;
+            float cacheX = lengthX + 30;
             //x已经是Tooltip的左起点了。算出最大的长度之后需要再补上30个像素
             x += (int)cacheX;
             //在这里再重新设置字体为我们需要实际绘制的版本

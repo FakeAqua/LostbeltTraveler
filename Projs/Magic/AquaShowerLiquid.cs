@@ -5,9 +5,6 @@ using LostbeltTraveler.Globals.Classes;
 using LostbeltTraveler.Globals.Database.Enums;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.ID;
 
@@ -58,7 +55,7 @@ namespace LostbeltTraveler.Projs.Magic
                 Dust d = Dust.NewDustPerfect(Projectile.Center.ToRandCirclePos(8), DustID.UnusedWhiteBluePurple);
                 d.velocity = Projectile.velocity.ToRandVelocity(ToRadians(15), 4f, 6f);
                 d.noGravity = true;
-            }    
+            }
 
         }
         public override void OnKill(int timeLeft)
@@ -137,7 +134,7 @@ namespace LostbeltTraveler.Projs.Magic
                 SB.FastDraw(line, AfterImagePos, col.ToAddColor() * .985f * easedFadeValue, rot, line.Size() / 2f, lineScale * startScale, SpriteEffects.None);
                 SB.FastDraw(line, AfterImagePos, Color.White.ToAddColor() * .5f * easedFadeValue, rot, line.Size() / 2f, lineScale2 * startScale, SpriteEffects.None);
             }
-            
+
             LostbeltMethods.EndShaderAreaPixel();
         }
 

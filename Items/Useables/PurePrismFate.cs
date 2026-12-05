@@ -6,7 +6,6 @@ using LostbeltTraveler.Globals.Handlers;
 using LostbeltTraveler.Globals.Keybinds;
 using System.Collections.Generic;
 using Terraria;
-using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 

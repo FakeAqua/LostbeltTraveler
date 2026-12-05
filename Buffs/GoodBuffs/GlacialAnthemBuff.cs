@@ -1,14 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Terraria;
+﻿using Terraria;
 using Terraria.ModLoader;
 
 namespace LostbeltTraveler.Buffs.GoodBuffs
 {
-    internal class GlacialAnthemBuff:ModBuff
+    internal class GlacialAnthemBuff : ModBuff
     {
         public override void SetStaticDefaults()
         {

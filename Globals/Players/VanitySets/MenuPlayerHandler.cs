@@ -34,7 +34,7 @@ namespace LostbeltTraveler.Globals.Players.VanitySets
                 {
                     string name = LostbeltList.VanityItemDictionary[type];
                     //怎么都是特殊情况。
-                    if(ScarletVanityPlayer.HasBackHair.Contains(name))
+                    if (ScarletVanityPlayer.HasBackHair.Contains(name))
                         Player.back = EquipLoader.GetEquipSlot(Mod, name, EquipType.Back);
                     Player.legs = EquipLoader.GetEquipSlot(Mod, name, EquipType.Legs);
                     Player.body = EquipLoader.GetEquipSlot(Mod, name, EquipType.Body);

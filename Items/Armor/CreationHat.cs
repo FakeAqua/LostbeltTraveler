@@ -73,7 +73,6 @@ namespace LostbeltTraveler.Items.Armor
         }
         public override void HoldItem(Player player)
         {
-
             player.Lostbelt().drawUseableItemIcon = Type;
             for (int i = 0; i < player.inventory.Length; i++)
             {
@@ -85,8 +84,6 @@ namespace LostbeltTraveler.Items.Armor
                     item.Lostbelt().setTintIcon = true;
                 }
             }
-
-
         }
         public override void AddRecipes()
         {

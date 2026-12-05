@@ -52,7 +52,7 @@ namespace LostbeltTraveler.Globals.Handlers
             float endAngleOffset = ToRadians(EndAngle);
             float baseRotation = Lerp(startAngleOffset, endAngleOffset, Progress) + PreFilpAdd;
             if (Filp == -1)
-                baseRotation = baseRotation * Filp;
+                baseRotation *= Filp;
             return baseRotation;
         }
         public static Vector2 ToTargetPosByMartix(this float rot, float tarScale, float width = 1, float height = 1)

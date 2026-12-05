@@ -1,15 +1,10 @@
 ﻿using LostbeltTraveler.Globals.Executor;
 using LostbeltTraveler.Items.Weapons.Executor.ColdSteel;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 
 namespace LostbeltTraveler.Projs.Executor.ColdSteel
 {
-    public class BloodMoonMachetHeldProj:ExecutorHeldProj
+    public class BloodMoonMachetHeldProj : ExecutorHeldProj
     {
         public override int OriginalItemID => ItemType<BloodMoonMachet>();
         public override string Texture => GetInstance<BloodMoonMachet>().Texture;

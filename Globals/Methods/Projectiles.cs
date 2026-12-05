@@ -14,6 +14,7 @@ namespace LostbeltTraveler.Globals.Methods
         public static Vector2 PosToCenter(this Projectile proj) => proj.Size / 2 - Main.screenPosition;
         public static Vector2 ToOrigin(this Texture2D tex) => tex.Size() / 2;
         public static bool IsMe(this Projectile proj) => proj.owner == Main.myPlayer;
+        public static Rectangle FastFrame(this Projectile proj) => proj.GetTexture().Frame(1, Main.projFrames[proj.type], 0, proj.frame);
         public static void GetProjDrawData(this Projectile proj, out Texture2D projTex, out Vector2 drawPos, out Vector2 ori)
         {
             projTex = proj.GetTexture();
@@ -608,6 +609,23 @@ namespace LostbeltTraveler.Globals.Methods
             rotationPoint = proj.spriteDirection == -1 ? new Vector2(texture.Width, texture.Height) : new Vector2(0, texture.Height);
             flipSprite = proj.spriteDirection == -1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
         }
+        public static float GetSeperateProgress(float progress, float threshold, Func<float,float> easingFuncBegin = null, Func<float,float> easingFuncEnd = null)
+        {
+            if (progress < threshold)
+            {
+                if (easingFuncBegin is null)
+                    return Utils.GetLerpValue(0, threshold, progress, true);
+                else
+                    return easingFuncBegin( Utils.GetLerpValue(0, threshold, progress, true));
+            }
+            else
+            {
+                if (easingFuncEnd is null)
+                    return 1 - Utils.GetLerpValue(threshold, 1, progress, true);
+                else
+                    return easingFuncEnd(1 - Utils.GetLerpValue(threshold, 1, progress, true));
+            }
+        }
         public static void FastDraw(this SpriteBatch sb, Texture2D tex, Vector2 pos, Color c, float rotation, Vector2 origin, float scale, SpriteEffects se, int wtfisthis = 0)
         {
             sb.Draw(tex, pos, null, c, rotation, origin, scale, se, wtfisthis);
@@ -680,6 +698,7 @@ namespace LostbeltTraveler.Globals.Methods
 
         /// <summary>
         /// 宠物buff常规检查
+        /// <br>如果返回为<see langword="true"/>，用于代表这个宠物不满足检查条件</br>
         /// </summary>
         /// <param name="projectile">宠物弹幕实例</param>
         /// <param name="buffType">宠物Buff的ID</param>

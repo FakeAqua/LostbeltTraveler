@@ -78,7 +78,7 @@ namespace LostbeltTraveler.Globals.Players
                 Player.manaFlower = true;
                 if (Player.HeldItem.IsLegal() && Player.HeldItem.IsWeapon() && Player.HeldItem.CountsAsClass<MagicDamageClass>())
                 {
-                    if (Player.GetTotalDamage<MagicDamageClass>().ApplyTo(Player.HeldItem.damage) < (int)(Player.HeldItem.damage*.75f))
+                    if (Player.GetTotalDamage<MagicDamageClass>().ApplyTo(Player.HeldItem.damage) < (int)(Player.HeldItem.damage * .75f))
                     {
                         Player.GetDamage<MagicDamageClass>() *= 1.25f;
                     }
@@ -238,7 +238,7 @@ namespace LostbeltTraveler.Globals.Players
             }
             for (int i = 0; i < 50; i++)
                 ECSParticle.TurbulenceShinyOrb(spawnPos.ToRandCirclePosEdge(60), Main.rand.NextFloat(1.2f, 2.4f) * 2, RandLerpColor(Color.Pink, Color.LightPink), 120, 1, Main.rand.NextFloat(.9f, 1.15f) * .13f);
-            ScreenDarknessSystem.AddScreenDarkness(0.75f, 10, 5, 30,player:Player, easeOut: EaseInCubic);
+            ScreenDarknessSystem.AddScreenDarkness(0.75f, 10, 5, 30, player: Player, easeOut: EaseInCubic);
         }
 
         public int AddMinionToList(ref List<Item> items)
@@ -574,12 +574,13 @@ namespace LostbeltTraveler.Globals.Players
             {
                 foreach (var keys in ExecutionListStored.Keys.ToList())
                 {
-                    if (LostbeltList.ExecuteRequests.TryGetValue(keys, out int value))
+                    if (LostbeltList.ExecuteRequests.TryGetValue(keys, out float value))
                     {
-                        int add = (int)(value * RedDragonKnightHead.ProgressRegenCount);
+                        float add = value * RedDragonKnightHead.ProgressRegenCount;
                         if (add == 0)
-                            add = 1;
-                        Player.AddExecutionTimeDirectly(keys, add);
+                            add = 1f;
+                        LostbeltMethods.AddExecutionTimeDirectly(Player, keys, add);
+                        //Player.AddExecutionTimeDirectly(keys, add);
                     }
                 }
                 ScarletSound(SoundID.DD2_BetsyFireballShot, Player.Center, 1, 0, pitch: .2f, .1f);
@@ -616,7 +617,7 @@ namespace LostbeltTraveler.Globals.Players
             {
                 //开始给予加成
                 executorSwordMarkPing = true;
-                int addTime = executorSwordMarkLevel switch
+                float addTime = executorSwordMarkLevel switch
                 {
                     1 => ExecutorsSwordMarkSmall.ExecutionProgressRegen,
                     2 => ExecutorsSwordMark.ExecutionProgressRegen,

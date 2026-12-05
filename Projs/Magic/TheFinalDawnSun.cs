@@ -1,11 +1,12 @@
-﻿using LostbeltTraveler.Globals.Classes;
+﻿using LostbeltTraveler.Core.PixelatedRender;
+using LostbeltTraveler.Globals.Classes;
 using LostbeltTraveler.Globals.Database.Enums;
 using LostbeltTraveler.Items.Accessories;
 using Terraria;
 
 namespace LostbeltTraveler.Projs.Magic
 {
-    public class TheFinalDawnSun : LostbeltProjs
+    public class TheFinalDawnSun : LostbeltProjs,IPixelatedRenderer
     {
         public override EnumDamageClass Category => EnumDamageClass.Magic;
         public override string Texture => GetInstance<SlimeGodShield>().Texture;
@@ -37,6 +38,13 @@ namespace LostbeltTraveler.Projs.Magic
         public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox)
         {
             return base.Colliding(projHitbox, targetHitbox);
+        }
+        public ScarletDrawLayer LayerToRenderTo => ScarletDrawLayer.BeforeDusts;
+        public BlendState BlendState => BlendState.Additive;
+
+        public void RenderPixelated(SpriteBatch sb)
+        {
+
         }
         public override bool PreDraw(ref Color lightColor)
         {

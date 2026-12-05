@@ -34,34 +34,9 @@ namespace LostbeltTraveler.Items.Weapons.Melee
             Item.UseSound = LostbeltSoundAssets.SodomsDisaster_Toss with { MaxInstances = 0, Pitch = 0.21f, Volume = 0.74f };
             Item.Lostbelt().EnableCritDamage = true;
             Item.Lostbelt().CritsDamageBonus = 0.30f;
+            Item.Lostbelt().drawFlavorTooltip = true;
         }
         public override void ModifyWeaponCrit(Player player, ref float crit) => crit += 26f;
-        public override void ExModifyTooltips(List<TooltipLine> tooltips, string localAddress)
-        {
-            int flavorTooltipIndex = tooltips.FindIndex(line => line.Name == "ItemName" && line.Mod == "Terraria");
-            //通过本地化路径搜索需要的特殊文本
-            string value = this.GetLocalizedValue("FlavorTooltips").ToLangValue();
-            //实例化toolti并注册名字
-            TooltipLine flavorTooltips = new TooltipLine(Mod, "FlavorTooltipsName", value)
-            {
-                OverrideColor = Color.Lerp(Color.Red, Color.Crimson, 0.65f)
-            };
-
-            //植入Tooltip
-            tooltips.Insert(flavorTooltipIndex + 1, flavorTooltips);
-        }
-        public override bool PreDrawTooltipLine(DrawableTooltipLine line, ref int yOffset)
-        {
-            if (!LostbeltConfigClient.Instance.SpecialRarity)
-                return base.PreDrawTooltipLine(line, ref yOffset);
-
-            if (line.Name == "FlavorTooltipsName" && line.Mod == Mod.Name)
-            {
-                DisasterRarity.DrawFlavorRarity2(line);
-                return false;
-            }
-            return base.PreDrawTooltipLine(line, ref yOffset);
-        }
         public override Color MainTooltipColor => Color.Lerp(Color.Red, Color.Crimson, 0.65f)
 ;
         public override void AddRecipes()

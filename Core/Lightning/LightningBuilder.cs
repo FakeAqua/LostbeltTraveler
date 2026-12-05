@@ -72,12 +72,12 @@ namespace LostbeltTraveler.Core.Lightning
         /// </summary>
         public static List<LightningNode> GeneratePath(in LightningSetting lightningSetting)
         {
-            List<Vector2> points = 
+            List<Vector2> points =
             [
                 lightningSetting.Begin, lightningSetting.End
             ];
             //用于在迭代中衰减的强度
-            float currentStrength = lightningSetting.strength; 
+            float currentStrength = lightningSetting.strength;
             int generations = lightningSetting.GenerationsStep;
             for (int gen = 0; gen < generations; gen++)
             {
@@ -150,7 +150,7 @@ namespace LostbeltTraveler.Core.Lightning
             int branchSteps = (int)(remainingTrunkNodes * Main.rand.NextFloat(0.2f, 0.4f));
             //分支太短则舍弃
             if (branchSteps < 3)
-                return childrens; 
+                return childrens;
             //估算生成步长
             float stepSize = Vector2.Distance(lightningSetting.Begin, lightningSetting.End) / lightning.Count;
             //预先计算主干的向量信息和最大允许偏离半径
@@ -198,7 +198,7 @@ namespace LostbeltTraveler.Core.Lightning
         public static float GaussianRandom()
         {
             //避免 u1 为 0 导致 Log 报错
-            double u1 = 1.0 - Main.rand.NextDouble(); 
+            double u1 = 1.0 - Main.rand.NextDouble();
             double u2 = 1.0 - Main.rand.NextDouble();
             double randStdNormal = Math.Sqrt(-2.0 * Math.Log(u1)) * Math.Sin(TwoPi * u2);
             //将其压缩到大致 -1 到 1 的范围，并限制极值

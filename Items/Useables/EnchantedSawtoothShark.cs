@@ -3,19 +3,14 @@ using LostbeltTraveler.Globals.Database.IDSets;
 using LostbeltTraveler.Globals.Handlers;
 using LostbeltTraveler.Items.Weapons.Melee;
 using LostbeltTraveler.Projs.Melee;
-using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace LostbeltTraveler.Items.Useables
 {
-    internal class EnchantedSawtoothShark:LostbeltItemClass
+    internal class EnchantedSawtoothShark : LostbeltItemClass
     {
         public override string AssetPath => AssetHandler.Useables;
         public override void SetStaticDefaults()

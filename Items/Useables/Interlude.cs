@@ -5,16 +5,14 @@ using LostbeltTraveler.Globals.Database.List;
 using LostbeltTraveler.Globals.Handlers;
 using LostbeltTraveler.Globals.Keybinds;
 using LostbeltTraveler.Items.Materials;
-using Newtonsoft.Json.Serialization;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.ID;
-using Terraria.Localization;
 using Terraria.ModLoader;
 
 namespace LostbeltTraveler.Items.Useables
 {
-    public class Interlude:LostbeltItemClass
+    public class Interlude : LostbeltItemClass
     {
         public override string AssetPath => AssetHandler.Useables;
         public override void SetStaticDefaults()

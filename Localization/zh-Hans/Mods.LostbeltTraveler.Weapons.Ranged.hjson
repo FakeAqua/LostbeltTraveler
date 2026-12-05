@@ -56,3 +56,13 @@ RadiantBlazeDawn: {
 	DisplayName: 辉炎之晓
 	Tooltip: 允许穿墙，并施加[ScarletDebuff/LostbeltTraveler/ForeverNightBuff]
 }
+
+BurningLife: {
+	DisplayName: 燃烧生命火光
+	Tooltip:
+		'''
+		命中时爆炸
+		砸入墙体后向周围释放火柱
+		穿过圆环后，火柱数量更多，火柱的高度更高
+		'''
+}

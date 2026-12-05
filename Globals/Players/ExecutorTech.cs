@@ -28,7 +28,7 @@ namespace LostbeltTraveler.Globals.Players
         /// 处决字段存储的核心字典。
         /// <br><see langword="Key"/>键为武器的ID，而<see langword="Value"/>值为当前键值下的处决进程</br>
         /// </summary>
-        public Dictionary<int, int> ExecutionListStored = new Dictionary<int, int>();
+        public Dictionary<int, float> ExecutionListStored = new Dictionary<int, float>();
         /// <summary>
         /// 部分武器的处决攻击为强化自身的性能，这个字典便用于对这类处决的存储管理
         /// <br>该字典专门用于处理“时长”类的管理</br>
@@ -53,7 +53,7 @@ namespace LostbeltTraveler.Globals.Players
         public void OnEnterWorldReset()
         {
             //每次进入世界的时候初始化这个列表
-            ExecutionListStored = new Dictionary<int, int>(LostbeltList.ExecuteRequests);
+            ExecutionListStored = new Dictionary<int, float>(LostbeltList.ExecuteRequests);
             for (int i = 0; i < ExecutionListStored.Count; i++)
                 ExecutionListStored[i] = 0;
         }

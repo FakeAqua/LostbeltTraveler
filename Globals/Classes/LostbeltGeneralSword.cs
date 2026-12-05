@@ -66,7 +66,7 @@ namespace LostbeltTraveler.Globals.Classes
         }
         public override void OnKill(int timeLeft)
         {
-            if(Owner.JustPressLeftClick()&&Projectile.CanSpawnChild())
+            if (Owner.JustPressLeftClick() && Projectile.CanSpawnChild())
             {
                 int dmg = (int)Owner.GetTotalDamage(SetDamageClass).ApplyTo(Owner.HeldItem.damage);
                 Projectile proj = Projectile.NewProjectileDirect(Projectile.GetSource_FromThis(), Projectile.Center, Projectile.velocity, Type, dmg, Projectile.knockBack, Projectile.owner);

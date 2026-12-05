@@ -3,7 +3,6 @@ using ContinentOfJourney.Items;
 using LostbeltTraveler.Globals.Graphics.Particles;
 using LostbeltTraveler.Globals.Keybinds;
 using LostbeltTraveler.Items.Armor.ExecutorAlter;
-using LostbeltTraveler.Items.Armor.Monk;
 using LostbeltTraveler.Items.Armor.Shinobi;
 using LostbeltTraveler.Items.Weapons.Melee;
 using System.Collections.Generic;
@@ -40,9 +39,6 @@ namespace LostbeltTraveler.Globals.Players
             { ItemType<TinRapierThrown>() , ItemType<TinRapier>() },
             { ItemType<LeadRapierThrown>() , ItemType<LeadRapier>() },
             { ItemType<IronRapierThrown>() , ItemType<IronRapier>() },
-            {ItemType<MonkHead>(), ItemID.MonkBrows },
-            {ItemType<MonkBody>(), ItemID.MonkShirt},
-            {ItemType<MonkLegs>(), ItemID.MonkPants},
             {ItemType<ShinobiHead>(), ItemID.MonkAltHead},
             {ItemType<ShinobiBody>(), ItemID.MonkAltShirt},
             {ItemType<ShinobiLegs>(), ItemID.MonkAltPants},

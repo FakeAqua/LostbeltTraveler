@@ -1,15 +1,10 @@
 ﻿using LostbeltTraveler.Globals.Classes;
 using LostbeltTraveler.Globals.Database.Enums;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 
 namespace LostbeltTraveler.Projs.Executor.ColdSteel
 {
-    public class BloodMoonBlood:LostbeltProjs
+    public class BloodMoonBlood : LostbeltProjs
     {
         public override EnumDamageClass Category => EnumDamageClass.Executor;
         public override string Texture => LostbeltModAssets.InvisAsset.Path;

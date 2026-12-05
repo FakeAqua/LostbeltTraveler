@@ -130,14 +130,14 @@ namespace LostbeltTraveler.Projs.Executor.Firearm
         {
             if (!Owner.IsHolding(OriginalItemID))
                 return;
-            int curExecuteCount = Owner.GetExecuteProgress();
+            float curExecuteCount = Owner.GetExecuteProgress();
             if (curExecuteCount == 0)
                 return;
             if (Owner.Lostbelt().tacticalExecutionInputCache > 0)
             {
                 //归一化比率
-                int maxProgressForMoonfire = LostbeltList.ExecuteRequests[OriginalItemID];
-                float ratios = (float)curExecuteCount / maxProgressForMoonfire;
+                float maxProgressForMoonfire = LostbeltList.ExecuteRequests[OriginalItemID];
+                float ratios = curExecuteCount / maxProgressForMoonfire;
                 //将其转化为Lerp值，用于下一发子弹的反弹次数强化
                 NextBulletTileCollidingTime = (int)Lerp(1, Moonfire.MaxPenetrateTimeExecution, ratios);
                 //将武器标记为发起处决模式

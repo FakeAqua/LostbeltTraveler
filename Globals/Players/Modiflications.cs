@@ -4,7 +4,6 @@ using LostbeltTraveler.Globals.Executor;
 using LostbeltTraveler.Items.Accessories;
 using LostbeltTraveler.Items.Armor;
 using LostbeltTraveler.Items.Armor.DragonHunter;
-using LostbeltTraveler.Projs.Executor.Assistance;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
@@ -31,7 +30,7 @@ namespace LostbeltTraveler.Globals.Players
                 if (item.type == ItemID.MonkStaffT3 || item.type == ItemID.MonkStaffT1)
                     crit += 15;
             }
-            if(EnchantedBundle()&&item.type==ItemID.EnchantedSword)
+            if (EnchantedBundle() && item.type == ItemID.EnchantedSword)
             {
                 crit += 30;
             }
@@ -46,7 +45,7 @@ namespace LostbeltTraveler.Globals.Players
         public override void ModifyManaCost(Item item, ref float reduce, ref float mult)
         {
             int totalReduce = 0;
-            
+
             if (CreationHat.Staffs.Contains(item.type))
             {
                 totalReduce += 3;
@@ -58,9 +57,9 @@ namespace LostbeltTraveler.Globals.Players
             if (heartoftheCrystal)
             {
                 int curMana = item.mana - totalReduce;
-                if(curMana>1)
+                if (curMana > 1)
                 {
-                    totalReduce += heartoftheCrystalManaCounts*HeartoftheCrystal.ReduceMana;
+                    totalReduce += heartoftheCrystalManaCounts * HeartoftheCrystal.ReduceMana;
                 }
 
             }
@@ -130,7 +129,10 @@ namespace LostbeltTraveler.Globals.Players
             }
             return base.Shoot(item, source, position, velocity, type, damage, knockback);
         }
-        //public override modifyshoo
+        public override void ModifyShootStats(Item item, ref Vector2 position, ref Vector2 velocity, ref int type, ref int damage, ref float knockback)
+        {
+            base.ModifyShootStats(item, ref position, ref velocity, ref type, ref damage, ref knockback);
+        }
         public override void GetHealLife(Item item, bool quickHeal, ref int healValue)
         {
             healValue = (int)(healValue * healingPotionMult);

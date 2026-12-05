@@ -16,7 +16,7 @@ namespace LostbeltTraveler.Globals.Database.List
         /// 代行者处决叠层的核心机制，该字典用于存储每个代行者武器对应的总处决要求次数<br></br>
         /// <see langword="Key"/>即键为代行者的武器ID，而对应的<see langword="Value"/>即值为该武器对应的处决要求
         /// </summary>
-        public static Dictionary<int, int> ExecuteRequests = [];
+        public static Dictionary<int, float> ExecuteRequests = [];
         /// <summary>
         /// 代行者武器的类型<br></br>
         /// <see langword="Key"/>键位代行者的武器ID，对应的<see langword="Value"/>值为武器对应的类型

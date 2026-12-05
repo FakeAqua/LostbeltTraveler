@@ -42,7 +42,9 @@ namespace LostbeltTraveler.Projs.Melee
         }
         public override bool PreDraw(ref Color lightColor)
         {
-            Projectile.GetProjDrawData(out Texture2D projTex, out Vector2 drawPos, out Vector2 ori);
+            Projectile.GetProjDrawData(out Texture2D projTex, out Vector2 drawPos, out Vector2 _);
+            Rectangle frame = projTex.Frame(8, 1, 6, 0);
+            Vector2 ori = frame.Size() / 2f;
             Color innerColor = Color.Lerp(Color.Silver, Color.White, .325f) * .7f;
             Color outterColor = Color.White * .55f;
             if (GemStringAmethyst)
@@ -65,8 +67,8 @@ namespace LostbeltTraveler.Projs.Melee
             SB.EndShaderArea();
 
             for (int i = 0; i < 8; i++)
-                SB.FastDraw(projTex, drawPos + Main.rand.NextVector2Circular(1.5f, 1.5f) + (TwoPi / 8f * i).ToRotationVector2() * 1.5f, Color.AliceBlue.ToAddColor(), Projectile.rotation, projTex.Size() / 2f, Projectile.scale, 0);
-            SB.FastDraw(projTex, drawPos, Color.White, Projectile.rotation, projTex.Size() / 2f, Projectile.scale, 0);
+                SB.Draw(projTex, drawPos + Main.rand.NextVector2Circular(1.5f, 1.5f) + (TwoPi / 8f * i).ToRotationVector2() * 1.5f, frame, Color.AliceBlue.ToAddColor(), Projectile.rotation, ori, Projectile.scale, 0, 0);
+            SB.Draw(projTex, drawPos, frame, Color.White, Projectile.rotation, ori, Projectile.scale, 0, 0);
             return false;
         }
         public void DrawTrails(Asset<Texture2D> useTex, Color drawColor, float multipleSize = 1f, float alphaValue = 1f, float offsetHeight = 1f)

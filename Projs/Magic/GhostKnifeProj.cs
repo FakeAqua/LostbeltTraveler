@@ -3,7 +3,6 @@ using LostbeltTraveler.Core.Primitives.Trail;
 using LostbeltTraveler.Globals.Classes;
 using LostbeltTraveler.Globals.Database.Enums;
 using LostbeltTraveler.Items.Weapons.Magic;
-using LostbeltTraveler.Projs.Executor.Assistance;
 using ReLogic.Content;
 using System.Collections.Generic;
 using Terraria;

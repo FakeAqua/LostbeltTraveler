@@ -51,7 +51,7 @@ namespace LostbeltTraveler.Assets.Registers
             Texture_FireBallPixel = new Tex2DWithPath($"{Path_General}{nameof(Texture_FireBallPixel)}");
             Texture_ScreenMask = new Tex2DWithPath($"{Path_General}{nameof(Texture_ScreenMask)}");
             Texture_LiliesHoodTrail = new Tex2DWithPath($"{Path_General}{nameof(Texture_LiliesHoodTrail)}");
-            Texture_BladeAura= new Tex2DWithPath($"{Path_General}{nameof(Texture_BladeAura)}");
+            Texture_BladeAura = new Tex2DWithPath($"{Path_General}{nameof(Texture_BladeAura)}");
 
         }
         public static void UnloadTexture()

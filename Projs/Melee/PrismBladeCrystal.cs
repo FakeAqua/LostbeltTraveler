@@ -5,7 +5,6 @@ using LostbeltTraveler.Core.Primitives.Trail;
 using LostbeltTraveler.Globals.Classes;
 using LostbeltTraveler.Globals.Database.Enums;
 using System.Collections.Generic;
-using System.Xml.Schema;
 using Terraria;
 
 namespace LostbeltTraveler.Projs.Melee

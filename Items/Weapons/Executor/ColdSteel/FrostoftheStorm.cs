@@ -56,7 +56,7 @@ namespace LostbeltTraveler.Items.Weapons.Executor.ColdSteel
                 detailText = detailText.ToFormatValue(args);
             }
             int requirements = Math.Max(0, ExecutionProgress);
-            int curRequirement = Main.LocalPlayer.Lostbelt().ExecutionListStored.TryGetValue(Type, out int value) ? value : 0;
+            int curRequirement = Main.LocalPlayer.Lostbelt().ExecutionListStored.TryGetValue(Type, out float value) ? (int)value : 0;
             string progressText = ExecutorDamageClass.Instance.GetLocalizationKey("Progress").ToLangValue().ToFormatValue(curRequirement, requirements);
             string titleText = ExecutorDamageClass.Instance.GetLocalizationKey("StrikeTitle").ToLangValue();
             Color c = Color.DarkRed;

@@ -75,3 +75,15 @@ DiverItem: {
 		"Kids under 1.4m get in free."
 		'''
 }
+
+CastoriaItem: {
+	DisplayName: Castoria Item
+	Tooltip: ""
+	FlavorTooltip: ""
+}
+
+LouhiItem: {
+	DisplayName: Louhi Item
+	Tooltip: ""
+	FlavorTooltip: ""
+}

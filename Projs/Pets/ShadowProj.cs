@@ -1,4 +1,6 @@
-﻿using LostbeltTraveler.Globals.Classes;
+﻿using LostbeltTraveler.Buffs.Pets;
+using LostbeltTraveler.Globals.Classes;
+using Newtonsoft.Json.Serialization;
 using Terraria;
 using Terraria.ID;
 
@@ -7,6 +9,7 @@ namespace LostbeltTraveler.Projs.Pets
     public class ShadowProj : LostbeltPetProjs
     {
         public override int TotalFrames => 12;
+        public override int LinkedBuff => BuffType<ShadowBuff>();
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.LightPet[Type] = true;
@@ -20,11 +23,6 @@ namespace LostbeltTraveler.Projs.Pets
         public override void SimplePetFunction()
         {
             SimplePetAnimation(4);
-            if (Owner.Lostbelt().petShadow)
-                Projectile.timeLeft = 2;
-            if (Owner.dead)
-                Owner.Lostbelt().petShadow = false;
-
             base.SimplePetFunction();
         }
         public override void PetAI()

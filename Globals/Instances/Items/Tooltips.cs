@@ -1,6 +1,5 @@
 using ContinentOfJourney.Items.Material;
 using LostbeltTraveler.Globals.Configs;
-using LostbeltTraveler.Globals.Database;
 using LostbeltTraveler.Globals.Database.Enums;
 using LostbeltTraveler.Globals.Database.IDSets;
 using LostbeltTraveler.Globals.Database.List;
@@ -8,10 +7,9 @@ using LostbeltTraveler.Globals.Database.Localization;
 using LostbeltTraveler.Globals.Executor;
 using LostbeltTraveler.Globals.Keybinds;
 using LostbeltTraveler.Globals.Players;
-using LostbeltTraveler.Items.Armor.Monk;
 using LostbeltTraveler.Items.Armor.Shinobi;
 using LostbeltTraveler.Rarity.RarityDrawHandler;
-using LostbeltTraveler.Rarity.RarityShiny;
+using LostbeltTraveler.Rarity.RarityShinyMethod;
 using ReLogic.Graphics;
 using System;
 using System.Collections.Generic;
@@ -115,7 +113,7 @@ namespace LostbeltTraveler.Globals.Instances.Items
             //标记物品未完成
             if (item.Lostbelt().NotFinished)
             {
-                tooltips.CreateTooltip("-"+ScarletLocalText.GenericText.NotFinished+"-", Color.IndianRed);
+                tooltips.CreateTooltip("-" + ScarletLocalText.GenericText.NotFinished + "-", Color.IndianRed);
             }
             //无主之地系列的武器，红字文本。
             if (item.Lostbelt().borderlandWeapon)
@@ -159,14 +157,14 @@ namespace LostbeltTraveler.Globals.Instances.Items
             {
                 if (item.type == ItemID.MonkStaffT1)
                 {
-                    string path = Mod.GetLocalizationKey($"Items.Armor.{nameof(MonkHead)}.SleepyOctBuff").ToLangValue();
+                    string path = Mod.GetLocalizationKey($"Items.Armor.MonkHead.SleepyOctBuff").ToLangValue();
                     string path2 = Mod.GetLocalizationKey($"Items.Armor.{nameof(ShinobiHead)}.WeaponBuff").ToLangValue();
                     tooltips.CreateTooltipDirect(path2, Color.Bisque, null, "ShinobiBuffTitle");
                     tooltips.CreateTooltipDirect(path, Color.GreenYellow, null, "ShinobiBuff", -1, "20%", "15%", "20%");
                 }
                 if (item.type == ItemID.MonkStaffT3)
                 {
-                    string path = Mod.GetLocalizationKey($"Items.Armor.{nameof(MonkHead)}.DragonFuryBuff").ToLangValue();
+                    string path = Mod.GetLocalizationKey($"Items.Armor.MonkHead.DragonFuryBuff").ToLangValue();
                     string path2 = Mod.GetLocalizationKey($"Items.Armor.{nameof(ShinobiHead)}.WeaponBuff").ToLangValue();
                     tooltips.CreateTooltipDirect(path2, Color.Bisque, null, "ShinobiBuffTitle");
                     tooltips.CreateTooltipDirect(path, Color.Thistle, null, "ShinobiBuff", -1, "35%", "15%", "200%");
@@ -197,7 +195,7 @@ namespace LostbeltTraveler.Globals.Instances.Items
                         OverrideColor = Color.Pink
                     };
                     tooltips.Insert(index, line);
-                        tooltips.FindReplaceWithHotkeyString(LostbeltKeybinds.GeneralActionKeybind);
+                    tooltips.FindReplaceWithHotkeyString(LostbeltKeybinds.GeneralActionKeybind);
                 }
             }
         }
@@ -417,9 +415,9 @@ namespace LostbeltTraveler.Globals.Instances.Items
                     RarityDrawHelper.DrawCustomTooltipLine(line, Color.White, Color.White, Color.Black, 1f);
                 }
             }
-            if(LocalPlayer.Lostbelt().EnchantedBundle()&&item.type == ItemID.EnchantedSword)
+            if (LocalPlayer.Lostbelt().EnchantedBundle() && item.type == ItemID.EnchantedSword)
             {
-                if ((line.Mod == "Terraria" && line.Name == "CritChance")||(line.Mod == "Terraria" && line.Name == "Damage")||(line.Mod=="Terraria"&&line.Name=="ItemName"))
+                if ((line.Mod == "Terraria" && line.Name == "CritChance") || (line.Mod == "Terraria" && line.Name == "Damage") || (line.Mod == "Terraria" && line.Name == "ItemName"))
                 {
                     RarityDrawHelper.DrawCustomTooltipLine(line, Color.LightSkyBlue, Color.White, Color.MidnightBlue, 1f);
                 }
@@ -430,11 +428,11 @@ namespace LostbeltTraveler.Globals.Instances.Items
             if (line.Name == item.Lostbelt().ItemBelongTo + "Name" && line.Mod == Mod.Name)
             {
                 if (item.Lostbelt().ItemBelongTo == EnumItemOwner.Donator)
-                    RareItemRarity.DrawFlavorTooltipName(line, RareItemRarity.RareType.Donator);
+                    DonatorRarity.DrawItemName(line);
                 if (item.Lostbelt().ItemBelongTo == EnumItemOwner.Developer)
-                    RareItemRarity.DrawFlavorTooltipName(line, RareItemRarity.RareType.Developer);
+                    DeveloperRarity.DrawItemName(line);
                 if (item.Lostbelt().ItemBelongTo == EnumItemOwner.Supporter)
-                    RareItemRarity.DrawFlavorTooltipName(line, RareItemRarity.RareType.Support);
+                    SupporterRarity.DrawItemName(line);
             }
             if (!item.IsBestPrefix())
                 return;

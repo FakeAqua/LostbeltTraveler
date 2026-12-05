@@ -9,7 +9,7 @@ using Terraria;
 
 namespace LostbeltTraveler.Projs.Magic
 {
-    public class UndyingFlameHeldProj:LostbeltFloatingBook
+    public class UndyingFlameHeldProj : LostbeltFloatingBook
     {
         public override EnumDamageClass Category => EnumDamageClass.Magic;
         public override int OriginalItemID => ItemType<UndyingFlame>();
@@ -27,7 +27,7 @@ namespace LostbeltTraveler.Projs.Magic
         {
             if (!Projectile.CanSpawnChild())
                 return;
-            
+
             if (Timer < AttackSpeed)
                 return;
             if (!(Owner.CheckMana(Owner.HeldItem, (int)(Owner.HeldItem.mana * Owner.manaCost), true, false) && Projectile.FinalUpdate()))
@@ -37,8 +37,7 @@ namespace LostbeltTraveler.Projs.Magic
                 Vector2 dir = Owner.GetToMouseVector2(Projectile.Center);
                 for (int i = -2; i < (3); i++)
                 {
-                    //Vector2 randomVelocity = dir.ToSafeNormalize().RotatedByRandom(ToRadians(12.5f)) * Main.rand.NextFloat(0.88f, 1.12f);
-                    Projectile proj = Projectile.NewProjectileDirect(Owner.GetSource_ItemUse(Owner.HeldItem), Projectile.Center + new Vector2(0, 10 * i).RotatedBy(dir.ToRotation()), dir * 8, ProjectileType<UndyingFlameFireball>(), Projectile.originalDamage, Projectile.knockBack, Owner.whoAmI);
+                    Projectile.NewProjectileDirect(Owner.GetSource_ItemUse(Owner.HeldItem), Projectile.Center + new Vector2(0, 10 * i).RotatedBy(dir.ToRotation()), dir * 8, ProjectileType<UndyingFlameFireball>(), Projectile.originalDamage, Projectile.knockBack, Owner.whoAmI);
                 }
                 ScarletSound(LostbeltSoundAssets.Shotgun_Mastiff, Projectile.Center);
                 for (int i = 0; i < 16; i++)
@@ -51,7 +50,7 @@ namespace LostbeltTraveler.Projs.Magic
                     ECSParticle.ShinyCrossStarECS(Projectile.Center.ToRandCirclePos(1.2f) + new Vector2(0, 20 * Main.rand.NextFloat(-1, 1)), dir.ToRandVelocity(ToRadians(16), 1, 16),
                         RandLerpColor(Color.DarkViolet, Color.Violet), 45, 1, Main.rand.NextFloat(.85f, 1.15f) * .64f, 0.4f, BlendState.Additive);
             }
-                Timer = 0;
+            Timer = 0;
             base.HandleLeftAttack();
         }
         protected override void GlobalReset()
@@ -60,7 +59,7 @@ namespace LostbeltTraveler.Projs.Magic
         }
         public override bool PreDraw(ref Color lightColor)
         {
-                        float progress1 = EaseOutBack(Helper.GetAniProgress(0));
+            float progress1 = EaseOutBack(Helper.GetAniProgress(0));
             float progress2 = EaseOutBack(Helper.GetAniProgress(1));
             float globalTimeProgress = Lerp(0.95f, 1.05f, (float)Math.Abs(Math.Sin(Main.GlobalTimeWrappedHourly * 0.5f)));
             Texture2D tex = Projectile.GetTexture();
@@ -78,11 +77,11 @@ namespace LostbeltTraveler.Projs.Magic
             Vector2 pos = Projectile.Center - Main.screenPosition;
             float rot = Main.GlobalTimeWrappedHourly * 0.32f + Projectile.rotation;
             float ringScale = progress2 * 0.23f * Projectile.scale;
-            SB.FastDraw(tex, pos, Color.DarkViolet*.85f, rot, tex.Size() / 2f, ringScale, 0);
-            SB.FastDraw(tex, pos, Color.Violet*.85f, rot+PiOver2, tex.Size() / 2f, ringScale * .96f, 0);
+            SB.FastDraw(tex, pos, Color.DarkViolet * .85f, rot, tex.Size() / 2f, ringScale, 0);
+            SB.FastDraw(tex, pos, Color.Violet * .85f, rot + PiOver2, tex.Size() / 2f, ringScale * .96f, 0);
             tex = LostbeltModAssets.Particle_CrossGlow.Value;
-            SB.FastDraw(tex, pos, Color.DarkViolet*.55f, 0, tex.Size() / 2f, ringScale, 0);
-            SB.FastDraw(tex, pos, Color.Violet*.55f, 0+PiOver2, tex.Size() / 2f, ringScale * .96f, 0);
+            SB.FastDraw(tex, pos, Color.DarkViolet * .55f, 0, tex.Size() / 2f, ringScale, 0);
+            SB.FastDraw(tex, pos, Color.Violet * .55f, 0 + PiOver2, tex.Size() / 2f, ringScale * .96f, 0);
             SB.EndShaderArea();
 
             return false;

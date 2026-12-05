@@ -73,11 +73,6 @@ namespace LostbeltTraveler.Globals.Players
                 int poolSizeAmt = poolSize / 10;
                 if (poolSizeAmt > 100)
                     poolSizeAmt = 100;
-                if (Player.ZoneBeach && ScarletDownedBoss.DownedEvilBosses)
-                {
-                    HandleDiverArmor(poolSizeAmt, power, ref itemDrop, ref sonar);
-                    return;
-                }
                 if (Player.ZoneDesert && DownedBossSystem.downedTimeGod)
                     FastPoolHandler(1000, ItemType<EthrealSwordfish>(), poolSizeAmt, power, ref itemDrop, ref sonar);
                 if (Player.ZoneSnow && DownedBossSystem.downedMatterGod)
@@ -97,42 +92,6 @@ namespace LostbeltTraveler.Globals.Players
             if (Main.rand.NextBool(chanceToCatch))
             {
                 itemDrop = targetItem;
-            }
-        }
-        public void HandleDiverArmor(int poolSizeAmt, int power, ref int itemDrop, ref AdvancedPopupRequest sonar)
-        {
-            int fishPowerDiv = power + poolSizeAmt;
-            int chanceToCatchDiverArmor = 1000 / fishPowerDiv;
-            List<int> list = [ItemType<DiverHead>(), ItemType<DiverBody>(), ItemType<DiverLegs>()];
-            int increaseChanceTime = 1;
-            for (int i = 0; i < Player.inventory.Length; i++)
-            {
-                if (Player.inventory[i].IsAir || Player.inventory[i] == null)
-                    continue;
-                if (Player.inventory[i].type == ItemType<DiverHead>() && list.Contains(ItemType<DiverHead>()))
-                {
-                    increaseChanceTime += 1;
-                    list.Remove(ItemType<DiverHead>());
-                }
-                if (Player.inventory[i].type == ItemType<DiverBody>() && list.Contains(ItemType<DiverBody>()))
-                {
-                    increaseChanceTime += 1;
-                    list.Remove(ItemType<DiverBody>());
-                }
-                if (Player.inventory[i].type == ItemType<DiverLegs>() && list.Contains(ItemType<DiverLegs>()))
-                {
-                    increaseChanceTime += 1;
-                    list.Remove(ItemType<DiverLegs>());
-                }
-            }
-            chanceToCatchDiverArmor /= increaseChanceTime;
-            if (Main.rand.NextBool(chanceToCatchDiverArmor))
-            {
-                if (list.Count != 0)
-                {
-                    itemDrop = list[Main.rand.Next(list.Count)];
-                    sonar.Color = Color.Red;
-                }
             }
         }
     }

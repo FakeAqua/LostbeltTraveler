@@ -9,7 +9,6 @@ using LostbeltTraveler.Globals.Database.List;
 using LostbeltTraveler.Globals.Players.InnerCooldown.Methods;
 using LostbeltTraveler.Items.Accessories;
 using LostbeltTraveler.Items.Weapons.Executor.Thrown;
-using Newtonsoft.Json.Serialization;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -27,19 +26,15 @@ namespace LostbeltTraveler.Globals.Instances.Items
         public bool EnableExecutorVersion = false;
         public bool CanDrawGhost = false;
         public int ExecutionProj = -1;
-        public bool ForceTacticalExecution = false;
         public bool ForceAutomaticExecution = false;
         public bool NotFinished = false;
         //控制purePrism的运动
         public float tintIconDrawLerp = 0;
-        public bool purePrismLerpIn = false;
-        public bool purePrismLerpOut = false;
         public bool setTintIcon = false;
         public bool isShivering = false;
         public EnumItemOwner ItemBelongTo = EnumItemOwner.None;
         public float simpleImmersiveBackpackValue = 1f;
         public float simpleImmersiveBackpackValueAlt = 1f;
-        public bool DrawFloatingTextBox = false;
         public bool borderlandWeapon = false;
         /// <summary>
         /// shorthand
@@ -82,7 +77,7 @@ namespace LostbeltTraveler.Globals.Instances.Items
         }
         public override bool CanUseItem(Item item, Player player)
         {
-            if(player.Lostbelt().heartoftheCrystal&& player.HasInnerCooldown( InnerCooldownType.HeartoftheCrystal)&&item.healMana>0)
+            if (player.Lostbelt().heartoftheCrystal && player.HasInnerCooldown(InnerCooldownType.HeartoftheCrystal) && item.healMana > 0)
             {
                 return false;
             }
@@ -131,9 +126,9 @@ namespace LostbeltTraveler.Globals.Instances.Items
                 player.AddBuff(BuffType<CrimsonCharmBuff>(), GreedyMask.OverSatuTime * 60);
                 player.Lostbelt().crimsonCharmReduceTime += 1;
             }
-            if(player.Lostbelt().heartoftheCrystal)
+            if (player.Lostbelt().heartoftheCrystal)
             {
-                if(player.HasBuff<HeartoftheCrystalBuff>())
+                if (player.HasBuff<HeartoftheCrystalBuff>())
                 {
                     player.Lostbelt().heartoftheCrystalManaCounts += 1;
                 }
@@ -160,7 +155,7 @@ namespace LostbeltTraveler.Globals.Instances.Items
         public override void HoldItem(Item item, Player player)
         {
             var usPlayer = player.Lostbelt();
-            if(usPlayer.EnchantedBundle())
+            if (usPlayer.EnchantedBundle())
             {
                 player.AddBuff(BuffType<EnchantOrderBuff>(), 2);
             }

@@ -1,9 +1,6 @@
 ﻿using LostbeltTraveler.Globals.Configs;
-using LostbeltTraveler.Items.Armor.Monk;
-using LostbeltTraveler.Items.Armor.Shinobi;
 using MonoMod.Cil;
 using ReLogic.Graphics;
-using System;
 using Terraria;
 using Terraria.GameContent;
 using Terraria.GameContent.UI;
@@ -104,24 +101,11 @@ namespace LostbeltTraveler.Globals.Systems
         {
             if (!LostbeltConfigServer.Instance.AnomalousInfestation)
                 return orig(type);
-            if (type == ItemType<MonkHead>() || type == ItemType<ShinobiHead>())
-            {
-                return !Condition.DownedGolem.IsMet();
-            }
-            if (type == ItemType<MonkBody>() || type == ItemType<ShinobiBody>())
-            {
-                return !Condition.DownedGolem.IsMet();
-
-            }
-            if (type == ItemType<MonkLegs>() || type == ItemType<ShinobiLegs>())
-            {
-                return !Condition.DownedGolem.IsMet();
-            }
             if (type == ItemID.PrincessWeapon)
             {
                 return !Condition.DownedPlantera.IsMet();
             }
-            if(type == ItemID.Starfury)
+            if (type == ItemID.Starfury)
             {
                 return !Condition.DownedGolem.IsMet();
             }

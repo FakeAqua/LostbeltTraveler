@@ -59,7 +59,7 @@ namespace LostbeltTraveler.Items.Weapons.Executor.Firearm
                 detailText = detailText.ToFormatValue(args);
             }
             int requirements = Math.Max(0, ExecutionProgress);
-            int curRequirement = Main.LocalPlayer.Lostbelt().ExecutionListStored.TryGetValue(Type, out int value) ? value : 0;
+            int curRequirement = Main.LocalPlayer.Lostbelt().ExecutionListStored.TryGetValue(Type, out float value) ? (int)value : 0;
             string progressText = ExecutorDamageClass.Instance.GetLocalizationKey("Progress").ToLangValue().ToFormatValue(curRequirement, requirements);
             string titleText = ExecutorDamageClass.Instance.GetLocalizationKey("StrikeTitle").ToLangValue();
             Color c = Color.DarkRed;
@@ -74,8 +74,8 @@ namespace LostbeltTraveler.Items.Weapons.Executor.Firearm
                 list.Add(new(new(Mod, "StrikeTooltip" + i, textBundle[i]), 1));
             }
             list.Add(new SideTextPanelData(new TooltipLine(Mod, "ExecutionNumberName", "\n" + progressText)));
-            if(Item.IsBestPrefix())
-                SideTextPanelMethods.DrawSideTextPanelWithTitleEdge(lines, list, x, y, Color.DarkGoldenrod, bgC: Color.Lerp(Color.DarkGoldenrod,Color.Black,.6f), edgeC: Color.LightGoldenrodYellow, useShinyBorder: true);
+            if (Item.IsBestPrefix())
+                SideTextPanelMethods.DrawSideTextPanelWithTitleEdge(lines, list, x, y, Color.DarkGoldenrod, bgC: Color.Lerp(Color.DarkGoldenrod, Color.Black, .6f), edgeC: Color.LightGoldenrodYellow, useShinyBorder: true);
             else
                 SideTextPanelMethods.DrawSideTextPanelWithTitleEdge(lines, list, x, y, c);
         }

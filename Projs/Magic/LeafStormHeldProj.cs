@@ -5,10 +5,6 @@ using LostbeltTraveler.Globals.Database.Enums;
 using LostbeltTraveler.Globals.Handlers;
 using LostbeltTraveler.Items.Weapons.Magic;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 
 namespace LostbeltTraveler.Projs.Magic
@@ -37,7 +33,7 @@ namespace LostbeltTraveler.Projs.Magic
                 for (int i = -1; i < (2); i++)
                 {
                     Vector2 randomVelocity = dir.ToSafeNormalize().RotatedByRandom(ToRadians(12.5f)) * Main.rand.NextFloat(0.88f, 1.12f);
-                    Projectile proj = Projectile.NewProjectileDirect(Owner.GetSource_ItemUse(Owner.HeldItem), Projectile.Center, randomVelocity* 8, ProjectileType<LeafStormLeaf>(), Projectile.originalDamage, Projectile.knockBack, Owner.whoAmI);
+                    Projectile proj = Projectile.NewProjectileDirect(Owner.GetSource_ItemUse(Owner.HeldItem), Projectile.Center, randomVelocity * 8, ProjectileType<LeafStormLeaf>(), Projectile.originalDamage, Projectile.knockBack, Owner.whoAmI);
                 }
                 ScarletSound(LostbeltSoundAssets.Shotgun_EvaAuto, Projectile.Center);
                 for (int i = 0; i < 8; i++)
@@ -52,8 +48,8 @@ namespace LostbeltTraveler.Projs.Magic
             }
             if (Timer > AttackSpeed)
             {
-            if (!(Owner.CheckMana(Owner.HeldItem, (int)(Owner.HeldItem.mana * Owner.manaCost), true, false) && Projectile.FinalUpdate()))
-                return;
+                if (!(Owner.CheckMana(Owner.HeldItem, (int)(Owner.HeldItem.mana * Owner.manaCost), true, false) && Projectile.FinalUpdate()))
+                    return;
 
                 Timer = 0;
             }
@@ -71,7 +67,7 @@ namespace LostbeltTraveler.Projs.Magic
             float globalTimeProgress = Lerp(0.95f, 1.05f, (float)Math.Abs(Math.Sin(Main.GlobalTimeWrappedHourly * 0.5f)));
             Texture2D tex = Projectile.GetTexture();
             Vector2 drawPos = Projectile.Center - Main.screenPosition;
-            float rotation = Projectile.rotation - PiOver4+ (Projectile.spriteDirection == -1 ? Pi+PiOver2 : 0);
+            float rotation = Projectile.rotation - PiOver4 + (Projectile.spriteDirection == -1 ? Pi + PiOver2 : 0);
             Vector2 origin = tex.Size() / 2;
             Vector2 realDrawPos = drawPos;
             SpriteEffects se = Projectile.spriteDirection == -1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
@@ -84,11 +80,11 @@ namespace LostbeltTraveler.Projs.Magic
             Vector2 pos = Projectile.Center - Main.screenPosition;
             float rot = Main.GlobalTimeWrappedHourly * 0.32f + Projectile.rotation;
             float ringScale = progress2 * 0.23f * Projectile.scale;
-            SB.FastDraw(tex, pos, Color.GreenYellow* .85f, rot, tex.Size() / 2f, ringScale, 0);
-            SB.FastDraw(tex, pos, Color.LimeGreen* .85f, rot + PiOver2, tex.Size() / 2f, ringScale * .96f, 0);
+            SB.FastDraw(tex, pos, Color.GreenYellow * .85f, rot, tex.Size() / 2f, ringScale, 0);
+            SB.FastDraw(tex, pos, Color.LimeGreen * .85f, rot + PiOver2, tex.Size() / 2f, ringScale * .96f, 0);
             tex = LostbeltModAssets.Particle_CrossGlow.Value;
-            SB.FastDraw(tex, pos, Color.GreenYellow* .55f, 0, tex.Size() / 2f, ringScale, 0);
-            SB.FastDraw(tex, pos, Color.LimeGreen* .55f, 0 + PiOver2, tex.Size() / 2f, ringScale * .96f, 0);
+            SB.FastDraw(tex, pos, Color.GreenYellow * .55f, 0, tex.Size() / 2f, ringScale, 0);
+            SB.FastDraw(tex, pos, Color.LimeGreen * .55f, 0 + PiOver2, tex.Size() / 2f, ringScale * .96f, 0);
             SB.EndShaderArea();
             return false;
         }

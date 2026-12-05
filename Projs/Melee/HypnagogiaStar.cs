@@ -10,9 +10,9 @@ using Terraria;
 
 namespace LostbeltTraveler.Projs.Melee
 {
-    public class HypnagogiaStar:LostbeltProjs,IPixelatedRenderer
+    public class HypnagogiaStar : LostbeltProjs, IPixelatedRenderer
     {
-                public float OverallProgress = 0;
+        public float OverallProgress = 0;
         public override string Texture => LostbeltModAssets.InvisAsset.Path;
         public override EnumDamageClass Category => EnumDamageClass.Magic;
         public override void SetStaticDefaults()
@@ -34,7 +34,7 @@ namespace LostbeltTraveler.Projs.Melee
         }
         public override void ProjAI()
         {
-             OverallProgress = Lerp(OverallProgress, 1f, 0.2f / Projectile.MaxUpdates);
+            OverallProgress = Lerp(OverallProgress, 1f, 0.2f / Projectile.MaxUpdates);
             if (OverallProgress > .98f)
                 OverallProgress = 1;
             Projectile.AddFrames(7);
@@ -54,22 +54,22 @@ namespace LostbeltTraveler.Projs.Melee
         {
             base.OnHitNPC(target, hit, damageDone);
         }
-         public BlendState BlendState => BlendState.AlphaBlend;
+        public BlendState BlendState => BlendState.AlphaBlend;
         public ScarletDrawLayer LayerToRenderTo => ScarletDrawLayer.BeforeDusts;
-        public void RenderPixelated(SpriteBatch spriteBatch) 
+        public void RenderPixelated(SpriteBatch spriteBatch)
         {
             LostbeltMethods.EnterShaderAreaPixel(BlendState.Additive);
             Projectile.GetProjDrawData(out Texture2D projTex, out Vector2 drawPos, out Vector2 _);
             Texture2D orb = LostbeltModAssets.Particle_HRShinyOrbSmall.Value;
-            Vector2 overallOrb = new Vector2(.9f, .61f)*.85f;
+            Vector2 overallOrb = new Vector2(.9f, .61f) * .85f;
             SB.FastDraw(orb, drawPos + Projectile.SafeDir() * 20, Color.DarkGreen, Projectile.rotation, orb.Size() / 2f, 0.9f * OverallProgress * overallOrb);
-            SB.FastDraw(orb, drawPos + Projectile.SafeDir() * 20, Color.LimeGreen* .95f, Projectile.rotation, orb.Size() / 2f, 0.7f * OverallProgress * overallOrb);
+            SB.FastDraw(orb, drawPos + Projectile.SafeDir() * 20, Color.LimeGreen * .95f, Projectile.rotation, orb.Size() / 2f, 0.7f * OverallProgress * overallOrb);
             SB.FastDraw(orb, drawPos + Projectile.SafeDir() * 20, Color.White * .85f, Projectile.rotation, orb.Size() / 2f, .5f * OverallProgress * overallOrb);
             DrawTrails(LostbeltModAssets.Trail_TerraRayFlow.Texture, Color.DarkGreen, 1.5f, 0.95f);
             DrawTrails(LostbeltModAssets.Trail_TerraRayFlow.Texture, Color.LimeGreen, 1.25f, .95f, 1.5f);
             DrawTrails(LostbeltModAssets.Trail_ManaStreak.Texture, Color.White, 0.315f, .895f, 1.25f);
             LostbeltMethods.EndShaderAreaPixel();
-}
+        }
         public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
         {
             overWiresUI.Add(index);

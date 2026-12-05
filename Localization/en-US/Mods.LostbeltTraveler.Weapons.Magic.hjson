@@ -99,3 +99,19 @@ LeafStorm: {
 	DisplayName: Leaf Storm
 	Tooltip: ""
 }
+
+Neverness: {
+	DisplayName: Neverness
+	Tooltip: ""
+}
+
+VampireBatStaff: {
+	DisplayName: Vampire Bat Staff
+	Tooltip: ""
+}
+
+AbyssalWorld: {
+	PanelTooltip: Mods.LostbeltTraveler.Weapons.Magic.AbyssalWorld.PanelTooltip
+	DisplayName: Abyssal World
+	Tooltip: ""
+}

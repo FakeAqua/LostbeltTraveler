@@ -119,3 +119,32 @@ LeafStorm: {
 		为自己施加[ScarletBuff/Terraria/DryadsWard]
 		'''
 }
+
+Neverness: {
+	DisplayName: 虚无
+	Tooltip:
+		'''
+		被诅咒者
+		释放追踪的冤魂
+		手持时提供[ScarletBuff/Terraria/MagicPower]
+		'''
+}
+
+VampireBatStaff: {
+	DisplayName: 嗜血蝙蝠法杖
+	Tooltip:
+		'''
+		手持时提供[ScarletBuff/Terraria/Regeneration]
+		释放追踪的吸血蝙蝠，命中时提供治疗
+		'''
+}
+
+AbyssalWorld: {
+	DisplayName: 深渊世界
+	Tooltip:
+		'''
+		召唤鱼群
+		位于海边时增强
+		'''
+	PanelTooltip: Mods.LostbeltTraveler.Weapons.Magic.AbyssalWorld.PanelTooltip
+}

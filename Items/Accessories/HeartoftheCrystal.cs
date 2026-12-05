@@ -4,7 +4,6 @@ using LostbeltTraveler.Globals.Handlers;
 using LostbeltTraveler.Globals.Instances.Items;
 using System.Collections.Generic;
 using Terraria;
-using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
@@ -17,12 +16,12 @@ namespace LostbeltTraveler.Items.Accessories
         public static int Cooldown = 2;
         public static int ReduceMana = 1;
         public static int BuffTime = 8;
-        public int Crit = 10; 
+        public int Crit = 10;
         public override void SetStaticDefaults()
         {
             LostbeltList.ShinyRarityItemDictionary.Add(Type, Globals.Database.Enums.ShinyRarityType.Nebula);
         }
-        public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(Crit+"%",BuffTime,ReduceMana,Cooldown);
+        public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(Crit + "%", BuffTime, ReduceMana, Cooldown);
         public override void ExSD()
         {
             Item.accessory = true;

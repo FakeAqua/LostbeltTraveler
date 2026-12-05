@@ -130,21 +130,15 @@ namespace LostbeltTraveler.Projs.Executor.ColdSteel
             Texture2D texture = LostbeltModAssets.Texture_LiliesHoodTrail.Value;
             Vector2 drawPosition = Projectile.Center - Main.screenPosition + Vector2.UnitX.RotatedBy(Projectile.rotation + ProjRotOffset) * 600;
             Vector2 orig = new Vector2(texture.Width, texture.Height / 2);
-            Main.spriteBatch.Draw(texture, drawPosition, null, Color.White * 0.755f * Projectile.Opacity, Projectile.rotation + ProjRotOffset, orig, new Vector2(5f, 0.4f), SpriteEffects.FlipHorizontally, 0f);
-
-            Main.spriteBatch.Draw(texture, drawPosition, null, Color.White * 0.4f * Projectile.Opacity, Projectile.rotation + ProjRotOffset, orig, new Vector2(4f, 0.1f), SpriteEffects.FlipHorizontally, 0f);
-
-
+            SB.Draw(texture, drawPosition, null, Color.White * 0.755f * Projectile.Opacity, Projectile.rotation + ProjRotOffset, orig, new Vector2(5f, 0.4f), SpriteEffects.FlipHorizontally, 0f);
+            SB.Draw(texture, drawPosition, null, Color.White * 0.4f * Projectile.Opacity, Projectile.rotation + ProjRotOffset, orig, new Vector2(4f, 0.1f), SpriteEffects.FlipHorizontally, 0f);
             Vector2 drawPosition2 = Projectile.Center - Main.screenPosition + Vector2.UnitX.RotatedBy(Projectile.rotation + ProjRotOffset) * 600 - Vector2.UnitY * 10 * Owner.direction;
-
             Texture2D texture2 = LostbeltModAssets.Noise_Aura.Value;
             LostbeltMethods.ApplyAlphaCut(new Vector4(.2f, .3f, .2f, .2f), new Vector2(Main.GlobalTimeWrappedHourly * .5f, 0), new Vector2(2, .2f), Color.White);
-            Main.spriteBatch.Draw(texture2, drawPosition2, null, Color.White * Projectile.Opacity, Projectile.rotation + ProjRotOffset, orig, new Vector2(5f, 0.2f), SpriteEffects.FlipHorizontally, 0f);
-
+            SB.Draw(texture2, drawPosition2, null, Color.White * Projectile.Opacity, Projectile.rotation + ProjRotOffset, orig, new Vector2(5f, 0.2f), SpriteEffects.FlipHorizontally, 0f);
             LostbeltMethods.ApplyAlphaCut(new Vector4(.2f, .3f, .2f, .2f), new Vector2(Main.GlobalTimeWrappedHourly * .5f, 0), new Vector2(2.5f, 1), Color.White);
             Texture2D texture3 = LostbeltModAssets.Noise_Aura.Value;
-
-            Main.spriteBatch.Draw(texture3, drawPosition2, null, Color.White * Projectile.Opacity, Projectile.rotation + ProjRotOffset, orig, new Vector2(4f, 0.2f), SpriteEffects.FlipHorizontally, 0f);
+            SB.Draw(texture3, drawPosition2, null, Color.White * Projectile.Opacity, Projectile.rotation + ProjRotOffset, orig, new Vector2(4f, 0.2f), SpriteEffects.FlipHorizontally, 0f);
             SB.EndShaderArea();
             return false;
         }

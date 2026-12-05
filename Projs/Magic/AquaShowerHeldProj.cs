@@ -5,15 +5,11 @@ using LostbeltTraveler.Globals.Database.Enums;
 using LostbeltTraveler.Globals.Handlers;
 using LostbeltTraveler.Items.Weapons.Magic;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 
 namespace LostbeltTraveler.Projs.Magic
 {
-    public class AquaShowerHeldProj:LostbeltFloatingBook
+    public class AquaShowerHeldProj : LostbeltFloatingBook
     {
         public override EnumDamageClass Category => EnumDamageClass.Magic;
         public override int OriginalItemID => ItemType<AquaShower>();
@@ -78,7 +74,7 @@ namespace LostbeltTraveler.Projs.Magic
         }
         public override bool PreDraw(ref Color lightColor)
         {
-                        float progress1 = EaseOutBack(Helper.GetAniProgress(0));
+            float progress1 = EaseOutBack(Helper.GetAniProgress(0));
             float progress2 = EaseOutBack(Helper.GetAniProgress(1));
             float globalTimeProgress = Lerp(0.95f, 1.05f, (float)Math.Abs(Math.Sin(Main.GlobalTimeWrappedHourly * 0.5f)));
             Texture2D tex = Projectile.GetTexture();
@@ -86,7 +82,7 @@ namespace LostbeltTraveler.Projs.Magic
             Vector2 origin = tex.Size() / 2;
             Vector2 realDrawPos = drawPos;
             SpriteEffects se = Projectile.spriteDirection == -1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
-            float rotation = Projectile.rotation - PiOver4+ (Projectile.spriteDirection == -1 ? Pi+PiOver2 : 0);
+            float rotation = Projectile.rotation - PiOver4 + (Projectile.spriteDirection == -1 ? Pi + PiOver2 : 0);
             for (int i = 0; i < 16; i++)
                 SB.Draw(tex, realDrawPos + (TwoPi / 16f * i).ToRotationVector2() * 1.2f * progress2, null, Color.RoyalBlue.ToAddColor() * progress2, rotation, origin, Projectile.scale * progress2, se, 0);
             SB.Draw(tex, realDrawPos, null, Color.Lerp(Color.Transparent, Color.White, progress1), rotation, origin, Projectile.scale * progress1, se, 0);
@@ -96,11 +92,11 @@ namespace LostbeltTraveler.Projs.Magic
             Vector2 pos = Projectile.Center - Main.screenPosition;
             float rot = Main.GlobalTimeWrappedHourly * 0.32f + Projectile.rotation;
             float ringScale = progress2 * 0.23f * Projectile.scale;
-            SB.FastDraw(tex, pos, Color.RoyalBlue*.85f, rot, tex.Size() / 2f, ringScale, 0);
-            SB.FastDraw(tex, pos, Color.CornflowerBlue*.85f, rot+PiOver2, tex.Size() / 2f, ringScale * .96f, 0);
+            SB.FastDraw(tex, pos, Color.RoyalBlue * .85f, rot, tex.Size() / 2f, ringScale, 0);
+            SB.FastDraw(tex, pos, Color.CornflowerBlue * .85f, rot + PiOver2, tex.Size() / 2f, ringScale * .96f, 0);
             tex = LostbeltModAssets.Particle_CrossGlow.Value;
-            SB.FastDraw(tex, pos, Color.RoyalBlue*.55f, 0, tex.Size() / 2f, ringScale, 0);
-            SB.FastDraw(tex, pos, Color.CornflowerBlue*.55f, 0+PiOver2, tex.Size() / 2f, ringScale * .96f, 0);
+            SB.FastDraw(tex, pos, Color.RoyalBlue * .55f, 0, tex.Size() / 2f, ringScale, 0);
+            SB.FastDraw(tex, pos, Color.CornflowerBlue * .55f, 0 + PiOver2, tex.Size() / 2f, ringScale * .96f, 0);
             SB.EndShaderArea();
 
             return false;

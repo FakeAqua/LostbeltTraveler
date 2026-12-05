@@ -10,8 +10,6 @@ namespace LostbeltTraveler.Items.Armor.ExecutorVanillaHead
     [AutoloadEquip(EquipType.Head)]
     public class MythrilHeadExecutor : LostbeltArmor
     {
-        public override int[] ArmorSlots => [Type, ItemID.MythrilChainmail, ItemID.MythrilGreaves];
-        public override bool SetUpArmorSet => true;
         public int Crit = 10;
         public int ArmorSetCrit = 10;
         public float CritDamage = 0.10f;
@@ -21,14 +19,18 @@ namespace LostbeltTraveler.Items.Armor.ExecutorVanillaHead
             Item.SetUpRarityPrice(ItemRarityID.LightRed);
         }
         public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(Crit + "%", CritDamage.ToPercent());
+        public override bool IsArmorSet(Item head, Item body, Item legs)
+        {
+            return head.type == Type && body.type == ItemID.MythrilChainmail && legs.type == ItemID.MythrilGreaves;
+        }
         public override void UpdateEquip(Player player)
         {
             player.GetCritChance<ExecutorDamageClass>() += Crit;
             player.Lostbelt().critDamageExecutor += CritDamage;
         }
-        public override void UpdateArmorSetBetter(Player player, string setBonusPath)
+        public override void UpdateArmorSet(Player player)
         {
-            player.setBonus += "\n" + setBonusPath.ToLangValue().ToFormatValue(ArmorSetCrit + "%");
+            player.setBonus += "\n" + this.GetLocalization("SetBonus").WithFormatArgs(ArmorSetCrit + "%").Value;
             player.GetCritChance<ExecutorDamageClass>() += ArmorSetCrit;
         }
         public override void AddRecipes()
@@ -38,6 +40,5 @@ namespace LostbeltTraveler.Items.Armor.ExecutorVanillaHead
                 AddTile(TileID.MythrilAnvil).
                 Register();
         }
-
     }
 }

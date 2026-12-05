@@ -311,3 +311,13 @@ EnchantOrderBuff: {
 	DisplayName: 附魔指令
 	Description: 附魔的力量指引着你
 }
+
+CastoriaBuff: {
+	DisplayName: 小巧礼帽
+	Description: 一名刀匠的礼物
+}
+
+LouhiBuff: {
+	DisplayName: 提灯鸟
+	Description: 真想变成萨卡班甲鱼……
+}

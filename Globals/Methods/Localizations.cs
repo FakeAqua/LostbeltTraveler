@@ -193,7 +193,7 @@ namespace LostbeltTraveler.Globals.Methods
 
         public static void FindReplaceWithHotkeyString(this List<TooltipLine> lines, ModKeybind key)
         {
-            string target= key.GetHotKeyString();
+            string target = key.GetHotKeyString();
             lines.FindReplace("<SCARLETMOD:MODKEY>", target);
         }
         /// <summary>

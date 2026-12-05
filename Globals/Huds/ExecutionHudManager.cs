@@ -4,11 +4,9 @@ using LostbeltTraveler.Globals.Database.List;
 using LostbeltTraveler.Globals.Executor;
 using LostbeltTraveler.Globals.Players;
 using ReLogic.Graphics;
-using System.Collections.Generic;
 using Terraria;
 using Terraria.Graphics.Effects;
 using Terraria.ModLoader;
-using Terraria.UI;
 using Terraria.UI.Chat;
 
 namespace LostbeltTraveler.Globals.Huds
@@ -180,9 +178,9 @@ namespace LostbeltTraveler.Globals.Huds
 
             //发射的一瞬间会从字典移除掉对应的值
             //如果最开始的值就不存在，设置为0
-            if (ModPlayer.ExecutionListStored.TryGetValue(heldItem.type, out int num))
+            if (ModPlayer.ExecutionListStored.TryGetValue(heldItem.type, out float num))
             {
-                CurExecutionCounter = num;
+                CurExecutionCounter = (int)num;
             }
             else
                 CurExecutionCounter = 0;

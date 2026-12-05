@@ -4,12 +4,6 @@ using Terraria.ModLoader;
 
 namespace LostbeltTraveler.Core.ParticleSystem
 {
-    public static class BlendStateID
-    {
-        public static int Alpha = 0;
-        public static int NonPremult = 1;
-        public static int Additive = 2;
-    }
 
     public partial class BaseParticleManager : ModSystem
     {

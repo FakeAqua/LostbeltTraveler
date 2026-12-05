@@ -74,6 +74,8 @@ namespace LostbeltTraveler.Globals.Classes
         }
         public override void OnFirstFrame()
         {
+
+            ScarletSound(LostbeltSoundAssets.Misc_KnifeExpired, Projectile.Center, 1, 0, -.2f);
             Timer = (int)(AttackSpeed * .9f);
         }
         public virtual bool IsUsing => (Owner.channel) && !Owner.noItems && !Owner.CCed;

@@ -43,7 +43,7 @@ namespace LostbeltTraveler.Globals.Players
         public bool enchantedSawtooth = false;
         public bool enchantedSwordfish = false;
         public bool enchantedSword = false;
-        public bool enchantedReaverShark= false;
+        public bool enchantedReaverShark = false;
         public bool enchantedRockfish = false;
         public bool EnchantedBundle()
         {
@@ -103,9 +103,9 @@ namespace LostbeltTraveler.Globals.Players
         public bool titaniumHeadExecutor = false;
         public bool weaponUpgradePostSon = false;
         public bool wormScarf = false;
+        public bool wingmill = false;
 
         // int 字段
-        public int adamantiteHeadExecutorThunderTimer = 0;
         public int antiKnockbackTime = 0;
         public int arcBowLevel = -1;
         public int rocketCharmLevel = -1;
@@ -127,7 +127,6 @@ namespace LostbeltTraveler.Globals.Players
         public int dotMultCount = -1;
         public int drawUseableItemIcon = -1;
         public int executorSwordMarkLevel = -1;
-        public int floretProtectorTimer = 0;
         public int flybackhandBuffTime = 0;
         public int flybackhandBuffTimeCurrent = 0;
         public int flybackhandHealthRecord = 0;

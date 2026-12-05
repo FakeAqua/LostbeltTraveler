@@ -23,7 +23,7 @@ namespace LostbeltTraveler.Globals.Methods
         /// 必须满足 <see cref="LostbeltPlayer.AddExecutionHit"/> 为 <c>true</c>，否则不执行任何操作。<br/>
         /// 实际累加逻辑委托给 <see cref="AddExecutionTimeDirectly"/>。
         /// </remarks>
-        public static void AddExecutionTimeDelayed(this Projectile proj, int itemID, int times = 1)
+        public static void AddExecutionTimeDelayed(this Projectile proj, int itemID, float times = 1)
         {
             if (!proj.Lostbelt().AddExecutionHit)
                 return;
@@ -44,7 +44,7 @@ namespace LostbeltTraveler.Globals.Methods
         /// </list>
         /// 条件满足后，调用 <see cref="AddExecutionTimeDirectly"/> 执行实际累加。
         /// </remarks>
-        public static void AddExecutionTimeImmediate(this Projectile proj, int itemID, int times = 1)
+        public static void AddExecutionTimeImmediate(this Projectile proj, int itemID, float times = 1)
         {
             if (!proj.Lostbelt().HasExecutionMechanic)
                 return;
@@ -52,7 +52,7 @@ namespace LostbeltTraveler.Globals.Methods
                 return;
             proj.AddExecutionTimeDirectly(itemID, times);
         }
-        public static void AddExecutionTimeImmediate<T>(this Projectile proj, int times = 1) where T : ModItem => AddExecutionTimeImmediate(proj, ItemType<T>(), times);
+        public static void AddExecutionTimeImmediate<T>(this Projectile proj, float times = 1) where T : ModItem => AddExecutionTimeImmediate(proj, ItemType<T>(), times);
         /// <summary>
         /// 直接增加处决计数的核心方法。
         /// 内部包含手动处决的特殊处理：当即将达到所需次数时播放音效。
@@ -72,19 +72,19 @@ namespace LostbeltTraveler.Globals.Methods
         /// </list>
         /// <para>注意：此方法会直接修改玩家存储的处决进度，调用前请确保 <paramref name="itemID"/> 有效。</para>
         /// </remarks>
-        public static void AddExecutionTimeDirectly(this Projectile proj, int itemID, int times = 1)
+        public static void AddExecutionTimeDirectly(this Projectile proj, int itemID, float times = 1)
         {
             Player owner = Main.player[proj.owner];
             AddExecutionTimeDirectly(owner, itemID, times);
         }
         /// <summary>
         /// 重载方案，用于直接增加玩家的处决进程
-        /// <br>具体操作应看<see cref="AddExecutionTimeDirectly(Projectile, int, int)"/></br>
+        /// <br>具体操作应看<see cref="AddExecutionTimeDirectly(Projectile, int, float)"/></br>
         /// </summary>
         /// <param name="owner"></param>
         /// <param name="itemID"></param>
         /// <param name="times"></param>
-        public static void AddExecutionTimeDirectly(this Player owner, int itemID, int times = 1)
+        public static void AddExecutionTimeDirectly(this Player owner, int itemID, float times = 1)
         {
             if (owner.Lostbelt().ExecutionListStored.ContainsKey(itemID))
             {
@@ -131,7 +131,7 @@ namespace LostbeltTraveler.Globals.Methods
             bool hasReforged = ModLoader.HasMod("ExpandedReforge");
             if (!item.DamageType.CountsAsClass<ExecutorDamageClass>() && !hasReforged)
                 return false;
-            if (!LostbeltList.ExecuteRequests.TryGetValue(itemID, out int executionTime))
+            if (!LostbeltList.ExecuteRequests.TryGetValue(itemID, out float executionTime))
                 return false;
             if (usPlayer.tacticalExecution)
             {
@@ -140,7 +140,7 @@ namespace LostbeltTraveler.Globals.Methods
                 if (LostbeltKeybinds.GeneralActionKeybind.JustPressed)
                     return false;
                 //无论啥情况，这里都要直接设置为否
-                if (usPlayer.ExecutionListStored.TryGetValue(itemID, out int value))
+                if (usPlayer.ExecutionListStored.TryGetValue(itemID, out float value))
                 {
                     bool canExe = value >= executionTime;
                     return canExe;
@@ -150,7 +150,7 @@ namespace LostbeltTraveler.Globals.Methods
             }
             else
             {
-                if (usPlayer.ExecutionListStored.TryGetValue(itemID, out int value))
+                if (usPlayer.ExecutionListStored.TryGetValue(itemID, out float value))
                 {
                     return value >= executionTime;
                 }
@@ -166,9 +166,9 @@ namespace LostbeltTraveler.Globals.Methods
         }
         public static bool CheckCurWeaponExecution(this Player player, int itemType)
         {
-            if (!LostbeltList.ExecuteRequests.TryGetValue(itemType, out int value))
+            if (!LostbeltList.ExecuteRequests.TryGetValue(itemType, out float value))
                 return false;
-            if (player.Lostbelt().ExecutionListStored.TryGetValue(itemType, out int value2))
+            if (player.Lostbelt().ExecutionListStored.TryGetValue(itemType, out float value2))
             {
                 return value == value2;
             }
@@ -238,11 +238,11 @@ namespace LostbeltTraveler.Globals.Methods
         /// <summary>
         /// 获取玩家手持的代行者武器的处决进程
         /// </summary>
-        public static int GetExecuteProgress(this Player player) => GetExecuteProgress(player, player.HeldItem);
+        public static float GetExecuteProgress(this Player player) => GetExecuteProgress(player, player.HeldItem);
         /// <summary>
         /// 获取当前代行者武器的处决进程，返回-1为没有这个值，需谨慎使用
         /// </summary>
-        public static int GetExecuteProgress(this Player player, Item item)
+        public static float GetExecuteProgress(this Player player, Item item)
         {
             if (!item.IsLegal())
                 return -1;

@@ -256,7 +256,7 @@ namespace LostbeltTraveler.Projs.Magic
                 OrbPosOffsetX = FullChargeOrbPosOffset;
             }
             float rot = Projectile.rotation + (Projectile.spriteDirection > 0 ? 0 : Pi);
-            Vector2 offset = (HoldoutOffset + new Vector2( OrbPosOffsetX, 0)) * new Vector2(Owner.direction, 1);
+            Vector2 offset = (HoldoutOffset + new Vector2(OrbPosOffsetX, 0)) * new Vector2(Owner.direction, 1);
             Vector2 orbPosition = Projectile.Center + offset.RotatedBy(rot);
 
             if (Timer > AttackSpeed)
@@ -379,7 +379,7 @@ namespace LostbeltTraveler.Projs.Magic
             Texture2D star = LostbeltModAssets.Particle_HRShinyOrbSmall.Value;
             Color mainColor = OrbColor;
             float rot = Projectile.rotation + (Projectile.spriteDirection > 0 ? 0 : Pi);
-            Vector2 offset = (HoldoutOffset + new Vector2( OrbPosOffsetX, 0)) * new Vector2(Owner.direction, 1);
+            Vector2 offset = (HoldoutOffset + new Vector2(OrbPosOffsetX, 0)) * new Vector2(Owner.direction, 1);
             Vector2 pos2 = Projectile.Center - Main.screenPosition + offset.BetterRotatedBy(rot);
             //是的，每个阶段的绘制都是不一样的
             //这里的爆发是走射弹，然后每个爆发都会有不一样的特效

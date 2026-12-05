@@ -12,7 +12,7 @@ namespace LostbeltTraveler.Projs.Magic
 {
     public class XCanonNoCharge : LostbeltProjs, IPixelatedRenderer
     {
-         public float OverallProgress = 0;
+        public float OverallProgress = 0;
         public override EnumDamageClass Category => EnumDamageClass.Magic;
         public override void SetStaticDefaults()
         {
@@ -33,14 +33,14 @@ namespace LostbeltTraveler.Projs.Magic
         }
         public override void ProjAI()
         {
-             OverallProgress = Lerp(OverallProgress, 1f, 0.2f / Projectile.MaxUpdates);
+            OverallProgress = Lerp(OverallProgress, 1f, 0.2f / Projectile.MaxUpdates);
             if (OverallProgress > .98f)
                 OverallProgress = 1;
             Projectile.AddFrames(7);
             Projectile.rotation = Projectile.velocity.ToRotation();
             Vector2 startedPos = Projectile.Center.ToRandCirclePos(10);
             if (Main.rand.NextBool(3))
-                ECSParticle.HighResolutionThunder(startedPos, Vector2.Zero, Color.Orange, 40, 1, Projectile.rotation+Main.rand.NextFloat(-.4f,.4f)+PiOver2, .3f, 3);
+                ECSParticle.HighResolutionThunder(startedPos, Vector2.Zero, Color.Orange, 40, 1, Projectile.rotation + Main.rand.NextFloat(-.4f, .4f) + PiOver2, .3f, 3);
             if (Main.rand.NextBool(9))
             {
                 ECSParticle.ShinyCrossStarECS(startedPos, Projectile.velocity, Color.OrangeRed, 20, 1, 0.23f);
@@ -55,20 +55,20 @@ namespace LostbeltTraveler.Projs.Magic
         }
         public BlendState BlendState => BlendState.AlphaBlend;
         public ScarletDrawLayer LayerToRenderTo => ScarletDrawLayer.BeforeDusts;
-        public void RenderPixelated(SpriteBatch spriteBatch) 
+        public void RenderPixelated(SpriteBatch spriteBatch)
         {
             LostbeltMethods.EnterShaderAreaPixel(BlendState.Additive);
             Projectile.GetProjDrawData(out Texture2D projTex, out Vector2 drawPos, out Vector2 _);
             Texture2D orb = LostbeltModAssets.Particle_HRShinyOrbSmall.Value;
-            Vector2 overallOrb = new Vector2(.9f, .61f)*.5f;
+            Vector2 overallOrb = new Vector2(.9f, .61f) * .5f;
             SB.FastDraw(orb, drawPos + Projectile.SafeDir() * 5, Color.OrangeRed, Projectile.rotation, orb.Size() / 2f, 0.9f * OverallProgress * overallOrb);
-            SB.FastDraw(orb, drawPos + Projectile.SafeDir() * 5, Color.Orange* .95f, Projectile.rotation, orb.Size() / 2f, 0.7f * OverallProgress * overallOrb);
+            SB.FastDraw(orb, drawPos + Projectile.SafeDir() * 5, Color.Orange * .95f, Projectile.rotation, orb.Size() / 2f, 0.7f * OverallProgress * overallOrb);
             SB.FastDraw(orb, drawPos + Projectile.SafeDir() * 5, Color.White * .85f, Projectile.rotation, orb.Size() / 2f, .5f * OverallProgress * overallOrb);
             DrawTrails(LostbeltModAssets.Trail_TerraRayFlow.Texture, Color.Goldenrod, 1.5f, 0.95f);
             DrawTrails(LostbeltModAssets.Trail_TerraRayFlow.Texture, Color.OrangeRed, 1.25f, .95f, 1.5f);
             DrawTrails(LostbeltModAssets.Trail_ManaStreak.Texture, Color.White, 0.315f, .895f, 1.25f);
             LostbeltMethods.EndShaderAreaPixel();
-}
+        }
         public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
         {
             overWiresUI.Add(index);
@@ -119,7 +119,7 @@ namespace LostbeltTraveler.Projs.Magic
             if (Projectile.timeLeft < 50)
                 rad = Projectile.timeLeft / 50f * Projectile.Opacity;
 
-            int posCount = (int)((Projectile.oldPos.Length-10) * rad * OverallProgress);
+            int posCount = (int)((Projectile.oldPos.Length - 10) * rad * OverallProgress);
             for (int j = 0; j < posCount; j++)
             {
                 if (Projectile.oldPos[j] != Vector2.Zero)
@@ -131,5 +131,5 @@ namespace LostbeltTraveler.Projs.Magic
             TrailRender.RenderTrail([.. trailDrawDates], drawSetting);
         }
 
-           }
+    }
 }

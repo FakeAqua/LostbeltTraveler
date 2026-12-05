@@ -5,6 +5,7 @@ using LostbeltTraveler.Globals.Database.List;
 using LostbeltTraveler.Globals.Executor;
 using LostbeltTraveler.Items.Useables;
 using LostbeltTraveler.Rarity.RarityDrawHandler;
+using Newtonsoft.Json.Serialization;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.ID;
@@ -29,8 +30,6 @@ namespace LostbeltTraveler.Items.Armor.Reaper
         public static float TlipocaCritDamage = .15f;
         public static int TlipocaDefense = 30;
         public int LifeRegenSpeed = 4;
-        public override int[] ArmorSlots => [Type, ItemType<ReaperBody>(), ItemType<ReaperLegs>()];
-        public override bool SetUpArmorSet => true;
         public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(DamageAdd.ToPercent(), CritAdd + "%");
         public int Defense = 50;
         public override void ExSD()
@@ -40,14 +39,18 @@ namespace LostbeltTraveler.Items.Armor.Reaper
             Item.Lostbelt().CanDrawIcon = false;
             Item.SetUpRarityPrice(ItemRarityID.Cyan);
         }
-        public override void UpdateArmorSetBetter(Player player, string setBonusPath)
+        public override bool IsArmorSet(Item head, Item body, Item legs)
+        {
+            return head.type == Type && body.type == ItemType<ReaperBody>() && legs.type == ItemType<ReaperLegs>();
+        }
+        public override void UpdateArmorSet(Player player)
         {
             if (!DownedBossSystem.downedSunGod)
             {
                 player.statDefense -= Defense;
                 return;
             }
-            player.setBonus += "\n" + setBonusPath.ToLangValue();
+            player.setBonus += "\n" + this.GetLocalization("SetBonus").Value;
             player.Lostbelt().maidReaperArmor = true;
             player.Lostbelt().lifeRegenPool += LifeRegenSpeed;
         }

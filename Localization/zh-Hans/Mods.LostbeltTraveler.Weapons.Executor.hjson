@@ -101,7 +101,12 @@ AetherfireSmasher: {
 
 BinaryStars: {
 	DisplayName: 双子星
-	Tooltip: 命中时，追击迅捷的星云之矢
+	Tooltip:
+		'''
+		命中时，追击迅捷的星云之矢
+		手持时会自动叠加处决进程
+		不攻击时翻倍叠加的速率
+		'''
 	ExecutionStrike:
 		'''
 		同时掷出强大双子锤
@@ -947,19 +952,81 @@ PrestigiousEnergyRifle: {
 }
 
 BloodMoonMachet: {
-	// DisplayName: Blood Moon Machet
-	// Tooltip: ""
-	// ExecutionStrike: ""
+	DisplayName: 血月砍刀
+	Tooltip: "挥舞时释放血弹"
+	ExecutionStrike:
+		'''
+		强化接下来10秒内的攻击
+		提升4点防御力，命中时治疗自己
+		'''
 }
 
 FrostbiteBlossomCane: {
-	// DisplayName: Frostbite Blossom Cane
-	// Tooltip: ""
-	// ExecutionStrike: ""
+	DisplayName: 冰冻花芽
+	Tooltip: "释放一枚寒霜火球"
+	ExecutionStrike:
+		'''
+		切换为直剑模式
+		该模式下降低攻击速度，伤害翻倍
+		'''
+
 }
 
 HellfireBlossomCane: {
-	// DisplayName: Hellfire Blossom Cane
-	// Tooltip: ""
-	// ExecutionStrike: ""
+	DisplayName: 火焰花芽
+	Tooltip:
+		'''
+		释放两枚小火球
+		'''
+	ExecutionStrike:
+		'''
+		切换为直剑模式
+		该模式下降低伤害，但每次
+		挥舞会释放火光，穿透多个敌人
+		'''
+
+}
+
+JoustingNormalExecutor: {
+	ExecutionStrike:
+		'''
+		只有长按蓄力时允许启用
+		松手时冲刺的力量更大
+		'''
+	DisplayName: 异界骑枪
+	Tooltip:
+		'''
+		创造动力以增加行动力
+		松手时使你向前冲刺一段距离
+		'''
+}
+
+JoustingHallowedExecutor: {
+	ExecutionStrike:
+		'''
+		只有长按蓄力时允许启用
+		松手时冲刺的力量更大
+		冲刺时追加四把投枪，向敌人发射神圣射线
+		'''
+	DisplayName: 异界神圣骑枪
+	Tooltip:
+		'''
+		创造动力以增加行动力
+		松手时使你向前冲刺一段距离
+		'''
+}
+
+JoustingShadowExecutor: {
+	ExecutionStrike:
+		'''
+		只有长按蓄力时允许启用
+		松手时冲刺的力量更大
+		冲刺时沿途四散开来的暗影镰刀
+		'''
+	DisplayName: 异界暗影骑枪
+	Tooltip:
+		'''
+		创造动力以增加行动力
+		松手时使你向前冲刺一段距离
+		'''
 }

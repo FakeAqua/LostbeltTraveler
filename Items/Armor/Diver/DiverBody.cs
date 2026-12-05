@@ -24,13 +24,6 @@ namespace LostbeltTraveler.Items.Armor.Diver
             player.Lostbelt().critDamageExecutor += CritDamage;
 
         }
-        public override void AddRecipes()
-        {
-            CreateRecipe().
-                AddIngredient(ItemType<AnglerCoin>(), 36).
-                AddTile(TileType<FishmenFreeMarketTradingSystem>()).
-                Register();
-        }
 
     }
 }

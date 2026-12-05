@@ -8,6 +8,7 @@ namespace LostbeltTraveler.Projs.Pets
     public class WhaleProj : LostbeltPetProjs
     {
         public override int TotalFrames => 4;
+        public override int LinkedBuff => BuffType<WhaleBuff>();
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
@@ -25,11 +26,6 @@ namespace LostbeltTraveler.Projs.Pets
         public override bool PreAI()
         {
             return true;
-        }
-        public override void AI()
-        {
-            if (!Owner.dead && Owner.HasBuff(BuffType<WhaleBuff>()))
-                Projectile.timeLeft = 2;
         }
     }
 }

@@ -1,4 +1,5 @@
-﻿using LostbeltTraveler.Globals.Classes;
+﻿using LostbeltTraveler.Buffs.Pets;
+using LostbeltTraveler.Globals.Classes;
 using System;
 using Terraria;
 
@@ -7,6 +8,7 @@ namespace LostbeltTraveler.Projs.Pets
     public class DracoProj : LostbeltPetProjs
     {
         public override int TotalFrames => 6;
+        public override int LinkedBuff => BuffType<DracoBuff>();
         public override void ExSD()
         {
             Projectile.width = Projectile.height = 10;
@@ -15,10 +17,6 @@ namespace LostbeltTraveler.Projs.Pets
         public override void SimplePetFunction()
         {
             SimplePetAnimation(12f);
-            if (Owner.dead)
-                Owner.Lostbelt().petDraco = false;
-            if (Owner.Lostbelt().petDraco)
-                Projectile.timeLeft = 2;
         }
         public float Osci = 0;
         public override void PetAI()
@@ -37,7 +35,7 @@ namespace LostbeltTraveler.Projs.Pets
             Vector2 ori = frame.Size() / 2;
             Vector2 pos = Projectile.Center - Main.screenPosition;
             SpriteEffects se = Owner.direction > 0 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
-            sb.Draw(tex, pos, frame, Color.White, 0, ori, Projectile.scale * .82f, se, 0);
+            sb.Draw(tex, pos, frame, Color.White, 0, ori, Projectile.scale * 1, se, 0);
             return false;
         }
     }

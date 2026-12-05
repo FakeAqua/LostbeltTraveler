@@ -8,7 +8,6 @@ namespace LostbeltTraveler.Rarity.RarityParticles
     public class RarityCrossStar : RaritySparkle
     {
         public bool UseRot = false;
-        public override int UseBlendStateID => BlendStateID.Additive;
         public Color InitColor;
         public float SpinSpeed = 0;
         private float BeginScale;

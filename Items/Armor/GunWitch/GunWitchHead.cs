@@ -11,8 +11,6 @@ namespace LostbeltTraveler.Items.Armor.GunWitch
     [AutoloadEquip(EquipType.Head)]
     public class GunWitchHead : LostbeltArmor
     {
-        public override int[] ArmorSlots => [Type, ItemType<GunWitchBody>(), ItemType<GunWitchLegs>()];
-        public override bool SetUpArmorSet => true;
         public override void SetStaticDefaults()
         {
             ArmorIDs.Head.Sets.DrawsBackHairWithoutHeadgear[Item.headSlot] = true;
@@ -27,15 +25,19 @@ namespace LostbeltTraveler.Items.Armor.GunWitch
         public float Damage = .10f;
         public int Crit = 5;
         public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(Damage.ToPercent(), Crit + "%");
+        public override bool IsArmorSet(Item head, Item body, Item legs)
+        {
+            return head.type == Type && body.type == ItemType<GunWitchBody>() && legs.type == ItemType<GunWitchLegs>();
+        }
         public override void UpdateEquip(Player player)
         {
             player.GetDamage<ExecutorDamageClass>() += Damage;
             player.GetCritChance<ExecutorDamageClass>() += Crit;
 
         }
-        public override void UpdateArmorSetBetter(Player player, string setBonusPath)
+        public override void UpdateArmorSet(Player player)
         {
-            player.setBonus += "\n" + setBonusPath.ToLangValue();
+            player.setBonus += "\n" + this.GetLocalization("SetBonus").Value;
         }
         public override void AddRecipes()
         {

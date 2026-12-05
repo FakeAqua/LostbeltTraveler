@@ -4,7 +4,7 @@ using Terraria;
 
 namespace LostbeltTraveler.Projs.Executor.Caster
 {
-    public class FrostbiteBlossomCaneHeldSword:ExecutorHeldProj
+    public class FrostbiteBlossomCaneHeldSword : ExecutorHeldProj
     {
         public override string Texture => GetInstance<FrostbiteBlossomCaneHeldProj>().Texture;
         public override int OriginalItemID => ItemType<FrostbiteBlossomCane>();

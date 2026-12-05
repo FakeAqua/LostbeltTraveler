@@ -39,7 +39,7 @@ namespace LostbeltTraveler.Items.Weapons.Executor.Misc
             Item.master = true;
 
         }
-        protected override ColorStructe ShinyColorStruct => new(true, Color.Lerp(Color.Purple,Color.LightPink,.75f), Color.HotPink, Color.Pink);
+        protected override ColorStructe ShinyColorStruct => new(true, Color.Lerp(Color.Purple, Color.LightPink, .75f), Color.HotPink, Color.Pink);
         public override void ApplyExecutionTooltips(ReadOnlyCollection<TooltipLine> lines, ref int x, ref int y, params object[] args)
         {
             SetStrikeTooltips(lines, ref x, ref y, LostbeltKeybinds.GeneralActionKeybind.GetHotKeyString());

@@ -8,7 +8,6 @@ namespace LostbeltTraveler.Rarity.RarityParticles
     public class RarityShinyOrb : RaritySparkle
     {
         public int BlendStateType;
-        public override int UseBlendStateID => BlendStateType;
         public bool GlowCenter = true;
         public float FadeOut;
         public Color InitColor;

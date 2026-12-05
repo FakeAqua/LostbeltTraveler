@@ -45,7 +45,6 @@ namespace LostbeltTraveler.Globals.Classes
             Projectile proj = Projectile.NewProjectileDirect(player.GetSource_ItemUse(Item), player.Center, Vector2.Zero, Item.shoot, projDamage, Item.knockBack, player.whoAmI);
             proj.originalDamage = projDamage;
             proj.netUpdate = true;
-            ScarletSound(LostbeltSoundAssets.Misc_KnifeExpired, player.Center, 1, 0, -.2f);
         }
     }
 }

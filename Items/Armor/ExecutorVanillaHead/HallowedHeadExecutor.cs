@@ -10,8 +10,6 @@ namespace LostbeltTraveler.Items.Armor.ExecutorVanillaHead
     [AutoloadEquip(EquipType.Head)]
     public class HallowedHeadExecutor : LostbeltArmor
     {
-        public override int[] ArmorSlots => [Type, ItemID.HallowedPlateMail, ItemID.HallowedGreaves];
-        public override bool SetUpArmorSet => true;
         public float Damage = .10f;
         public float Crti = 10;
         public float CritDamage = .10f;
@@ -21,9 +19,13 @@ namespace LostbeltTraveler.Items.Armor.ExecutorVanillaHead
             Item.SetUpRarityPrice(ItemRarityID.Pink);
         }
         public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(Damage.ToPercent(), Crti + "%", CritDamage.ToPercent());
-        public override void UpdateArmorSetBetter(Player player, string setBonusPath)
+        public override bool IsArmorSet(Item head, Item body, Item legs)
         {
-            player.setBonus += "\n" + setBonusPath.ToLangValue();
+            return head.type == Type && body.type == ItemID.HallowedPlateMail && legs.type == ItemID.HallowedGreaves;
+        }
+        public override void UpdateArmorSet(Player player)
+        {
+            player.setBonus += "\n" + this.GetLocalization("SetBonus").Value;
             //神了瑞德
             player.onHitDodge = true;
             player.armorEffectDrawShadow = true;

@@ -58,8 +58,8 @@ namespace LostbeltTraveler.Projs.Executor.Misc
                 starProj.localAI[1] = i;
             }
             int count = 0;
-            if (Owner.Lostbelt().ExecutionListStored.TryGetValue(ItemType<TheSevenStar>(), out int value))
-                count = value;
+            if (Owner.Lostbelt().ExecutionListStored.TryGetValue(ItemType<TheSevenStar>(), out float value))
+                count = (int)value;
 
             ActiveStarCounts = count;
         }
@@ -73,8 +73,8 @@ namespace LostbeltTraveler.Projs.Executor.Misc
             {
                 return;
             }
-            if (Owner.Lostbelt().ExecutionListStored.TryGetValue(ItemType<TheSevenStar>(), out int value))
-                ActiveStarCounts = value;
+            if (Owner.Lostbelt().ExecutionListStored.TryGetValue(ItemType<TheSevenStar>(), out float value))
+                ActiveStarCounts = (int)value;
 
             UpdateDipperPosition();
             UpdateDipperStarIndex();

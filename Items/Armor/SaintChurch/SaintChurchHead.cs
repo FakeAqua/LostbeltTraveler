@@ -13,8 +13,6 @@ namespace LostbeltTraveler.Items.Armor.SaintChurch
     [AutoloadEquip(EquipType.Head)]
     public class SaintChurchHead : LostbeltArmor
     {
-        public override bool SetUpArmorSet => true;
-        public override int[] ArmorSlots => [Type, ItemType<SaintChurchBody>(), ItemType<SaintChurchLegs>()];
         public float Damage = .08f;
         public int Crit = 10;
         public float CritDamage = .15f;
@@ -43,9 +41,13 @@ namespace LostbeltTraveler.Items.Armor.SaintChurch
             player.GetCritChance<ExecutorDamageClass>() += Crit;
             player.Lostbelt().critDamageExecutor += CritDamage;
         }
-        public override void UpdateArmorSetBetter(Player player, string setBonusPath)
+        public override bool IsArmorSet(Item head, Item body, Item legs)
         {
-            player.setBonus += '\n' + setBonusPath.ToLangValue().ToFormatValue(Aggro, RespawnLifePercentFirst.ToPercent(), RespawnLifePercent.ToPercent(), DamageBonus.ToPercent(), CritBonus + "%");
+            return head.type == Type && body.type == ItemType<SaintChurchBody>() && legs.type == ItemType<SaintChurchLegs>();
+        }
+        public override void UpdateArmorSet(Player player)
+        {
+            player.setBonus += '\n' + this.GetLocalization("SetBonus").WithFormatArgs(Aggro, RespawnLifePercentFirst.ToPercent(), RespawnLifePercent.ToPercent(), DamageBonus.ToPercent(), CritBonus + "%").Value;
             player.Lostbelt().saintChurch = true;
         }
         public override void AddRecipes()

@@ -10,7 +10,9 @@ namespace LostbeltTraveler.Globals.Classes
         public override string Texture => TexturePath + GetType().Name;
         public Player Owner => Main.player[Projectile.owner];
         public virtual int TotalFrames => 0;
+        public virtual float FrameSpeed => 10f;
         public virtual int ExtraUpdates => 0;
+        public virtual int LinkedBuff => -1;
         public override void SetStaticDefaults()
         {
             Main.projPet[Type] = true;
@@ -25,7 +27,11 @@ namespace LostbeltTraveler.Globals.Classes
         }
         public override void AI()
         {
+            if (LostbeltMethods.PetCommonBuffCheck(Projectile, LinkedBuff))
+                Projectile.Kill();
+
             SimplePetFunction();
+            //SimplePetAnimation(FrameSpeed);
             PetAI();
         }
 

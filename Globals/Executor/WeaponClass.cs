@@ -1,17 +1,17 @@
 ﻿using LostbeltTraveler.Globals.Database.IDSets;
 using LostbeltTraveler.Globals.Database.List;
-using LostbeltTraveler.Globals.Database.Localization;
 using LostbeltTraveler.Globals.Methods.SideTextPanel;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using Terraria;
 using Terraria.DataStructures;
+using Terraria.Localization;
 using Terraria.ModLoader;
 
 namespace LostbeltTraveler.Globals.Executor
 {
-    
+
     public abstract class ExecutorWeaponClass : ModItem, ILocalizedModType
     {
         protected struct ColorStructe(bool useShinyBorder = false, Color bgC = default, Color titleC = default, Color egC = default)
@@ -40,7 +40,12 @@ namespace LostbeltTraveler.Globals.Executor
         public virtual int ExecutionProgress => 10;
         public virtual float ExecutionStrikeDamageMult => 1.0f;
         public virtual int SupportWeaponBuff => -1;
-        protected virtual ColorStructe ShinyColorStruct =>new ColorStructe();
+        protected virtual ColorStructe ShinyColorStruct => new ColorStructe();
+        /// <summary>
+        /// 在SSD里注册
+        /// <br>如果需要插补字符串，再手动操作</br>
+        /// </summary>
+        public LocalizedText StrikeTooltips { get; private set; }
         public virtual bool BlockTextboxDetail()
         {
             return false;
@@ -48,6 +53,7 @@ namespace LostbeltTraveler.Globals.Executor
         public override void SetStaticDefaults()
         {
             ExSSD();
+            StrikeTooltips = this.GetLocalization("ExecutionStrike");
             LostbeltList.ExecuteRequests.Add(Type, ExecutionProgress);
             LostbeltList.ExecutorTypes.Add(Type, ExecutorWeaponType);
             if (ExecutorWeaponType == ExecutorWeaponType.Caster)
@@ -111,13 +117,13 @@ namespace LostbeltTraveler.Globals.Executor
         }
         public void SetStrikeTooltips(ReadOnlyCollection<TooltipLine> lines, ref int x, ref int y, params object[] args)
         {
-            string detailText = this.GetLocalizationKey("ExecutionStrike").ToLangValue();
+            string detailText = this.GetLocalization("ExecutionStrike").Value; 
             if (args.Length > 0)
             {
                 detailText = detailText.ToFormatValue(args);
             }
             int requirements = Math.Max(0, ExecutionProgress);
-            int curRequirement = Main.LocalPlayer.Lostbelt().ExecutionListStored.TryGetValue(Type, out int value) ? value : 0;
+            int curRequirement = Main.LocalPlayer.Lostbelt().ExecutionListStored.TryGetValue(Type, out float value) ? (int)value : 0;
             string progressText = ExecutorDamageClass.Instance.GetLocalizationKey("Progress").ToLangValue().ToFormatValue(curRequirement, requirements);
             string titleText = ExecutorDamageClass.Instance.GetLocalizationKey("StrikeTitle").ToLangValue();
             Color c = Color.DarkRed;
@@ -158,7 +164,7 @@ namespace LostbeltTraveler.Globals.Executor
                 {
                     OverrideColor = Color.LightGoldenrodYellow
                 };
-                tooltips.Insert(executionProgressIndex+ 1, categoryLine);
+                tooltips.Insert(executionProgressIndex + 1, categoryLine);
             }
             ExModifyTooltips(tooltips);
         }

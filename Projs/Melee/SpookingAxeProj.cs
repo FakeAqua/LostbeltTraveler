@@ -5,7 +5,7 @@ using Terraria;
 
 namespace LostbeltTraveler.Projs.Melee
 {
-    public class SpookingAxeProj: LostbeltProjs
+    public class SpookingAxeProj : LostbeltProjs
     {
         public override EnumDamageClass Category => EnumDamageClass.Melee;
         public override string Texture => GetInstance<SpookingAxe>().Texture;
@@ -21,7 +21,7 @@ namespace LostbeltTraveler.Projs.Melee
         {
             base.OnFirstFrame();
         }
-        
+
         public override void ProjAI()
         {
             base.ProjAI();

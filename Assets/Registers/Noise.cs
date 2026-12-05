@@ -15,8 +15,8 @@ namespace LostbeltTraveler.Assets.Registers
         public static Tex2DWithPath Noise_BlackGalaxy2 { get; set; }
         public static Tex2DWithPath Noise_Distortion { get; set; }
         public static Tex2DWithPath Noise_MiscNoise { get; set; }
-        public static Tex2DWithPath Noise_FireBurnt{ get; set; }
-        public static Tex2DWithPath Noise_WaterSwirl{ get; set; }
+        public static Tex2DWithPath Noise_FireBurnt { get; set; }
+        public static Tex2DWithPath Noise_WaterSwirl { get; set; }
 
         public void LoadNoise()
         {
@@ -31,8 +31,8 @@ namespace LostbeltTraveler.Assets.Registers
             Noise_BlackGalaxy2 = new Tex2DWithPath($"{Path_Noise}{nameof(Noise_BlackGalaxy2)}");
             Noise_Distortion = new Tex2DWithPath($"{Path_Noise}{nameof(Noise_Distortion)}");
             Noise_MiscNoise = new Tex2DWithPath($"{Path_Noise}{nameof(Noise_MiscNoise)}");
-            Noise_FireBurnt= new Tex2DWithPath($"{Path_Noise}{nameof(Noise_FireBurnt)}");
-            Noise_WaterSwirl= new Tex2DWithPath($"{Path_Noise}{nameof(Noise_WaterSwirl)}");
+            Noise_FireBurnt = new Tex2DWithPath($"{Path_Noise}{nameof(Noise_FireBurnt)}");
+            Noise_WaterSwirl = new Tex2DWithPath($"{Path_Noise}{nameof(Noise_WaterSwirl)}");
 
 
         }

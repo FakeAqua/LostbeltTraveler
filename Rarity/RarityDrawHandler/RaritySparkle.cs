@@ -44,11 +44,6 @@ namespace LostbeltTraveler.Rarity.RarityDrawHandler
         /// 0表示粒子刚生成，1表示粒子消失。
         /// </summary>
         public float LifetimeRatio => Time / (float)Lifetime;
-
-        /// <summary>
-        /// 渲染的混合模式，默认为<see cref="BlendState.AlphaBlend"/>.
-        /// </summary>
-        public virtual int UseBlendStateID => BlendStateID.Alpha;
         public float TimeLeft => Lifetime - Time;
         public virtual void CustomUpdate() { }
 

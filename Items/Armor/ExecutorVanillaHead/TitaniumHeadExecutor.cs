@@ -10,16 +10,18 @@ namespace LostbeltTraveler.Items.Armor.ExecutorVanillaHead
     [AutoloadEquip(EquipType.Head)]
     public class TitaniumHeadExecutor : LostbeltArmor
     {
-        public override int[] ArmorSlots => [Type, ItemID.TitaniumBreastplate, ItemID.TitaniumLeggings];
         public float Damage = 0.12f;
         public int Crit = 12;
         public float CritDamage = 0.12f;
         public static int ShardDamage = 25;
-        public override bool SetUpArmorSet => true;
         public override void ExSD()
         {
             Item.defense = 17;
             Item.SetUpRarityPrice(ItemRarityID.Pink);
+        }
+        public override bool IsArmorSet(Item head, Item body, Item legs)
+        {
+            return head.type == Type && body.type == ItemID.TitaniumBreastplate && legs.type == ItemID.TitaniumLeggings;
         }
         public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(Damage.ToPercent(), Crit + "%", CritDamage.ToPercent());
         public override void UpdateEquip(Player player)
@@ -28,9 +30,9 @@ namespace LostbeltTraveler.Items.Armor.ExecutorVanillaHead
             player.GetCritChance<ExecutorDamageClass>() += Crit;
             player.Lostbelt().critDamageExecutor += CritDamage;
         }
-        public override void UpdateArmorSetBetter(Player player, string setBonusPath)
+        public override void UpdateArmorSet(Player player)
         {
-            player.setBonus += "\n" + setBonusPath.ToLangValue().ToFormatValue(ShardDamage);
+            player.setBonus += "\n" + this.GetLocalization("SetBonus").WithFormatArgs(ShardDamage).Value;
             player.armorEffectDrawShadow = true;
             player.Lostbelt().titaniumHeadExecutor = true;
         }

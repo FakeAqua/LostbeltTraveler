@@ -4,11 +4,11 @@ using Terraria.ModLoader;
 
 namespace LostbeltTraveler.Buffs.GoodBuffs
 {
-    public class EnchantOrderBuff:ModBuff
+    public class EnchantOrderBuff : ModBuff
     {
         public override void SetStaticDefaults()
         {
-                        Main.buffNoSave[Type] = false;
+            Main.buffNoSave[Type] = false;
             Main.buffNoTimeDisplay[Type] = true;
         }
         public override void Update(NPC npc, ref int buffIndex)

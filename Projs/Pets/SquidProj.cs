@@ -7,6 +7,7 @@ namespace LostbeltTraveler.Projs.Pets
 {
     public class SquidProj : LostbeltPetProjs
     {
+        public override int LinkedBuff => BuffType<SquidBuff>();
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
@@ -24,11 +25,6 @@ namespace LostbeltTraveler.Projs.Pets
         public override bool PreAI()
         {
             return true;
-        }
-        public override void AI()
-        {
-            if (!Owner.dead && Owner.HasBuff(BuffType<SquidBuff>()))
-                Projectile.timeLeft = 2;
         }
     }
 }

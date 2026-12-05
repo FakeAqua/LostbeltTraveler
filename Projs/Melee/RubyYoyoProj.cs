@@ -45,7 +45,9 @@ namespace LostbeltTraveler.Projs.Melee
         }
         public override bool PreDraw(ref Color lightColor)
         {
-            Projectile.GetProjDrawData(out Texture2D projTex, out Vector2 drawPos, out Vector2 ori);
+            Projectile.GetProjDrawData(out Texture2D projTex, out Vector2 drawPos, out Vector2 _);
+            Rectangle frame = projTex.Frame(8, 1, 5, 0);
+            Vector2 ori = frame.Size() / 2f;
             Color innerColor = Color.Lerp(Color.DarkRed, Color.White, .75f) * .85f;
             Color outterColor = Color.Red * .95f;
             if (GemStringAmethyst)
@@ -79,13 +81,13 @@ namespace LostbeltTraveler.Projs.Melee
                 Color c = Color.Lerp(Color.White, Color.Lerp(Color.DarkRed, Color.Red, .63f), EaseInOutQuad(progress));
                 float opac = Lerp(1f, .3f, EaseInOutExpo(progress));
                 Color pixelColor = Color.Lerp(Color.White, Color.Lerp(Color.Red, Color.Crimson, .63f), EaseInOutQuad(progress));
-                SB.FastDraw(projTex, oldPos + Main.rand.NextVector2Circular(1.5f, 1.5f), pixelColor.ToAddColor(50) * opac * 0.815f, oldRot, projTex.Size() / 2f, scale * .95f, 0);
-                SB.FastDraw(projTex, oldPos, c.ToAddColor(0) * opac * .315f, oldRot, projTex.Size() / 2f, scale * .98f, 0);
+                SB.Draw(projTex, oldPos + Main.rand.NextVector2Circular(1.5f, 1.5f), frame, pixelColor.ToAddColor(50) * opac * 0.815f, oldRot, ori, scale * .95f, 0, 0);
+                SB.Draw(projTex, oldPos, frame, c.ToAddColor(0) * opac * .315f, oldRot, ori, scale * .98f, 0, 0);
             }
 
             for (int i = 0; i < 8; i++)
-                SB.FastDraw(projTex, drawPos + Main.rand.NextVector2Circular(1.5f, 1.5f) + (TwoPi / 8f * i).ToRotationVector2() * 1.5f, Color.AliceBlue.ToAddColor(), Projectile.rotation, projTex.Size() / 2f, Projectile.scale, 0);
-            SB.FastDraw(projTex, drawPos, Color.White, Projectile.rotation, projTex.Size() / 2f, Projectile.scale, 0);
+                SB.Draw(projTex, drawPos + Main.rand.NextVector2Circular(1.5f, 1.5f) + (TwoPi / 8f * i).ToRotationVector2() * 1.5f, frame, Color.AliceBlue.ToAddColor(), Projectile.rotation, ori, Projectile.scale, 0, 0);
+            SB.Draw(projTex, drawPos, frame, Color.White, Projectile.rotation, ori, Projectile.scale, 0, 0);
             return false;
         }
         public void DrawTrails(Asset<Texture2D> useTex, Color drawColor, float multipleSize = 1f, float alphaValue = 1f, float offsetHeight = 1f)

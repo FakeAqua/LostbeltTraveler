@@ -9,11 +9,7 @@ using LostbeltTraveler.Globals.Handlers;
 using LostbeltTraveler.Items.Weapons.Melee;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
-using Terraria.DataStructures;
 
 namespace LostbeltTraveler.Projs.Melee
 {
@@ -51,7 +47,7 @@ namespace LostbeltTraveler.Projs.Melee
         public override void OnFirstFrame()
         {
             //SoundEngine.PlaySound(ESSoundID.HunterSwordSwing with { MaxInstances = 1, Volume = 0.3f, Pitch = .12f, PitchVariance = .2f }, Projectile.Center);
-            ScarletSound(LostbeltSoundAssets.Misc_ManaClearUse, Projectile.Center,.5f,1,.65f,pitchVariance:.05f);
+            ScarletSound(LostbeltSoundAssets.Misc_ManaClearUse, Projectile.Center, .5f, 1, .65f, pitchVariance: .05f);
             Helper.MaxProgress[0] = (int)(AttackSpeed * .4f);
             Helper.MaxProgress[1] = (int)(AttackSpeed * .6f);
             Helper.MaxProgress[2] = (int)(AttackSpeed * 1);
@@ -232,10 +228,10 @@ namespace LostbeltTraveler.Projs.Melee
             if (Projectile.numHits < 1)
             {
                 StopTiming = 10 * Projectile.MaxUpdates;
-            if (CanMoreDamage(target))
-                ScarletSound(LostbeltSoundAssets.Misc_SwordHit, target.Center, .74f, pitch: .75f, pitchVariance: .1f);
-            if (CanHeal(target))
-                ScarletSound(LostbeltSoundAssets.Heal_Minor, target.Center, .5f, pitch: 0, pitchVariance: .1f);
+                if (CanMoreDamage(target))
+                    ScarletSound(LostbeltSoundAssets.Misc_SwordHit, target.Center, .74f, pitch: .75f, pitchVariance: .1f);
+                if (CanHeal(target))
+                    ScarletSound(LostbeltSoundAssets.Heal_Minor, target.Center, .5f, pitch: 0, pitchVariance: .1f);
                 ScarletSound(LostbeltSoundAssets.Smash_Ground, target.Center, .74f, pitch: .75f, pitchVariance: .1f);
                 ScreenShakeSystem.AddScreenShakes(Projectile.Center, 15f, 15, vel.ToRotation(), RandRotTwoPi, false, 1000, EaseOutCubic);
             }
@@ -259,7 +255,7 @@ namespace LostbeltTraveler.Projs.Melee
             {
                 for (int i = 0; i < 15; i++)
                 {
-                      ECSParticle.TurbulenceShinyOrb(target.Center.ToRandCirclePos(30), 3f, Color.Violet, 80, 1, 0.18f*Main.rand.NextFloat(.9f,1.1f),RandRotTwoPi,.5f);
+                    ECSParticle.TurbulenceShinyOrb(target.Center.ToRandCirclePos(30), 3f, Color.Violet, 80, 1, 0.18f * Main.rand.NextFloat(.9f, 1.1f), RandRotTwoPi, .5f);
                 }
 
             }
@@ -275,7 +271,7 @@ namespace LostbeltTraveler.Projs.Melee
             {
                 modifiers.SourceDamage *= PrismBlade.HighDamageLifeRatios;
             }
-            if(CanHeal(target))
+            if (CanHeal(target))
             {
                 Owner.ScarletHeal((int)(Owner.statLifeMax2 * PrismBlade.HealMult), Color.Violet);
             }

@@ -9,6 +9,7 @@ namespace LostbeltTraveler.Projs.Melee
 {
     public abstract class GemYoyoProj : LostbeltProjs
     {
+        public override string Texture => "LostbeltTraveler/Assets/Texture/Projs/GemYoyoProjs";
         public override EnumDamageClass Category => EnumDamageClass.Melee;
         protected virtual float YoyoTopSpeed => 10f;
         protected virtual float YoyoLength => LostbeltMethods.TilePixel(13.4375f);
@@ -956,7 +957,9 @@ namespace LostbeltTraveler.Projs.Melee
         }
         public override bool PreDraw(ref Color lightColor)
         {
-            Projectile.GetProjDrawData(out Texture2D projTex, out Vector2 drawPos, out Vector2 ori);
+            Projectile.GetProjDrawData(out Texture2D projTex, out Vector2 drawPos, out Vector2 _);
+            Rectangle frame = projTex.Frame(8, 1, 1, 0);
+            Vector2 ori = frame.Size() / 2f;
             if (GemStringAmethyst)
             {
                 DrawAmethystSmear(Projectile, Color.Goldenrod, Color.LightGoldenrodYellow * .5f, 1);
@@ -978,13 +981,13 @@ namespace LostbeltTraveler.Projs.Melee
                 Color c = Color.Lerp(Color.White, Color.Lerp(Color.DarkGoldenrod, Color.Gold, .63f), EaseInOutQuad(progress));
                 float opac = Lerp(1f, .59f, EaseInOutExpo(progress));
                 Color pixelColor = Color.Lerp(Color.White, Color.Lerp(Color.DarkGoldenrod, Color.Gold, .63f), EaseInOutQuad(progress));
-                SB.FastDraw(projTex, oldPos + Main.rand.NextVector2Circular(5, 5), pixelColor.ToAddColor(50) * opac * 0.815f, oldRot, projTex.Size() / 2f, scale * .95f, 0);
-                SB.FastDraw(projTex, oldPos, c.ToAddColor(0) * opac * .315f, oldRot, projTex.Size() / 2f, scale * .98f, 0);
+                SB.Draw(projTex, oldPos + Main.rand.NextVector2Circular(5, 5), frame, pixelColor.ToAddColor(50) * opac * 0.815f, oldRot, ori, scale * .95f, 0, 0);
+                SB.Draw(projTex, oldPos, frame, c.ToAddColor(0) * opac * .315f, oldRot, ori, scale * .98f, 0, 0);
             }
 
             for (int i = 0; i < 8; i++)
-                SB.FastDraw(projTex, drawPos + Main.rand.NextVector2Circular(1.5f, 1.5f) + (TwoPi / 8f * i).ToRotationVector2() * 1.5f, Color.Gold.ToAddColor(), Projectile.rotation, projTex.Size() / 2f, Projectile.scale, 0);
-            SB.FastDraw(projTex, drawPos, Color.White, Projectile.rotation, projTex.Size() / 2f, Projectile.scale, 0);
+                SB.Draw(projTex, drawPos + Main.rand.NextVector2Circular(1.5f, 1.5f) + (TwoPi / 8f * i).ToRotationVector2() * 1.5f, frame, Color.Gold.ToAddColor(), Projectile.rotation, ori, Projectile.scale, 0, 0);
+            SB.Draw(projTex, drawPos, frame, Color.White, Projectile.rotation, ori, Projectile.scale, 0, 0);
             return false;
         }
     }

@@ -7,6 +7,7 @@ namespace LostbeltTraveler.Projs.Pets
 {
     public class DiverProj : LostbeltPetProjs
     {
+        public override int LinkedBuff => BuffType<DiverBuff>();
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
@@ -20,15 +21,6 @@ namespace LostbeltTraveler.Projs.Pets
         {
             Projectile.CloneDefaults(ProjectileID.ZephyrFish);
             AIType = ProjectileID.ZephyrFish;
-        }
-        public override bool PreAI()
-        {
-            return true;
-        }
-        public override void AI()
-        {
-            if (!Owner.dead && Owner.HasBuff(BuffType<DiverBuff>()))
-                Projectile.timeLeft = 2;
         }
     }
 }

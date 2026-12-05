@@ -305,6 +305,14 @@ Executor: {
 	// HellfireBlossomCaneFireball.DisplayName: Hellfire Blossom Cane Fireball
 	// HellfireBlossomCaneHeldProj.DisplayName: Hellfire Blossom Cane Held Proj
 	// HellfireBlossomCaneHeldSword.DisplayName: Hellfire Blossom Cane Held Sword
+	// JoustingNormalExecutorHeldProj.DisplayName: Jousting Normal Executor Held Proj
+	// JoustingShadowExecutorHeldProj.DisplayName: Jousting Shadow Executor Held Proj
+	// JoustingNormalExecutorDash.DisplayName: Jousting Normal Executor Dash
+	// JoustingHallowedExecutorDash.DisplayName: Jousting Hallowed Executor Dash
+	// JoustingHallowedExecutorHeldProj.DisplayName: Jousting Hallowed Executor Held Proj
+	// JoustingNShadowExecutorDash.DisplayName: Jousting N Shadow Executor Dash
+	// JoustingHallowedExecutorBeam.DisplayName: Jousting Hallowed Executor Beam
+	// JoustingShadowExecutorScythe.DisplayName: Jousting Shadow Executor Scythe
 }
 
 Ranged: {
@@ -326,6 +334,8 @@ Ranged: {
 	// PropellerRapierRangedProj.DisplayName: Propeller Rapier Ranged Proj
 	// RadiantBlazeDawnFlame.DisplayName: Radiant Blaze Dawn Flame
 	// ReVisualRecoilProj.DisplayName: Re Visual Recoil Proj
+	// BurningLifeProj.DisplayName: Burning Life Proj
+	// BurningLifeVolcano.DisplayName: Burning Life Volcano
 }
 
 Magic: {
@@ -359,6 +369,12 @@ Magic: {
 	// LeafStormHeldProj.DisplayName: Leaf Storm Held Proj
 	// LeafStormLeaf.DisplayName: Leaf Storm Leaf
 	// UndyingFlameSpirit.DisplayName: Undying Flame Spirit
+	// NevernessGhost.DisplayName: Neverness Ghost
+	// NevernessHeldProj.DisplayName: Neverness Held Proj
+	// VampireBatStaffBat.DisplayName: Vampire Bat Staff Bat
+	// VampireBatStaffHeldProj.DisplayName: Vampire Bat Staff Held Proj
+	// AbyssalWorldBolt.DisplayName: Abyssal World Bolt
+	// AbyssalWorldHeldProj.DisplayName: Abyssal World Held Proj
 }
 
 Melee: {
@@ -484,4 +500,6 @@ Pets: {
 	WhaleProj.DisplayName: Whale Proj
 	// LifeWormProj.DisplayName: Life Worm Proj
 	// DiverProj.DisplayName: Diver Proj
+	// CastoriaProj.DisplayName: Castoria Proj
+	// LouhiProj.DisplayName: Louhi Proj
 }

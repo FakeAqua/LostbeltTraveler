@@ -1,5 +1,4 @@
-﻿using LostbeltTraveler.Globals.Database;
-using LostbeltTraveler.Globals.Database.Localization;
+﻿using LostbeltTraveler.Globals.Database.Localization;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.ModLoader;

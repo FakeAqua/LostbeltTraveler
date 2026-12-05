@@ -3,16 +3,11 @@ using LostbeltTraveler.Globals.Classes;
 using LostbeltTraveler.Globals.Database.Enums;
 using LostbeltTraveler.Globals.Database.IDSets;
 using LostbeltTraveler.Projs.Magic;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria.ID;
 
 namespace LostbeltTraveler.Items.Weapons.Magic
 {
-    public class UndyingFlame:LostbeltWeaponoutItemClass
+    public class UndyingFlame : LostbeltWeaponoutItemClass
     {
         public override EnumDamageClass Category => EnumDamageClass.Magic;
         public override void ExSSD()

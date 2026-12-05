@@ -52,7 +52,7 @@ namespace LostbeltTraveler.Core.NetCode
             if (player.whoAmI == Main.myPlayer && Main.netMode != NetmodeID.Server)
                 return Main.mouseLeft && !Main.mouseRight;
             else
-            return player.Lostbelt().MouseLeft&&!player.Lostbelt().MouseRight;
+                return player.Lostbelt().MouseLeft && !player.Lostbelt().MouseRight;
         }
         /// <summary>
         /// 检查玩家是否按住鼠标右键<see cref="Main.mouseRight"/>
@@ -69,7 +69,7 @@ namespace LostbeltTraveler.Core.NetCode
             if (player.whoAmI == Main.myPlayer && Main.netMode != NetmodeID.Server)
                 return !Main.mouseLeft && Main.mouseRight;
             else
-            return !player.Lostbelt().MouseLeft&&player.Lostbelt().MouseRight;
+                return !player.Lostbelt().MouseLeft && player.Lostbelt().MouseRight;
 
         }
     }

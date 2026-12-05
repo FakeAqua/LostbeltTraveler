@@ -1,4 +1,5 @@
 ﻿using LostbeltTraveler.Globals.Executor;
+using LostbeltTraveler.Projs.Magic;
 using Terraria.ModLoader;
 
 namespace LostbeltTraveler.Projs.Executor.Thrown

@@ -8,7 +8,6 @@ namespace LostbeltTraveler.Rarity.RarityParticles
     public class RaritySmoke : RaritySparkle
     {
         public int BlendStateType;
-        public override int UseBlendStateID => BlendStateType;
         public bool UseAlt;
         public bool UseAdd;
         public RaritySmoke(Vector2 position, Vector2 velocity, Color color, int lifetime, float Rot, float opacity, float scale, bool useAlt = false, bool useAdd = false)

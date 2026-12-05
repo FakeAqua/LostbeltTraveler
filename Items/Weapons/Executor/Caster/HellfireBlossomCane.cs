@@ -1,17 +1,12 @@
 ﻿using LostbeltTraveler.Globals.Executor;
 using LostbeltTraveler.Projs.Executor.Caster;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
 
 namespace LostbeltTraveler.Items.Weapons.Executor.Caster
 {
-    public class HellfireBlossomCane:ExecutorWeaponClass
+    public class HellfireBlossomCane : ExecutorWeaponClass
     {
         public override ExecutorWeaponType ExecutorWeaponType => ExecutorWeaponType.Caster;
         public override int ExecutionProgress => 20;

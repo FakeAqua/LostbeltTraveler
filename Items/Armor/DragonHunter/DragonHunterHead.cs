@@ -14,8 +14,6 @@ namespace LostbeltTraveler.Items.Armor.DragonHunter
     [AutoloadEquip(EquipType.Head)]
     public class DragonHunterHead : LostbeltArmor
     {
-        public override int[] ArmorSlots => [Type, ItemType<DragonHunterBody>(), ItemType<DragonHunterLegs>()];
-        public override bool SetUpArmorSet => true;
         public override void SetStaticDefaults()
         {
             LostbeltList.ShinyRarityItemDictionary.Add(Type, ShinyRarityType.ScarletRed);
@@ -38,7 +36,11 @@ namespace LostbeltTraveler.Items.Armor.DragonHunter
         {
             player.GetDamage<ExecutorDamageClass>() += Damage;
         }
-        public override void UpdateArmorSetBetter(Player player, string setBonusPath)
+        public override bool IsArmorSet(Item head, Item body, Item legs)
+        {
+            return head.type == Type && body.type == ItemType<DragonHunterBody>() && legs.type == ItemType<DragonHunterLegs>();
+        }
+        public override void UpdateArmorSet(Player player)
         {
             player.GetAttackSpeed<MeleeDamageClass>() += AttackSpeed;
             player.GetCritChance<RangedDamageClass>() += RangedCrit;
@@ -48,7 +50,7 @@ namespace LostbeltTraveler.Items.Armor.DragonHunter
             player.maxTurrets = SummonerSentrySlot;
             player.Lostbelt().dragonHunter = true;
             player.Lostbelt().critDamageExecutor += FixedDamage;
-            string value = setBonusPath.ToLangValue().ToFormatValue(AttackSpeed.ToPercent(), RangedCrit + "%", MagicMana, MagicManaCost.ToPercent(), SummonerMinionSlot, FixedDamage.ToPercent());
+            string value = this.GetLocalization("SetBonus").WithFormatArgs(AttackSpeed.ToPercent(), RangedCrit + "%", MagicMana, MagicManaCost.ToPercent(), SummonerMinionSlot, FixedDamage.ToPercent()).Value;
             player.setBonus += "\n" + value;
         }
         public override void AddRecipes()

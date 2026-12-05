@@ -113,7 +113,7 @@ namespace LostbeltTraveler.Items.Weapons.Executor.ColdSteel
 
             string detailText = this.GetLocalizationKey("ExecutionStrike").ToLangValue();
             int requirements = Math.Max(0, ExecutionProgress);
-            int curRequirement = Main.LocalPlayer.Lostbelt().ExecutionListStored.TryGetValue(Type, out int value) ? value : 0;
+            int curRequirement = Main.LocalPlayer.Lostbelt().ExecutionListStored.TryGetValue(Type, out float value) ? (int)value : 0;
             string numberText = Mod.GetLocalizationKey("ExecutorDamageClass.ExecutionProgressRevampedMode").ToLangValue().ToFormatValue(curRequirement, requirements);
             string titleText = Mod.GetLocalizationKey("ExecutorDamageClass.ExecutionDescriptionName").ToLangValue();
             List<SideTextPanelData> list = [];

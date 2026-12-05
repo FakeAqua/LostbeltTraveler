@@ -39,11 +39,11 @@ namespace LostbeltTraveler.Items.Weapons.Melee
         public override bool PreDrawTooltip(ReadOnlyCollection<TooltipLine> lines, ref int x, ref int y)
         {
             DrawPredrawTooltip(lines, ref x, ref y);
-                        return base.PreDrawTooltip(lines, ref x, ref y);
+            return base.PreDrawTooltip(lines, ref x, ref y);
         }
         public static void DrawPredrawTooltip(ReadOnlyCollection<TooltipLine> lines, ref int x, ref int y)
         {
-        //string description = GetInstance<TerraFlamethrowerBuff>().GetLocalizedValue("Description");
+            //string description = GetInstance<TerraFlamethrowerBuff>().GetLocalizedValue("Description");
             string title = GetInstance<EnchantOrderBuff>().GetLocalizedValue("DisplayName");
             Mod Mod = LostbeltTraveler.Instance;
             List<SideTextPanelData> list =
@@ -57,7 +57,7 @@ namespace LostbeltTraveler.Items.Weapons.Melee
             {
                 list.Add(new SideTextPanelData(new TooltipLine(Mod, "PanelDescription" + i, textbundle[i]), 1));
             }
-                SideTextPanelMethods.DrawSideTextPanelWithTitleEdge(lines, list, x, y, Color.White, bgC: Color.MidnightBlue, edgeC: Color.White, useShinyBorder: true);
+            SideTextPanelMethods.DrawSideTextPanelWithTitleEdge(lines, list, x, y, Color.White, bgC: Color.MidnightBlue, edgeC: Color.White, useShinyBorder: true);
 
 
         }

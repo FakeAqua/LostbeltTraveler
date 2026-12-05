@@ -1,4 +1,5 @@
-﻿using LostbeltTraveler.Globals.Classes;
+﻿using LostbeltTraveler.Buffs.Pets;
+using LostbeltTraveler.Globals.Classes;
 using System;
 using Terraria;
 
@@ -7,14 +8,10 @@ namespace LostbeltTraveler.Projs.Pets
     public class SonProj : LostbeltPetProjs
     {
         public override int TotalFrames => 6;
+        public override int LinkedBuff => BuffType<SonBuff>();
         public override void SimplePetFunction()
         {
             SimplePetAnimation(4);
-
-            if (Owner.Lostbelt().petSon)
-                Projectile.timeLeft = 2;
-            if (Owner.dead)
-                Owner.Lostbelt().petSon = false;
         }
         public override void PetAI()
         {

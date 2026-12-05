@@ -71,10 +71,13 @@ namespace LostbeltTraveler.Core.ScreenEffect
             }
             ScreenShakes.RemoveAll(s => s.ShakeTime >= s.ShakeLifeTime);
         }
-        public static void AddScreenShakes(Vector2 shakePosition, float shakeStrength, int shakeLifeTime, float shakeDirection, float randomAngleoffset = TwoPi, bool useDistanceFade = true, int ShakeEffectDistance = 1000, Func<float, float> easingFunc = null)
+        public static void AddScreenShakes(Vector2 shakePosition, float shakeStrength, int shakeLifeTime, float shakeDirection, float randomAngleoffset = TwoPi, bool useDistanceFade = true, int ShakeEffectDistance = 1000, Func<float, float> easingFunc = null, int playerIndex = -1)
         {
-            ScreenShakeInfo screenShakeInfo = new ScreenShakeInfo(shakePosition, shakeStrength, shakeLifeTime, shakeDirection, randomAngleoffset, useDistanceFade, ShakeEffectDistance, easingFunc);
-            ScreenShakes.Add(screenShakeInfo);
+            if (playerIndex == -1 || playerIndex == Main.myPlayer)
+            {
+                ScreenShakeInfo screenShakeInfo = new ScreenShakeInfo(shakePosition, shakeStrength, shakeLifeTime, shakeDirection, randomAngleoffset, useDistanceFade, ShakeEffectDistance, easingFunc);
+                ScreenShakes.Add(screenShakeInfo);
+            }
         }
     }
 }

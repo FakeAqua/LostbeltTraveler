@@ -9,6 +9,7 @@ namespace LostbeltTraveler.Globals.Players
         private void ResetAcc()
         {
             pocketMirror = false;
+            wingmill = false;
             wingsType = -1;
             butterFlyInfiniteFlight = false;
             blackKeyExecutorCriticalChanceAdd = 0;
@@ -56,7 +57,7 @@ namespace LostbeltTraveler.Globals.Players
             enchantedRockfish = false;
             enchantedSawtooth = false;
             enchantedSword = false;
-            enchantedSwordfish = false; 
+            enchantedSwordfish = false;
             bloodThronCrown = false;
             terraRecipe = false;
             emblemVanguard = false;

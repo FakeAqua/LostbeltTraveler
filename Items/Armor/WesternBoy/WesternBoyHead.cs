@@ -12,8 +12,6 @@ namespace LostbeltTraveler.Items.Armor.WesternBoy
     [AutoloadEquip(EquipType.Head)]
     public class WesternBoyHead : LostbeltArmor
     {
-        public override int[] ArmorSlots => [Type, ItemType<WesternBoyBody>(), ItemType<WesternBoyLegs>()];
-        public override bool SetUpArmorSet => true;
         public static int RevolerDamage = 40;
         public float Damage = .05f;
         public override void SetStaticDefaults()
@@ -27,9 +25,13 @@ namespace LostbeltTraveler.Items.Armor.WesternBoy
             Item.SetUpRarityPrice(ItemRarityID.Orange);
         }
         public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(Damage.ToPercent());
-        public override void UpdateArmorSetBetter(Player player, string setBonusPath)
+        public override bool IsArmorSet(Item head, Item body, Item legs)
         {
-            player.setBonus += "\n" + this.GetLocalizedValue("SetBonus");
+            return head.type == Type && body.type == ItemType<WesternBoyBody>() && legs.type == ItemType<WesternBoyLegs>();
+        }
+        public override void UpdateArmorSet(Player player)
+        {
+            player.setBonus += "\n" + this.GetLocalization("SetBonus").Value;
             player.Lostbelt().cowboyExecutor = true;
         }
         public override void UpdateEquip(Player player)

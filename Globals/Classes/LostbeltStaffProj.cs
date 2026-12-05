@@ -9,7 +9,7 @@ namespace LostbeltTraveler.Globals.Classes
     /// <summary>
     /// 一个通用的法杖射弹，或者说45°转角武器的通用射弹
     /// </summary>
-    public class LostbeltStaffProj: LostbeltProjs
+    public class LostbeltStaffProj : LostbeltProjs
     {
         public override EnumDamageClass Category => EnumDamageClass.Typeless;
         public override string Texture => LostbeltModAssets.InvisAsset.Path;
@@ -89,7 +89,7 @@ namespace LostbeltTraveler.Globals.Classes
             Texture2D tex = TextureAssets.Item[GunItemType].Value;
             Vector2 drawPos = Projectile.Center - Main.screenPosition;
             Vector2 offset = HoldProjOffset * new Vector2(Owner.direction, 1);
-            float drawRot = Projectile.rotation+MathHelper.PiOver4;
+            float drawRot = Projectile.rotation + MathHelper.PiOver4;
             if (Projectile.spriteDirection < 0)
             {
                 drawRot += MathHelper.PiOver2;

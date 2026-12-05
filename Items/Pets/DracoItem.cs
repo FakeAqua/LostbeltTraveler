@@ -18,11 +18,6 @@ namespace LostbeltTraveler.Items.Pets
         {
             LostbeltList.ShinyRarityItemDictionary.Add(Type, ShinyRarityType.ScarletRed);
         }
-        public IReadOnlyList<TooltipLine> CacheTooltipList = null;
-        public override void ModifyTooltips(List<TooltipLine> tooltips)
-        {
-            CacheTooltipList = tooltips;
-        }
         public override void PostDrawTooltipLine(DrawableTooltipLine line)
         {
         }
@@ -34,7 +29,7 @@ namespace LostbeltTraveler.Items.Pets
             {
                 list.Add(new(new(Mod, "FlavorTooltip" + i, textBundle[i]), 1));
             }
-            int y2 = SideTextPanelMethods.DrawSideTextEdgePanel(lines, list, x, y, Color.DarkRed, true, .85f, Color.Black * .24f, Color.DarkRed);
+            int y2 = SideTextPanelMethods.DrawSideTextEdgePanel(lines, list, x, y, Color.DarkRed, true, .85f, Color.Black * .24f, Color.DarkRed,0,true);
             return base.PreDrawTooltip(lines, ref x, ref y);
         }
 

@@ -10,8 +10,6 @@ namespace LostbeltTraveler.Items.Armor.ExecutorVanillaHead
     [AutoloadEquip(EquipType.Head)]
     public class CobaltHeadExecutor : LostbeltArmor
     {
-        public override int[] ArmorSlots => [Type, ItemID.CobaltBreastplate, ItemID.CobaltLeggings];
-        public override bool SetUpArmorSet => true;
         public float Damage = 0.15f;
         public float CritDamage = 0.15f;
         public override void ExSD()
@@ -24,9 +22,13 @@ namespace LostbeltTraveler.Items.Armor.ExecutorVanillaHead
         {
             player.GetDamage<ExecutorDamageClass>() += Damage;
         }
-        public override void UpdateArmorSetBetter(Player player, string setBonusPath)
+        public override bool IsArmorSet(Item head, Item body, Item legs)
         {
-            player.setBonus += "\n" + setBonusPath.ToLangValue().ToFormatValue(CritDamage.ToPercent());
+            return head.type == Type && body.type == ItemID.CobaltBreastplate && legs.type == ItemID.CobaltLeggings;
+        }
+        public override void UpdateArmorSet(Player player)
+        {
+            player.setBonus += "\n" + this.GetLocalization("SetBonus").WithFormatArgs(CritDamage.ToPercent()).Value;
             player.Lostbelt().critDamageExecutor += CritDamage;
             player.armorEffectDrawShadow = true;
         }

@@ -88,6 +88,10 @@ namespace LostbeltTraveler.Globals.Methods
                 return count;
             return 0;
         }
+        public static Vector2 GetArmRoot(this Player player)
+        {
+            return player.MountedCenter + new Vector2(-5 * player.direction, -1);
+        }
         public static void Suicide(this Player player, PlayerDeathReason damageSource, double dmg, int hitDirection, bool pvp = false, bool skipPrekill = false)
         {
             if (player.creativeGodMode || player.dead)

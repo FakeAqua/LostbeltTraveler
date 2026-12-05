@@ -6,7 +6,7 @@ using Terraria.ID;
 
 namespace LostbeltTraveler.Items.Weapons.Executor.Caster
 {
-    internal class FrostbiteBlossomCane:ExecutorWeaponClass
+    internal class FrostbiteBlossomCane : ExecutorWeaponClass
     {
         public override ExecutorWeaponType ExecutorWeaponType => ExecutorWeaponType.Caster;
         public override int ExecutionProgress => 20;

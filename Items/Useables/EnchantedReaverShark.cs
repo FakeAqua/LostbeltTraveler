@@ -1,20 +1,14 @@
 ﻿using LostbeltTraveler.Globals.Classes;
 using LostbeltTraveler.Globals.Handlers;
 using LostbeltTraveler.Items.Weapons.Melee;
-using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.ID;
-using Terraria.Localization;
 using Terraria.ModLoader;
 
 namespace LostbeltTraveler.Items.Useables
 {
-    internal class EnchantedReaverShark:LostbeltItemClass
+    internal class EnchantedReaverShark : LostbeltItemClass
     {
         public override string AssetPath => AssetHandler.Useables;
         public override void ExSD()

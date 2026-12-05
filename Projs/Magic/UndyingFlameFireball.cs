@@ -49,9 +49,9 @@ namespace LostbeltTraveler.Projs.Magic
         public bool HitTile = false;
         public override bool OnTileCollide(Vector2 oldVelocity)
         {
-                Projectile proj = Projectile.NewProjectileDirect(Projectile.GetSource_FromThis(), Projectile.Center.ToRandCirclePos(10), -oldVelocity.ToRandVelocity(ToRadians(15f),8f,11f)*.5f, ProjectileType<UndyingFlameSpirit>(), Projectile.originalDamage, Projectile.knockBack, Projectile.owner);
-                proj.MaxUpdates = 2;
-                proj.timeLeft = 400 * Projectile.MaxUpdates;
+            Projectile proj = Projectile.NewProjectileDirect(Projectile.GetSource_FromThis(), Projectile.Center.ToRandCirclePos(10), -oldVelocity.ToRandVelocity(ToRadians(15f), 8f, 11f) * .5f, ProjectileType<UndyingFlameSpirit>(), Projectile.originalDamage, Projectile.knockBack, Projectile.owner);
+            proj.MaxUpdates = 2;
+            proj.timeLeft = 400 * Projectile.MaxUpdates;
             Projectile.timeLeft -= 50;
             for (int i = 0; i < 4; i++)
             {
@@ -74,11 +74,11 @@ namespace LostbeltTraveler.Projs.Magic
         }
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
-                Projectile proj = Projectile.NewProjectileDirect(Projectile.GetSource_FromThis(), Projectile.Center.ToRandCirclePos(10), RandDirTwoPi.ToRandVelocity(ToRadians(15f),8f,11f)*.5f, ProjectileType<UndyingFlameSpirit>(), Projectile.originalDamage, Projectile.knockBack, Projectile.owner);
-                proj.MaxUpdates = 2;
-                proj.timeLeft = 400 * Projectile.MaxUpdates;
+            Projectile proj = Projectile.NewProjectileDirect(Projectile.GetSource_FromThis(), Projectile.Center.ToRandCirclePos(10), RandDirTwoPi.ToRandVelocity(ToRadians(15f), 8f, 11f) * .5f, ProjectileType<UndyingFlameSpirit>(), Projectile.originalDamage, Projectile.knockBack, Projectile.owner);
+            proj.MaxUpdates = 2;
+            proj.timeLeft = 400 * Projectile.MaxUpdates;
 
-            target.AddBuff(BuffID.ShadowFlame,300);
+            target.AddBuff(BuffID.ShadowFlame, 300);
             ScarletSound(SoundID.Item10, Projectile.Center);
             for (int i = 0; i < 16; i++)
             {

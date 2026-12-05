@@ -2,6 +2,7 @@ using LostbeltTraveler.Globals.Database.Enums;
 using LostbeltTraveler.Globals.Database.IDSets;
 using LostbeltTraveler.Globals.Database.List;
 using LostbeltTraveler.Globals.Executor;
+using LostbeltTraveler.Globals.Players.InnerCooldown.Methods;
 using LostbeltTraveler.Items.Materials;
 using LostbeltTraveler.Projs.Executor.Thrown;
 using Terraria;
@@ -12,14 +13,14 @@ namespace LostbeltTraveler.Items.Weapons.Executor.Thrown
     public class BinaryStars : ExecutorWeaponClass
     {
         public override float ExecutionStrikeDamageMult => 1.0f;
-        public override int ExecutionProgress => 32;
+        public override int ExecutionProgress => 36;
         public override ExecutorWeaponType ExecutorWeaponType => ExecutorWeaponType.Throw;
         public override void ExSSD()
         {
             LostbeltList.ShinyRarityItemDictionary.Add(Type, ShinyRarityType.Nebula);
             ScarletItemIDSets.GrantsBoosterAfterSon[Type] = true;
         }
-        protected override ColorStructe ShinyColorStruct => new(true, Color.Lerp(Color.Purple,Color.Black,.575f), Color.Lerp(Color.MediumPurple, Color.HotPink, 0.2f), Color.Lerp(Color.Purple,Color.White,.5f));
+        protected override ColorStructe ShinyColorStruct => new(true, Color.Lerp(Color.Purple, Color.Black, .575f), Color.Lerp(Color.MediumPurple, Color.HotPink, 0.2f), Color.Lerp(Color.Purple, Color.White, .5f));
         public override void ExSD()
         {
             Item.DamageType = ExecutorDamageClass.Instance;
@@ -32,6 +33,28 @@ namespace LostbeltTraveler.Items.Weapons.Executor.Thrown
             Item.UseSound = SoundID.Item1;
             Item.shoot = ProjectileType<BinaryStarsProj>();
             Item.knockBack = 12f;
+        }
+        public override void HoldItem(Player player)
+        {
+            if (player.itemTime > 0)
+            {
+                if (player.miscCounter % 20 == 0)
+                {
+                    player.AddExecutionTimeDirectly(Type);
+                }
+                player.AddInnerCooldown(InnerCooldownType.BinaryStarCharing, 60);
+            }
+            else
+            {
+                if (!player.HasInnerCooldown(InnerCooldownType.BinaryStarCharing))
+                {
+                    if (player.miscCounter % 10 == 0)
+                    {
+                        player.AddExecutionTimeDirectly(Type);
+                    }
+                }
+            }
+            base.HoldItem(player);
         }
         public override void AddRecipes()
         {

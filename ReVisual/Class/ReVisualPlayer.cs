@@ -9,24 +9,6 @@ namespace LostbeltTraveler.ReVisual.Class
 {
     public class ReVisualPlayer : ModPlayer
     {
-        static ReVisualPlayer()
-        {
-            _fieldAccessors = new Dictionary<string, (Func<ReVisualPlayer, bool>, Action<ReVisualPlayer, bool>)>();
-
-            var saveableFields = typeof(ReVisualPlayer)
-                .GetFields(BindingFlags.Public | BindingFlags.Instance)
-                .Where(f => f.Name.Contains("re") && f.FieldType == typeof(bool));
-
-            foreach (var field in saveableFields)
-            {
-                string fieldName = field.Name;
-                Func<ReVisualPlayer, bool> getter = (player) => (bool)field.GetValue(player);
-                Action<ReVisualPlayer, bool> setter = (player, value) => field.SetValue(player, value);
-
-                _fieldAccessors.Add(fieldName, (getter, setter));
-            }
-        }
-
         public bool reChlorophyteKnife = false;
         public bool reHellfire = false;
         public bool reCobaltKnife = false;
@@ -49,25 +31,55 @@ namespace LostbeltTraveler.ReVisual.Class
         public bool reBloodScepter = false;
         public bool reLiquidBow = false;
         public bool reTenNoon = false;
-
-        public static readonly Dictionary<string, (Func<ReVisualPlayer, bool> Getter, Action<ReVisualPlayer, bool> Setter)> _fieldAccessors;
         public override void SaveData(TagCompound tag)
         {
-            foreach (var kvp in _fieldAccessors)
-            {
-                string fieldName = kvp.Key;
-                bool value = kvp.Value.Getter(this);
-                tag.Add(fieldName, value);
-            }
+            tag.Add("reChlorophyteKnife", reChlorophyteKnife);
+            tag.Add("reHellfire", reHellfire);
+            tag.Add("reCobaltKnife", reCobaltKnife);
+            tag.Add("reOrihalcumKnife", reOrihalcumKnife);
+            tag.Add("reAdamantiteKnife", reAdamantiteKnife);
+            tag.Add("reMythrilKnife", reMythrilKnife);
+            tag.Add("rePalladiumKnife", rePalladiumKnife);
+            tag.Add("reTitaniumKnife", reTitaniumKnife);
+            tag.Add("reBloodthirst", reBloodthirst);
+            tag.Add("reBackStabber", reBackStabber);
+            tag.Add("reOreknife", reOreknife);
+            tag.Add("reLonginus", reLonginus);
+            tag.Add("reAccelerationism", reAccelerationism);
+            tag.Add("rePurplePuffer", rePurplePuffer);
+            tag.Add("reCasta", reCasta);
+            tag.Add("reSkeletronYoyo", reSkeletronYoyo);
+            tag.Add("reRomanCandle", reRomanCandle);
+            tag.Add("reCrusadersCrossbow", reCrusadersCrossbow);
+            tag.Add("reKingBeeGun", reKingBeeGun);
+            tag.Add("reBloodScepter", reBloodScepter);
+            tag.Add("reLiquidBow", reLiquidBow);
+            tag.Add("reTenNoon", reTenNoon);
         }
         public override void LoadData(TagCompound tag)
         {
-            foreach (var kvp in _fieldAccessors)
-            {
-                string fieldName = kvp.Key;
-                bool value = tag.GetBool(fieldName);
-                kvp.Value.Setter(this, value);
-            }
+            reChlorophyteKnife = tag.GetBool("reChlorophyteKnife");
+            reHellfire = tag.GetBool("reHellfire");
+            reCobaltKnife = tag.GetBool("reCobaltKnife");
+            reOrihalcumKnife = tag.GetBool("reOrihalcumKnife");
+            reAdamantiteKnife = tag.GetBool("reAdamantiteKnife");
+            reMythrilKnife = tag.GetBool("reMythrilKnife");
+            rePalladiumKnife = tag.GetBool("rePalladiumKnife");
+            reTitaniumKnife = tag.GetBool("reTitaniumKnife");
+            reBloodthirst = tag.GetBool("reBloodthirst");
+            reBackStabber = tag.GetBool("reBackStabber");
+            reOreknife = tag.GetBool("reOreknife");
+            reLonginus = tag.GetBool("reLonginus");
+            reAccelerationism = tag.GetBool("reAccelerationism");
+            rePurplePuffer = tag.GetBool("rePurplePuffer");
+            reCasta = tag.GetBool("reCasta");
+            reSkeletronYoyo = tag.GetBool("reSkeletronYoyo");
+            reRomanCandle = tag.GetBool("reRomanCandle");
+            reCrusadersCrossbow = tag.GetBool("reCrusadersCrossbow");
+            reKingBeeGun = tag.GetBool("reKingBeeGun");
+            reBloodScepter = tag.GetBool("reBloodScepter");
+            reLiquidBow = tag.GetBool("reLiquidBow");
+            reTenNoon = tag.GetBool("reTenNoon");
         }
     }
 }

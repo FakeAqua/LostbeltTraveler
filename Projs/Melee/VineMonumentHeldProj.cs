@@ -6,17 +6,11 @@ using LostbeltTraveler.Globals.Classes;
 using LostbeltTraveler.Globals.Database.Enums;
 using LostbeltTraveler.Globals.Handlers;
 using LostbeltTraveler.Items.Weapons.Melee;
-using Steamworks;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 
 namespace LostbeltTraveler.Projs.Melee
 {
-    internal class VineMonumentHeldProj:LostbeltHeldProj,IPixelatedRenderer
+    internal class VineMonumentHeldProj : LostbeltHeldProj, IPixelatedRenderer
     {
         public override int OriginalItemID => ItemType<VineMonument>();
         public override string Texture => GetInstance<VineMonument>().Texture;
@@ -46,7 +40,7 @@ namespace LostbeltTraveler.Projs.Melee
         public override void OnFirstFrame()
         {
             //SoundEngine.PlaySound(ESSoundID.HunterSwordSwing with { MaxInstances = 1, Volume = 0.3f, Pitch = .12f, PitchVariance = .2f }, Projectile.Center);
-            ScarletSound(LostbeltSoundAssets.SodomsDisaster_Toss, Projectile.Center,.7f,1,0.4f,0.1f);
+            ScarletSound(LostbeltSoundAssets.SodomsDisaster_Toss, Projectile.Center, .7f, 1, 0.4f, 0.1f);
             Helper.MaxProgress[0] = (int)(AttackSpeed * .45f);
             Helper.MaxProgress[1] = (int)(AttackSpeed * 1.3f);
             Helper.MaxProgress[2] = (int)(AttackSpeed * 1);
@@ -155,7 +149,7 @@ namespace LostbeltTraveler.Projs.Melee
             ArmRotation = armTarPos.ToRotation() + TargetRotation;
 
             if (easedProgress < .01f)
-            TargetRotation = TargetRotation.AngleTowards(Owner.GetToMouseVector2(Projectile.Center).ToRotation(), .5f);
+                TargetRotation = TargetRotation.AngleTowards(Owner.GetToMouseVector2(Projectile.Center).ToRotation(), .5f);
             if (Projectile.IsMe() && Main.rand.NextBool(4))
             {
                 Vector2 pos = Vector2.Lerp(Projectile.Center, Projectile.Center + tarPos.RotatedBy(TargetRotation) * 180, Main.rand.NextFloat(0.71f, 1f));
@@ -178,7 +172,7 @@ namespace LostbeltTraveler.Projs.Melee
                 //SoundEngine.PlaySound(ESSoundID.HunterSwordHit with { MaxInstances = 1, Volume = .54f, Pitch = .05f }, Projectile.Center);
                 ScreenShakeSystem.AddScreenShakes(Projectile.Center, 17f, 17, vel.ToRotation(), 0.1f, false, 1000, EaseOutCubic);
             }
-            ScarletSound(LostbeltSoundAssets.Misc_HeavySwordHit, Projectile.Center,.7f,1,0.4f,0.1f);
+            ScarletSound(LostbeltSoundAssets.Misc_HeavySwordHit, Projectile.Center, .7f, 1, 0.4f, 0.1f);
         }
         public override void OnKill(int timeLeft)
         {
@@ -200,7 +194,7 @@ namespace LostbeltTraveler.Projs.Melee
             return c;
         }
         public BlendState BlendState => BlendState.Additive;
-        public ScarletDrawLayer LayerToRenderTo => ScarletDrawLayer .BeforeDusts;
+        public ScarletDrawLayer LayerToRenderTo => ScarletDrawLayer.BeforeDusts;
         public void RenderPixelated(SpriteBatch spriteBatch)
         {
             LostbeltMethods.EnterShaderAreaPixel(BlendState.Additive);
@@ -252,18 +246,18 @@ namespace LostbeltTraveler.Projs.Melee
             }
             Vector2 pos2 = drawPosition + Vector2.UnitX.RotatedBy(Projectile.rotation) * (0) * Projectile.scale;
             Texture2D smear = LostbeltModAssets.Particle_SmearEdge.Value;
-            float glowScale2 = 2.75f * SwingScale*(1f+(pro)*.25f);
+            float glowScale2 = 2.75f * SwingScale * (1f + (pro) * .25f);
             float opac = pro * .7f;
             float lerpRotOff = Lerp(.35f, .15f, pro);
             float rot = drawRotation + Pi * lerpRotOff * Flip.ToDirectionInt() * Owner.direction;
-            SB.Draw(smear, pos2, null, Color.DarkSeaGreen* opac, rot, smear.Size() / 2, glowScale2, flipSprite, 0);
+            SB.Draw(smear, pos2, null, Color.DarkSeaGreen * opac, rot, smear.Size() / 2, glowScale2, flipSprite, 0);
             smear = LostbeltModAssets.Particle_Smear.Value;
             opac = pro * .4f;
-            SB.Draw(smear, pos2, null, Color.DarkOliveGreen* opac, rot, smear.Size() / 2, glowScale2, flipSprite, 0);
+            SB.Draw(smear, pos2, null, Color.DarkOliveGreen * opac, rot, smear.Size() / 2, glowScale2, flipSprite, 0);
             opac = pro * .3f;
-            SB.Draw(smear, pos2, null, Color.SeaGreen* .85f * opac, rot, smear.Size() / 2, glowScale2, flipSprite, 0);
-            SB.Draw(smear, pos2, null, Color.DarkOliveGreen* .78f * opac, rot, smear.Size() / 2, glowScale2 * 90f, flipSprite, 0);
-            SB.Draw(smear, pos2, null, Color.LightSeaGreen* opac * .58f, rot, smear.Size() / 2, glowScale2 * .80f, flipSprite, 0);
+            SB.Draw(smear, pos2, null, Color.SeaGreen * .85f * opac, rot, smear.Size() / 2, glowScale2, flipSprite, 0);
+            SB.Draw(smear, pos2, null, Color.DarkOliveGreen * .78f * opac, rot, smear.Size() / 2, glowScale2 * 90f, flipSprite, 0);
+            SB.Draw(smear, pos2, null, Color.LightSeaGreen * opac * .58f, rot, smear.Size() / 2, glowScale2 * .80f, flipSprite, 0);
         }
     }
 }

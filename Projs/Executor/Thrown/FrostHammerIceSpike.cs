@@ -104,7 +104,7 @@ namespace LostbeltTraveler.Projs.Executor.Thrown
                 Vector2 vel = (Projectile.Center - spawnPos).ToSafeNormalize() * Main.rand.NextFloat(1f, 10f);
                 new SnowCloud(spawnPos, vel, Firecolor, 40, Main.rand.NextFloat(TwoPi), .45f, 0.28f * 0.35f, Main.rand.NextBool()).Spawn();
             }
-            for (int i = 0; i <16; i++)
+            for (int i = 0; i < 16; i++)
             {
                 ECSParticle.HRShinyOrb(Projectile.Center.ToRandCirclePos(10), -Projectile.oldVelocity.ToRandVelocity(ToRadians(2f), .4f, 12f), RandLerpColor(Color.RoyalBlue, Color.AliceBlue), 40, 1, Main.rand.NextFloat(.8f, 1.1f) * Projectile.scale * .1f, .5f);
             }

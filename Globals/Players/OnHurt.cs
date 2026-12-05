@@ -316,7 +316,7 @@ namespace LostbeltTraveler.Globals.Players
                     _ => 0,
                 };
                 int heldType = Player.HeldItem.type;
-                if (LostbeltList.ExecuteRequests.TryGetValue(heldType, out int value))
+                if (LostbeltList.ExecuteRequests.TryGetValue(heldType, out float value))
                 {
                     Player.AddExecutionTimeDirectly(Player.HeldItem.type, recoverExecutionTime);
                 }

@@ -51,8 +51,8 @@ namespace LostbeltTraveler.Projs.Melee
                 Timer++;
                 if (Projectile.MaxUpdates * 7 < Timer)
                 {
-                    if (Projectile.GetTargetSafe(out NPC target,canPassWall:true))
-                        Projectile.HomingTarget(target.Center, -1, 8f, 20f,10);
+                    if (Projectile.GetTargetSafe(out NPC target, canPassWall: true))
+                        Projectile.HomingTarget(target.Center, -1, 8f, 20f, 10);
                     else
                     {
                         if (Projectile.velocity.LengthSquared() > 8 * 8f)

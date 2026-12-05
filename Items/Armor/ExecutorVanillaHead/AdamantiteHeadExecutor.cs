@@ -10,7 +10,6 @@ namespace LostbeltTraveler.Items.Armor.ExecutorVanillaHead
     [AutoloadEquip(EquipType.Head)]
     public class AdamantiteHeadExecutor : LostbeltArmor
     {
-        public override int[] ArmorSlots => [Type, ItemID.AdamantiteBreastplate, ItemID.AdamantiteLeggings];
         public float Damage = 0.07f;
         public float CritDamage = 0.14f;
         public float Crit = 7;
@@ -18,11 +17,14 @@ namespace LostbeltTraveler.Items.Armor.ExecutorVanillaHead
         public static int ThunderDamage = 60;
         public static int ThunderCount = 8;
         public static int ThunderCritChance = 4;
-        public override bool SetUpArmorSet => true;
         public override void ExSD()
         {
             Item.defense = 18;
             Item.SetUpRarityPrice(ItemRarityID.Pink);
+        }
+        public override bool IsArmorSet(Item head, Item body, Item legs)
+        {
+            return head.type == Type && body.type == ItemID.AdamantiteBreastplate && legs.type == ItemID.AdamantiteLeggings;
         }
         public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(Damage.ToPercent(), Crit + "%");
         public override void UpdateEquip(Player player)
@@ -30,9 +32,9 @@ namespace LostbeltTraveler.Items.Armor.ExecutorVanillaHead
             player.GetDamage<ExecutorDamageClass>() += Damage;
             player.GetCritChance<ExecutorDamageClass>() += Crit;
         }
-        public override void UpdateArmorSetBetter(Player player, string setBonusPath)
+        public override void UpdateArmorSet(Player player)
         {
-            player.setBonus += "\n" + setBonusPath.ToLangValue().ToFormatValue(CritDamage.ToPercent(), StrikeChance, ThunderCount, ThunderDamage, ThunderCritChance);
+            player.setBonus += "\n" + this.GetLocalization("SetBonus").WithFormatArgs(CritDamage.ToPercent(), StrikeChance, ThunderCount, ThunderDamage, ThunderCritChance).Value;
             player.armorEffectDrawShadow = true;
             player.Lostbelt().adamantiteHeadExecutor = true;
             player.Lostbelt().critDamageExecutor += CritDamage;

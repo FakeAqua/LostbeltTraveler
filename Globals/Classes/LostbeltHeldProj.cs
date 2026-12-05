@@ -18,6 +18,7 @@ namespace LostbeltTraveler.Globals.Classes
         }
         public override void SetDefaults()
         {
+            Projectile.width = Projectile.height = 16;
             Projectile.friendly = true;
             Projectile.DamageType = SetDamageClass;
             Projectile.SetUpHeldProj(ExtraUpdates);

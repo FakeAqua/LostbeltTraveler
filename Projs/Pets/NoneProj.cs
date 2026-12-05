@@ -1,4 +1,5 @@
-﻿using LostbeltTraveler.Globals.Classes;
+﻿using LostbeltTraveler.Buffs.Pets;
+using LostbeltTraveler.Globals.Classes;
 using Terraria;
 using Terraria.ID;
 
@@ -7,23 +8,16 @@ namespace LostbeltTraveler.Projs.Pets
     public class NoneProj : LostbeltPetProjs
     {
         public override int TotalFrames => 1;
+        public override int LinkedBuff => BuffType<NoneBuff>();
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.LightPet[Type] = true;
             Main.projPet[Type] = true;
         }
-
-        public override void ExSD()
-        {
-            base.ExSD();
-        }
         public override void SimplePetFunction()
         {
-            if (Owner.Lostbelt().petNone)
-                Projectile.timeLeft = 2;
-            if (Owner.dead)
-                Owner.Lostbelt().petNone = false;
-
+            if (LostbeltMethods.PetCommonBuffCheck(Projectile, LinkedBuff))
+                Projectile.Kill();
             base.SimplePetFunction();
         }
         public override void PetAI()

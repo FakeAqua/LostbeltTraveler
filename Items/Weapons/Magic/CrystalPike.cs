@@ -26,7 +26,7 @@ namespace LostbeltTraveler.Items.Weapons.Magic
         }
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
         {
-            ScarletSound(SoundID.Item102, position,.9f, 0,.3f);
+            ScarletSound(SoundID.Item102, position, .9f, 0, .3f);
             Projectile proj2 = Projectile.NewProjectileDirect(source, position, velocity, ProjectileType<LostbeltStaffProj>(), 0, 0, player.whoAmI);
             if (proj2.ModProjectile is LostbeltStaffProj holdout)
             {
@@ -38,13 +38,13 @@ namespace LostbeltTraveler.Items.Weapons.Magic
                 Projectile proj = Projectile.NewProjectileDirect(source, position, randomVelocity * Item.shootSpeed, type, damage, knockback, player.whoAmI);
             }
             Vector2 pos = position + velocity.ToSafeNormalize() * 60f;
-            for(int i =0;i<5;i++)
+            for (int i = 0; i < 5; i++)
             {
-                ECSParticle.ShinyCrossStarECS(pos, RandVelTwoPi(0.3f, 1.4f)*2, Color.RoyalBlue, 30, 1, .2f);
+                ECSParticle.ShinyCrossStarECS(pos, RandVelTwoPi(0.3f, 1.4f) * 2, Color.RoyalBlue, 30, 1, .2f);
             }
-            for(int i =0;i<5;i++)
+            for (int i = 0; i < 5; i++)
             {
-                ECSParticle.StarShape(pos, RandVelTwoPi(0.3f, 1.4f)*2, Color.RoyalBlue, 30, 1, .5f,blendstate:BlendState.Additive);
+                ECSParticle.StarShape(pos, RandVelTwoPi(0.3f, 1.4f) * 2, Color.RoyalBlue, 30, 1, .5f, blendstate: BlendState.Additive);
             }
 
             return base.Shoot(player, source, position, velocity, type, damage, knockback);

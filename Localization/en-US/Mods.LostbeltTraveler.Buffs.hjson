@@ -286,3 +286,13 @@ EnchantOrderBuff: {
 	DisplayName: Enchant Order Buff
 	Description: Mods.LostbeltTraveler.Buffs.EnchantOrderBuff.Description
 }
+
+CastoriaBuff: {
+	DisplayName: Castoria Buff
+	Description: Mods.LostbeltTraveler.Buffs.CastoriaBuff.Description
+}
+
+LouhiBuff: {
+	DisplayName: Louhi Buff
+	Description: Mods.LostbeltTraveler.Buffs.LouhiBuff.Description
+}

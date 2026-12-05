@@ -10,11 +10,14 @@ namespace LostbeltTraveler.Items.Armor.ExecutorVanillaHead
     [AutoloadEquip(EquipType.Head)]
     public class PalladiumHeadExecutor : LostbeltArmor
     {
-        public override int[] ArmorSlots => [Type, ItemID.PalladiumBreastplate, ItemID.PalladiumLeggings];
-        public override bool SetUpArmorSet => true;
+        
         public float Damage = 0.10f;
         public int LifeRegen = 4;
         public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(Damage.ToPercent(), LifeRegen.ToLifeRegenFormat());
+        public override bool IsArmorSet(Item head, Item body, Item legs)
+        {
+            return head.type == Type && body.type == ItemID.PalladiumBreastplate && legs.type == ItemID.PalladiumLeggings;
+        }
         public override void ExSD()
         {
             Item.defense = 19;
@@ -25,9 +28,9 @@ namespace LostbeltTraveler.Items.Armor.ExecutorVanillaHead
             player.GetDamage<ExecutorDamageClass>() += Damage;
             player.Lostbelt().lifeRegenPool += LifeRegen;
         }
-        public override void UpdateArmorSetBetter(Player player, string setBonusPath)
+        public override void UpdateArmorSet(Player player)
         {
-            player.setBonus += "\n" + setBonusPath.ToLangValue();
+            player.setBonus += "\n" + this.GetLocalization("SetBonus").Value;
             player.palladiumRegen = true;
 
         }

@@ -23,13 +23,5 @@ namespace LostbeltTraveler.Items.Armor.Diver
         {
             player.GetCritChance<GenericDamageClass>() += CritChance;
         }
-        public override void AddRecipes()
-        {
-            CreateRecipe().
-                AddIngredient(ItemType<AnglerCoin>(), 36).
-                AddTile(TileType<FishmenFreeMarketTradingSystem>()).
-                Register();
-        }
-
     }
 }

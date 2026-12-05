@@ -9,7 +9,6 @@ using LostbeltTraveler.Projs.Executor.Firearm;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.ID;
-using Terraria.Localization;
 using Terraria.ModLoader;
 
 namespace LostbeltTraveler.Items.Weapons.Executor.Firearm

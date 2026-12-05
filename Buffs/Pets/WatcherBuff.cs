@@ -5,10 +5,7 @@ namespace LostbeltTraveler.Buffs.Pets
 {
     public class WatcherBuff : PetsBuff
     {
-        public override void Update(Player player, ref int buffIndex)
-        {
-            player.BuffHandle_SpawnPetIfNeededAndSetTime(buffIndex, ref player.Lostbelt().petWatcher, ProjectileType<WatcherProj>());
-        }
+        public override int PetProjType => ProjectileType<WatcherProj>();
 
     }
 }

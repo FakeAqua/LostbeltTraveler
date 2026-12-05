@@ -1,17 +1,12 @@
 ﻿using LostbeltTraveler.Core.PixelatedRender;
 using LostbeltTraveler.Globals.Classes;
 using LostbeltTraveler.Globals.Database.Enums;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.ID;
 
 namespace LostbeltTraveler.Projs.Melee
 {
-    public class SpookingAxePumpkin:LostbeltProjs,IPixelatedRenderer
+    public class SpookingAxePumpkin : LostbeltProjs, IPixelatedRenderer
     {
         public override string Texture => GetVanillaAssetPath(VanillaAsset.Projectile, ProjectileID.HorsemanPumpkin);
         public override EnumDamageClass Category => EnumDamageClass.Melee;

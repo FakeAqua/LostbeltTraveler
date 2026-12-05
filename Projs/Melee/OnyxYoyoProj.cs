@@ -53,16 +53,11 @@ namespace LostbeltTraveler.Projs.Melee
         }
         public override bool PreDraw(ref Color lightColor)
         {
-            Projectile.GetProjDrawData(out Texture2D projTex, out Vector2 drawPos, out Vector2 ori);
+            Projectile.GetProjDrawData(out Texture2D projTex, out Vector2 drawPos, out Vector2 _);
+            Rectangle frame = projTex.Frame(8, 1, 7, 0);
+            Vector2 ori = frame.Size() / 2f;
             Color innerColor = Color.Lerp(Color.Purple, Color.White, .025f) * .7f;
             Color outterColor = Color.DarkViolet * .55f;
-            if (GemStringAmethyst)
-            {
-                //DrawAmethystSmear(Projectile, innerColor, outterColor, 1);
-                //DrawAmethystSmear(Projectile, innerColor, outterColor, 1.5f, Pi);
-                //DrawAmethystSmear(Projectile, innerColor, outterColor, 2f, PiOver2);
-                //DrawAmethystSmear(Projectile, innerColor, outterColor, 2.5f, -PiOver2);
-            }
             Texture2D star = LostbeltModAssets.Particle_ShinyOrb.Value;
             Vector2 starScale = new Vector2(1.35f, 1.35f);
             float rot = 0;
@@ -86,13 +81,13 @@ namespace LostbeltTraveler.Projs.Melee
                 Color c = Color.Lerp(Color.Black, Color.Lerp(Color.Purple, Color.Black, .63f), EaseInOutQuad(progress));
                 float opac = Lerp(1f, .19f, EaseInOutExpo(progress));
                 Color pixelColor = Color.Lerp(Color.Purple, Color.Lerp(Color.DarkViolet, Color.Violet, .63f), EaseInOutQuad(progress));
-                SB.FastDraw(projTex, oldPos + Main.rand.NextVector2Circular(1, 1), pixelColor.ToAddColor(20) * opac * 0.815f, oldRot, projTex.Size() / 2f, scale * 1.51f, 0);
-                SB.FastDraw(projTex, oldPos, c * opac * opac * .75f, oldRot, projTex.Size() / 2f, scale * .98f, 0);
+                SB.Draw(projTex, oldPos + Main.rand.NextVector2Circular(1, 1), frame, pixelColor.ToAddColor(20) * opac * 0.815f, oldRot, ori, scale * 1.51f, 0, 0);
+                SB.Draw(projTex, oldPos, frame, c * opac * opac * .75f, oldRot, ori, scale * .98f, 0, 0);
             }
 
             for (int i = 0; i < 3; i++)
-                SB.FastDraw(projTex, drawPos.ToRandCirclePos(1), Color.DarkViolet, Projectile.rotation, projTex.Size() / 2f, Projectile.scale * 1.1f, 0);
-            SB.FastDraw(projTex, drawPos, Color.White, Projectile.rotation, projTex.Size() / 2f, Projectile.scale, 0);
+                SB.Draw(projTex, drawPos.ToRandCirclePos(1), frame, Color.DarkViolet, Projectile.rotation, ori, Projectile.scale * 1.1f, 0, 0);
+            SB.Draw(projTex, drawPos, frame, Color.White, Projectile.rotation, ori, Projectile.scale, 0, 0);
             return false;
         }
         public void DrawTrails(Asset<Texture2D> useTex, Color drawColor, float multipleSize = 1f, float alphaValue = 1f, float offsetHeight = 1f)

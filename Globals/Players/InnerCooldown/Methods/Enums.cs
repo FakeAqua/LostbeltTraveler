@@ -21,6 +21,7 @@
         WeHaveBookshelf,
         TerraFlamethrowerReuse,
         FlybackHandTimeBuff,
-        HeartoftheCrystal
+        HeartoftheCrystal,
+        BinaryStarCharing
     }
 }

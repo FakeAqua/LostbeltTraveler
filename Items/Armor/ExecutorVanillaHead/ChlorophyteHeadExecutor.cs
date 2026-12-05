@@ -10,8 +10,6 @@ namespace LostbeltTraveler.Items.Armor.ExecutorVanillaHead
     [AutoloadEquip(EquipType.Head)]
     public class ChlorophyteHeadExecutor : LostbeltArmor
     {
-        public override int[] ArmorSlots => [Type, ItemID.ChlorophytePlateMail, ItemID.ChlorophyteGreaves];
-        public override bool SetUpArmorSet => true;
         public float Damage = 0.10f;
         public float CritDamage = 0.10f;
         public int Crit = 5;
@@ -22,15 +20,19 @@ namespace LostbeltTraveler.Items.Armor.ExecutorVanillaHead
             Item.defense = 17;
             Item.SetUpRarityPrice(ItemRarityID.Lime);
         }
+        public override bool IsArmorSet(Item head, Item body, Item legs)
+        {
+            return head.type == Type && body.type == ItemID.ChlorophytePlateMail && legs.type == ItemID.ChlorophyteGreaves;
+        }
         public override void UpdateEquip(Player player)
         {
             player.GetDamage<ExecutorDamageClass>() += Damage;
             player.GetCritChance<ExecutorDamageClass>() += Crit;
             player.Lostbelt().critDamageExecutor += CritDamage;
         }
-        public override void UpdateArmorSetBetter(Player player, string setBonusPath)
+        public override void UpdateArmorSet(Player player)
         {
-            player.setBonus += "\n" + setBonusPath.ToLangValue().ToFormatValue(BoltDamage);
+            player.setBonus += "\n" + this.GetLocalization("SetBonus").WithFormatArgs(BoltDamage).Value;
             player.Lostbelt().chlorophyteHeadExecutor = true;
             player.armorEffectDrawShadow = true;
         }

@@ -76,3 +76,25 @@ DiverItem: {
 		“一米四以下儿童免门票”
 		'''
 }
+
+CastoriaItem: {
+	DisplayName: 预言之子的礼帽
+	Tooltip: 召唤宠物：阿尔托莉雅·卡斯特
+	FlavorTooltip:
+		'''
+		那是曾经见过的终焉之星。
+		诸多的言语，微弱的光辉。
+		无论多么遥远，多么被玷污，我也会寻找我的星辰
+		'''
+}
+
+LouhiItem: {
+	DisplayName: 波赫约拉的手提灯
+	Tooltip: 召唤宠物：娄希
+	FlavorTooltip:
+		'''
+		“魔女娄希”
+		芬兰神话及卡莱瓦拉叙事诗中的主要人物之一
+		为统治传说中的北国“波赫约拉”的女主人
+		'''
+}

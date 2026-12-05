@@ -54,7 +54,7 @@ namespace LostbeltTraveler.Projs.Melee
         }
         public override void OnKill(int timeLeft)
         {
-             float scale = .42f;
+            float scale = .42f;
             ECSParticle.CrossGlow(Projectile.Center, Color.RoyalBlue, 45, 1, scale, 0.1f, BlendState.Additive);
             ECSParticle.CrossGlow(Projectile.Center, Color.SkyBlue, 45, 1, scale * .95f, 0.1f, BlendState.Additive);
             ECSParticle.CrossGlow(Projectile.Center, Color.White, 45, 1, scale * .9f, 0.1f, BlendState.Additive);
@@ -75,24 +75,24 @@ namespace LostbeltTraveler.Projs.Melee
             float rot = RandRotTwoPi;
             target.AddBuff(BuffType<AbsoluteZeroBuff>(), 120);
             Owner.AddBuff(BuffType<GlacialAnthemBuff>(), 120);
-            if(Owner.HasBuff<GlacialAnthemBuff>()&&target.lifeRegen<0)
+            if (Owner.HasBuff<GlacialAnthemBuff>() && target.lifeRegen < 0)
             {
                 Owner.Lostbelt().frostHealing = Math.Abs(target.lifeRegen / 2);
             }
-            for(int i =0;i<3;i++)
+            for (int i = 0; i < 3; i++)
             {
-                    float args = rot+ (TwoPi / 3f * i);
-                Projectile proj = Projectile.NewProjectileDirect(Projectile.GetSource_FromThis(), Projectile.Center, args.ToRotationVector2() * 18, 
+                float args = rot + (TwoPi / 3f * i);
+                Projectile proj = Projectile.NewProjectileDirect(Projectile.GetSource_FromThis(), Projectile.Center, args.ToRotationVector2() * 18,
                     ProjectileType<GlacialAnthemSnowflake>(), Projectile.originalDamage, Projectile.knockBack, Projectile.owner);
                 //proj.ai[1] = 1;
                 //proj.tileCollide = false;
                 //proj.penetrate = 1;
-                for (int j =0;j<16;j++)
+                for (int j = 0; j < 16; j++)
                 {
                     ECSParticle.LightntingGlow(Projectile.Center.ToRandCirclePos(15), args.ToRotationVector2() * Main.rand.NextFloat() * 8f, Color.LightSkyBlue, 40, 1, 0.4f);
                 }
             }
-                       ScarletSound(LostbeltSoundAssets.Frostwave_Boom, Projectile.Center,.46f,1,pitch:-.4f);
+            ScarletSound(LostbeltSoundAssets.Frostwave_Boom, Projectile.Center, .46f, 1, pitch: -.4f);
 
             base.OnHitNPC(target, hit, damageDone);
         }

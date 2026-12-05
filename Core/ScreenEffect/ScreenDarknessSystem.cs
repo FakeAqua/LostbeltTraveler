@@ -1,9 +1,7 @@
 ﻿using LostbeltTraveler.Globals.Configs;
 using System;
 using System.Collections.Generic;
-using System.Reflection;
 using Terraria;
-using Terraria.GameContent;
 using Terraria.ModLoader;
 
 namespace LostbeltTraveler.Core.ScreenEffect
@@ -146,13 +144,13 @@ namespace LostbeltTraveler.Core.ScreenEffect
             Main.tileBatch.End();
             Main.tileBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend);
 
-            LostbeltMethods.ApplyAlphaCut(new Vector4(0) * (1-darkRatio), Vector2.Zero, Vector2.One, Color.Black);
+            LostbeltMethods.ApplyAlphaCut(new Vector4(0) * (1 - darkRatio), Vector2.Zero, Vector2.One, Color.Black);
             //最后画出来
             Vector2 pos = new Vector2(Main.screenWidth / 2f, Main.screenHeight / 2f);
             Rectangle rec = Utils.CenteredRectangle(pos, new Vector2(Main.screenWidth, Main.screenHeight));
             Texture2D tex = LostbeltModAssets.Texture_WhiteCube.Value;
             darkRatio *= LostbeltConfigClient.Instance.ScreenDarkStrength;
-            Main.spriteBatch.Draw(tex, pos, rec, Color.Lerp(Color.DarkGray, Color.Black, 0.95f) with { A = 250 } * darkRatio, 0, tex.Size() / 2, new Vector2(Main.screenWidth/2, Main.screenHeight/2), 0, 0);
+            Main.spriteBatch.Draw(tex, pos, rec, Color.Lerp(Color.DarkGray, Color.Black, 0.95f) with { A = 250 } * darkRatio, 0, tex.Size() / 2, new Vector2(Main.screenWidth / 2, Main.screenHeight / 2), 0, 0);
             Main.tileBatch.End();
             Main.tileBatch.Begin();
 
@@ -176,7 +174,7 @@ namespace LostbeltTraveler.Core.ScreenEffect
         /// <summary>
         /// 添加一个屏幕暗化效果，返回其信息对象以便外部后续控制
         /// </summary>
-        public static ScreenDarknessInfo AddScreenDarkness(float maxStrength, int inTime, int holdTime, int outTime,Player player, Func<float, float> easeIn = null, Func<float, float> easeOut = null, Func<bool> holdCondition = null)
+        public static ScreenDarknessInfo AddScreenDarkness(float maxStrength, int inTime, int holdTime, int outTime, Player player, Func<float, float> easeIn = null, Func<float, float> easeOut = null, Func<bool> holdCondition = null)
         {
             var info = new ScreenDarknessInfo(maxStrength, inTime, holdTime, outTime, player.whoAmI, easeIn, easeOut)
             {

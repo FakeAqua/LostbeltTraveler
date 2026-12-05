@@ -1,17 +1,12 @@
 ﻿using LostbeltTraveler.Globals.Executor;
 using LostbeltTraveler.Items.Weapons.Executor.Caster;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 
 namespace LostbeltTraveler.Projs.Executor.Caster
 {
-    public class HellfireBlossomCaneHeldSword:ExecutorHeldProj
+    public class HellfireBlossomCaneHeldSword : ExecutorHeldProj
     {
-  public override string Texture => GetInstance<HellfireBlossomCaneHeldProj>().Texture;
+        public override string Texture => GetInstance<HellfireBlossomCaneHeldProj>().Texture;
         public override int OriginalItemID => ItemType<HellfireBlossomCane>();
         public override void SetStaticDefaults()
         {
