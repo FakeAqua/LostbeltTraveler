@@ -2,7 +2,6 @@
 using ContinentOfJourney.Items.Whips;
 using LostbeltTraveler.Buffs.GoodBuffs;
 using LostbeltTraveler.Buffs.Status;
-using LostbeltTraveler.Globals.Configs;
 using LostbeltTraveler.Globals.Database.Enums;
 using LostbeltTraveler.Globals.Database.IDSets;
 using LostbeltTraveler.Globals.Database.List;
@@ -48,33 +47,6 @@ namespace LostbeltTraveler.Globals.Instances.Items
         }
 
         public Player LocalPlayer => Main.LocalPlayer;
-        public void HandleLerpValue(Item item, Vector2 position, float scale)
-        {
-            if (!LostbeltConfigClient.Instance.SimpleImmersiveInventory)
-            {
-                simpleImmersiveBackpackValue = 1f;
-                simpleImmersiveBackpackValueAlt = 1f;
-            }
-            bool hasImmersiveInventory = ModLoader.HasMod("ImmersiveInventory");
-            bool isHovering = MouseHoveringAnySlot(position, scale);
-            float maxScale = isHovering ? 1.35f : 1f;
-            //开启沉浸背包mod下会禁用这一条的更改
-            if (isHovering && hasImmersiveInventory)
-                simpleImmersiveBackpackValue = 1f;
-            simpleImmersiveBackpackValue = Lerp(simpleImmersiveBackpackValue, maxScale, 0.15f);
-            //这个用于控模组图标的放缩
-            simpleImmersiveBackpackValueAlt = Lerp(simpleImmersiveBackpackValueAlt, maxScale, 0.15f);
-        }
-
-        private bool MouseHoveringAnySlot(Vector2 slotPos, float drawScale)
-        {
-            float hitRadius = 28f * Main.inventoryScale;
-            return Vector2.Distance(Main.MouseScreen, slotPos) < hitRadius;
-        }
-        public override void RightClick(Item item, Player player)
-        {
-            base.RightClick(item, player);
-        }
         public override bool CanUseItem(Item item, Player player)
         {
             if (player.Lostbelt().heartoftheCrystal && player.HasInnerCooldown(InnerCooldownType.HeartoftheCrystal) && item.healMana > 0)
@@ -126,16 +98,26 @@ namespace LostbeltTraveler.Globals.Instances.Items
                 player.AddBuff(BuffType<CrimsonCharmBuff>(), GreedyMask.OverSatuTime * 60);
                 player.Lostbelt().crimsonCharmReduceTime += 1;
             }
-            if (player.Lostbelt().heartoftheCrystal)
+            if (player.Lostbelt().heartoftheCrystal && item.healMana > 0)
             {
-                if (player.HasBuff<HeartoftheCrystalBuff>())
+                if (player.HasBuff<HeartoftheCrystalBuff>() || player.HasBuff<HeartoftheMountainBuff>())
                 {
                     player.Lostbelt().heartoftheCrystalManaCounts += 1;
+                    if (player.HasBuff<HeartoftheMountainBuff>() && player.Lostbelt().heartoftheMoutainDefenseCounts < 30)
+                        player.Lostbelt().heartoftheMoutainDefenseCounts += 1;
                 }
-                player.AddBuff(BuffType<HeartoftheCrystalBuff>(), GetSeconds(HeartoftheCrystal.BuffTime));
-                player.AddInnerCooldown(InnerCooldownType.HeartoftheCrystal, GetSeconds(HeartoftheCrystal.Cooldown));
+                if (player.Lostbelt().heartoftheMountain)
+                {
+                    player.ScarletHeal(HeartoftheMountain.HealAmt, Color.Violet);
+                    player.AddBuff(BuffType<HeartoftheMountainBuff>(), GetSeconds(HeartoftheMountain.BuffTime));
+                    player.AddInnerCooldown(InnerCooldownType.HeartoftheCrystal, GetSeconds(HeartoftheMountain.Cooldown));
+                }
+                else
+                {
+                    player.AddInnerCooldown(InnerCooldownType.HeartoftheCrystal, GetSeconds(HeartoftheCrystal.Cooldown));
+                    player.AddBuff(BuffType<HeartoftheCrystalBuff>(), GetSeconds(HeartoftheCrystal.BuffTime));
+                }
             }
-
             return true;
         }
         public override void OnHitNPC(Item item, Player player, NPC target, NPC.HitInfo hit, int damageDone)

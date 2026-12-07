@@ -45,12 +45,12 @@ namespace LostbeltTraveler.ReVisual.Projs
                 float rads = 1f - i / (float)PosList.Count;
                 float colorRads = 0.9f * proj.Opacity * (1 - rads);
                 Color drawColor2 = Color.Lerp(Color.DarkGray, Color.White, rads).ToAddColor(150) * colorRads;
-                SB.Draw(tex, PosList[i] - Main.screenPosition, null, drawColor2, RotList[i] + PiOver4, tex.ToOrigin(), proj.scale * (1f - rads) * 0.99f, 0, 0);
+                SB.Draw(tex, PosList[i] - Main.screenPosition, null, drawColor2, RotList[i] + PiOver4, tex.Size() / 2f, proj.scale * (1f - rads) * 0.99f, 0, 0);
             }
             float speedRot = proj.rotation;
             for (int i = 0; i < 8; i++)
-                SB.Draw(tex, drawPos + ToRadians(60f * i).ToRotationVector2() * 2f, null, Color.White.ToAddColor(0), speedRot + PiOver4, tex.ToOrigin(), proj.scale, 0, 0);
-            SB.Draw(tex, drawPos, null, lightColor, speedRot + PiOver4, tex.ToOrigin(), proj.scale, 0, 0);
+                SB.Draw(tex, drawPos + ToRadians(60f * i).ToRotationVector2() * 2f, null, Color.White.ToAddColor(0), speedRot + PiOver4, tex.Size() / 2f, proj.scale, 0, 0);
+            SB.Draw(tex, drawPos, null, lightColor, speedRot + PiOver4, tex.Size() / 2f, proj.scale, 0, 0);
         }
     }
 

@@ -13,61 +13,84 @@ namespace LostbeltTraveler.Projs.Melee
     public class HypnagogiaStar : LostbeltProjs, IPixelatedRenderer
     {
         public float OverallProgress = 0;
-        public override string Texture => LostbeltModAssets.InvisAsset.Path;
+        public override string Texture => LostbeltModAssets.Particle_PixelBigStar.Path;
         public override EnumDamageClass Category => EnumDamageClass.Magic;
+        public List<float> StoredRotation = [];
+        public List<Vector2> StoredPos = [];
+        public float SpinRotation = 0;
         public override void SetStaticDefaults()
         {
-            Main.projFrames[Type] = 4;
             Projectile.ToTrailSetting(30);
         }
         public override void ExSD()
         {
-            Projectile.MaxUpdates = 4;
-            Projectile.penetrate = -1;
-            Projectile.SetupImmnuity(15 * Projectile.MaxUpdates);
+            Projectile.width = Projectile.height = 32;
+            Projectile.MaxUpdates = 3;
+            Projectile.penetrate = 2;
+            Projectile.SetupImmnuity(10 * Projectile.MaxUpdates);
             Projectile.tileCollide = false;
             Projectile.ignoreWater = true;
         }
         public override void OnFirstFrame()
         {
+            for (int i = 0; i < 4; i++)
+                ECSParticle.ShinyCrossStarECS(Projectile.Center.ToRandCirclePos(1.2f), RandVelTwoPi(0f, 9f), RandLerpColor(Color.DarkViolet, Color.Violet), 45, 1, Main.rand.NextFloat(.85f, 1.15f) * .34f, 0.2f, BlendState.Additive);
+            //for (int i = 0; i < 16; i++)
+            //    ECSParticle.SmokeParticle(Projectile.Center.ToRandCirclePos(2f), RandVelTwoPi(9f), RandLerpColor(Color.DarkRed, Color.Black), 45, RandRotTwoPi, .81f, .21f, Main.rand.NextBool(), BlendState.NonPremultiplied);
+            //for (int i = 0; i < 16; i++)
+            //    ECSParticle.LiliesFire(Projectile.Center.ToRandCirclePos(2f), RandVelTwoPi(13f), RandLerpColor(Color.DarkRed, Color.Black), 45, RandRotTwoPi, .81f, .21f, true, BlendState.Additive);
+
             base.OnFirstFrame();
         }
         public override void ProjAI()
         {
-            OverallProgress = Lerp(OverallProgress, 1f, 0.2f / Projectile.MaxUpdates);
+            SpinRotation += .15f * (Projectile.velocity.X > 0).ToDirectionInt();
+            OverallProgress = Lerp(OverallProgress, 1f, 0.2f);
             if (OverallProgress > .98f)
                 OverallProgress = 1;
-            Projectile.AddFrames(7);
             Projectile.rotation = Projectile.velocity.ToRotation();
-            Vector2 startedPos = Projectile.Center.ToRandCirclePos(30);
-            if (Main.rand.NextBool(9))
-                ECSParticle.HighResolutionThunder(startedPos, Vector2.Zero, Color.LimeGreen, 40, 1, RandRotTwoPi, .23f, 2);
-            if (Main.rand.NextBool(3))
+            Vector2 startedPos = Projectile.Center.ToRandCirclePos(10);
+            StoredPos.Add(Projectile.Center);
+            StoredRotation.Add(SpinRotation);
+            if (Projectile.GetTargetSafe(out NPC target, canPassWall: true))
             {
-                ECSParticle.ShinyCrossStarECS(startedPos, Projectile.velocity, Color.DarkGreen, 20, 1, 0.3f);
+                Projectile.HomingTarget(target.Center, -1, 10f, 10f, 10);
 
             }
+            if (StoredPos.Count > 15)
+            {
+                StoredPos.RemoveAt(0);
+                StoredRotation.RemoveAt(0);
+            }
 
+            //if (Main.rand.NextBool(9))
+            //    ECSParticle.HighResolutionThunder(startedPos, Vector2.Zero, Color.LimeGreen, 40, 1, RandRotTwoPi, .23f, 2);
+            if (Main.rand.NextBool(6))
+            {
+                ECSParticle.ShinyCrossStarECS(startedPos, Projectile.velocity, Color.Violet, 15, 1, 0.43f);
+            }
             base.ProjAI();
         }
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
+            if (Projectile.numHits < 1)
+            {
+                Projectile.velocity = Projectile.SafeDir() * 10f;
+            }
             base.OnHitNPC(target, hit, damageDone);
         }
-        public BlendState BlendState => BlendState.AlphaBlend;
+        public BlendState BlendState => BlendState.Additive;
         public ScarletDrawLayer LayerToRenderTo => ScarletDrawLayer.BeforeDusts;
         public void RenderPixelated(SpriteBatch spriteBatch)
         {
             LostbeltMethods.EnterShaderAreaPixel(BlendState.Additive);
             Projectile.GetProjDrawData(out Texture2D projTex, out Vector2 drawPos, out Vector2 _);
-            Texture2D orb = LostbeltModAssets.Particle_HRShinyOrbSmall.Value;
-            Vector2 overallOrb = new Vector2(.9f, .61f) * .85f;
-            SB.FastDraw(orb, drawPos + Projectile.SafeDir() * 20, Color.DarkGreen, Projectile.rotation, orb.Size() / 2f, 0.9f * OverallProgress * overallOrb);
-            SB.FastDraw(orb, drawPos + Projectile.SafeDir() * 20, Color.LimeGreen * .95f, Projectile.rotation, orb.Size() / 2f, 0.7f * OverallProgress * overallOrb);
-            SB.FastDraw(orb, drawPos + Projectile.SafeDir() * 20, Color.White * .85f, Projectile.rotation, orb.Size() / 2f, .5f * OverallProgress * overallOrb);
-            DrawTrails(LostbeltModAssets.Trail_TerraRayFlow.Texture, Color.DarkGreen, 1.5f, 0.95f);
-            DrawTrails(LostbeltModAssets.Trail_TerraRayFlow.Texture, Color.LimeGreen, 1.25f, .95f, 1.5f);
-            DrawTrails(LostbeltModAssets.Trail_ManaStreak.Texture, Color.White, 0.315f, .895f, 1.25f);
+            //Texture2D orb = LostbeltModAssets.Particle_HRShinyOrbSmall.Value;
+            //Vector2 overallOrb = new Vector2(.9f, .61f) * .85f;
+            //SB.FastDraw(orb, drawPos + Projectile.SafeDir() * 20, Color.DarkGreen, Projectile.rotation, orb.Size() / 2f, 0.9f * OverallProgress * overallOrb);
+            //SB.FastDraw(orb, drawPos + Projectile.SafeDir() * 20, Color.LimeGreen * .95f, Projectile.rotation, orb.Size() / 2f, 0.7f * OverallProgress * overallOrb);
+            //SB.FastDraw(orb, drawPos + Projectile.SafeDir() * 20, Color.White * .85f, Projectile.rotation, orb.Size() / 2f, .5f * OverallProgress * overallOrb);
+            DrawTrails(LostbeltModAssets.Trail_ManaStreakShiny.Texture, Color.Violet, 0.515f, 1f, 1.25f);
             LostbeltMethods.EndShaderAreaPixel();
         }
         public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
@@ -81,21 +104,27 @@ namespace LostbeltTraveler.Projs.Melee
             Projectile.GetProjDrawData(out Texture2D projTex, out Vector2 drawPos, out Vector2 _);
             Rectangle frame = projTex.Frame(1, Main.projFrames[Type], 0, Projectile.frame);
             Vector2 ori = frame.Size() / 2f;
-            float rot = Projectile.rotation;
-            int length = Projectile.oldPos.Length - 25;
-            Vector2 shrinkScale = new Vector2(OverallProgress, EaseOutBack(OverallProgress));
-            for (int i = length - 1; i >= 0; i--)
+            float rot = SpinRotation;
+            int length = StoredPos.Count;
+            Vector2 shrinkScale = new Vector2(OverallProgress, OverallProgress) * .85f;
+            for (int i = 0; i < length; i++)
             {
-                float progress = 1 - (float)i / length;
-                Vector2 oldpos = Projectile.oldPos[i] + Projectile.Size / 2f - Main.screenPosition;
-                float oldRot = Projectile.oldRot[i];
-                Color c = Color.Lerp(Color.White, Color.LimeGreen, progress) * progress * OverallProgress;
-                SB.Draw(projTex, oldpos, frame, c, oldRot, ori, Projectile.scale * shrinkScale * Lerp(.6f, 1f, progress), 0, 0);
 
+                float progress = (float)i / length;
+                Vector2 oldpos = StoredPos[i] - Main.screenPosition;
+                float oldRot = StoredRotation[i];
+                Color c = Color.Lerp(Color.Lerp(Color.DarkViolet, Color.White, .15f), Color.White * 1f, progress) * progress * progress * OverallProgress * 1;
+                if (progress == 1)
+                    c = Color.White.ToAddColor();
+                if (i == length - 1)
+                {
+                    Texture2D orb = LostbeltModAssets.Particle_ShinyOrb.Value;
+                    SB.FastDraw(orb, oldpos, Color.Violet.ToAddColor(), 0, orb.Size() / 2f, Projectile.scale);
+                    for (int j = 0; j < 3; j++)
+                        SB.Draw(projTex, oldpos + (TwoPi / 3 * j).ToRotationVector2() * 1.2f, frame, Color.LightPink.ToAddColor(0) * .5f, oldRot, ori, Projectile.scale * shrinkScale * Lerp(.26f, 1f, progress), 0, 0);
+                }
+                SB.Draw(projTex, oldpos, frame, c, oldRot, ori, Projectile.scale * shrinkScale * Lerp(.26f, 1f, progress), 0, 0);
             }
-            for (int i = 0; i < 8; i++)
-                SB.Draw(projTex, drawPos + (TwoPi / 8f * i).ToRotationVector2(), frame, Color.DarkGreen.ToAddColor() * OverallProgress, rot, ori, Projectile.scale * shrinkScale, 0, 0);
-            SB.Draw(projTex, drawPos, frame, Color.White * OverallProgress, rot, ori, Projectile.scale * shrinkScale, 0, 0);
             return false;
         }
         public void DrawTrails(Asset<Texture2D> useTex, Color drawColor, float multipleSize = 1f, float alphaValue = 1f, float offsetHeight = 1f)
@@ -111,7 +140,7 @@ namespace LostbeltTraveler.Projs.Melee
             shader.Parameters["uTime"].SetValue(-Main.GlobalTimeWrappedHourly * 210f * offsetHeight);
             shader.Parameters["uColor"].SetValue(drawColor.ToVector4() * Projectile.Opacity * alphaValue * Clamp(Projectile.velocity.Length(), 0f, 1f) * OverallProgress);
             shader.Parameters["uFadeoutLength"].SetValue(0.6f);
-            shader.Parameters["uFadeinLength"].SetValue(0.1f);
+            shader.Parameters["uFadeinLength"].SetValue(0.2f);
             shader.CurrentTechnique.Passes[0].Apply();
 
             DrawSetting drawSetting = new(useTex.Value);
@@ -120,13 +149,13 @@ namespace LostbeltTraveler.Projs.Melee
             if (Projectile.timeLeft < 50)
                 rad = Projectile.timeLeft / 50f * Projectile.Opacity;
 
-            int posCount = (int)((Projectile.oldPos.Length) * rad * OverallProgress);
+            int posCount = (int)((Projectile.oldPos.Length) * rad * .75f * OverallProgress);
             for (int j = 0; j < posCount; j++)
             {
                 if (Projectile.oldPos[j] != Vector2.Zero)
                 {
-                    Vector2 drawPos = Projectile.oldPos[j] + Projectile.Size / 2 + Projectile.SafeDir() * 40.2f * OverallProgress;
-                    trailDrawDates.Add(new(drawPos, drawColor, new Vector2(0, 60 * multipleSize * Projectile.scale), Projectile.oldRot[j]));
+                    Vector2 drawPos = Projectile.oldPos[j] + Projectile.Size / 2 + Projectile.SafeDir() * 0.2f * OverallProgress;
+                    trailDrawDates.Add(new(drawPos, drawColor, new Vector2(0, 60 * .85f * multipleSize * Projectile.scale), Projectile.oldRot[j]));
                 }
             }
             TrailRender.RenderTrail([.. trailDrawDates], drawSetting);

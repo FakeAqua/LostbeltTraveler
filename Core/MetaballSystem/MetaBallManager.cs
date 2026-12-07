@@ -105,35 +105,6 @@ namespace LostbeltTraveler.Core.MetaballSystem
         #endregion
 
         #region 最终输出渲染
-        public static void DrawRenderTargetPiority(On_Main.orig_DrawPlayers_BehindNPCs orig, Main self)
-        {
-            if (Main.dedServ)
-            {
-                orig(self);
-                return;
-            }
-
-            orig(self);
-
-            foreach (BaseMetaball baseMetaBall in MetaballList)
-            {
-                if (!baseMetaBall.Active())
-                    continue;
-                if (!baseMetaBall.SetPority)
-                    continue;
-                Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Opaque, SamplerState.PointClamp, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.TransformationMatrix);
-
-                if (baseMetaBall.PreDrawRT2D())
-                {
-                    baseMetaBall.PrepareShader();
-                    Main.spriteBatch.Draw(baseMetaBall.AlphaTexture, Vector2.Zero, null, Color.White, 0, Vector2.Zero, 1, SpriteEffects.None, 0);
-                }
-
-                Main.spriteBatch.End();
-            }
-
-        }
-
         public static void DrawRenderTarget(On_Main.orig_DrawDust orig, Main self)
         {
             if (Main.dedServ)

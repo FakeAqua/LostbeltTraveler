@@ -44,7 +44,7 @@ namespace LostbeltTraveler.Globals.Graphics.ParticleECS
             Color c = fullBright ? data.DrawColor : data.DrawColor * brightness;
             Texture2D tex = LostbeltModAssets.Particle_BloodDrop.Value;
             Vector2 pos = data.Position - Main.screenPosition;
-            Vector2 ori = tex.ToOrigin();
+            Vector2 ori = tex.Size() / 2f;
             float rot = data.Rotation + PiOver2;
             if (brightEdgeMult > 0)
             {

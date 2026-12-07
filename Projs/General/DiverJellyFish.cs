@@ -201,13 +201,13 @@ namespace LostbeltTraveler.Projs.General
             color1 *= Projectile.Opacity;
             color2 *= Projectile.Opacity;
             Texture2D ring = LostbeltModAssets.Particle_RingShiny.Value;
-            SB.Draw(ring, pos, null, color1 * 0.45f, Projectile.rotation, ring.ToOrigin(), scale, 0, 0);
-            SB.Draw(ring, pos, null, color1 * 0.45f, Projectile.rotation + PiOver2, ring.ToOrigin(), scale, 0, 0);
-            SB.Draw(ring, pos, null, color2 * .45f, Projectile.rotation + Pi, ring.ToOrigin(), scale, 0, 0);
-            SB.Draw(ring, pos, null, color2 * .45f, Projectile.rotation - PiOver2, ring.ToOrigin(), scale, 0, 0);
+            SB.Draw(ring, pos, null, color1 * 0.45f, Projectile.rotation, ring.Size() / 2f, scale, 0, 0);
+            SB.Draw(ring, pos, null, color1 * 0.45f, Projectile.rotation + PiOver2, ring.Size() / 2f, scale, 0, 0);
+            SB.Draw(ring, pos, null, color2 * .45f, Projectile.rotation + Pi, ring.Size() / 2f, scale, 0, 0);
+            SB.Draw(ring, pos, null, color2 * .45f, Projectile.rotation - PiOver2, ring.Size() / 2f, scale, 0, 0);
             ring = LostbeltModAssets.Texture_BloomRing.Value;
             scale = Projectile.scale * 0.41f;
-            SB.Draw(ring, pos, null, color2 * .25f, Projectile.rotation - PiOver2, ring.ToOrigin(), scale, 0, 0);
+            SB.Draw(ring, pos, null, color2 * .25f, Projectile.rotation - PiOver2, ring.Size() / 2f, scale, 0, 0);
             SB.EndShaderArea();
 
         }

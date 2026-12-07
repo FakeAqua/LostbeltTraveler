@@ -45,6 +45,7 @@ PestilenceFlower: {
 TheFinalDawn: {
 	DisplayName: The Final Dawn
 	Tooltip: ""
+	PanelTooltip: Mods.LostbeltTraveler.Weapons.Magic.TheFinalDawn.PanelTooltip
 }
 
 BrimstoneHeart: {
@@ -113,5 +114,10 @@ VampireBatStaff: {
 AbyssalWorld: {
 	PanelTooltip: Mods.LostbeltTraveler.Weapons.Magic.AbyssalWorld.PanelTooltip
 	DisplayName: Abyssal World
+	Tooltip: ""
+}
+
+BookofMatters: {
+	DisplayName: Bookof Matters
 	Tooltip: ""
 }

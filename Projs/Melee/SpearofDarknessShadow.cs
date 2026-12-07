@@ -1,5 +1,5 @@
-﻿using LostbeltTraveler.Globals.Graphics.Particles;
-using LostbeltTraveler.Items.Weapons.Melee;
+﻿using ContinentOfJourney.Items;
+using LostbeltTraveler.Globals.Graphics.Particles;
 using System;
 using Terraria;
 using Terraria.Audio;
@@ -11,7 +11,7 @@ namespace LostbeltTraveler.Projs.Melee
 {
     public class SpearofDarknessShadow : ThrownSpearProjClass
     {
-        public override string Texture => GetInstance<SpearofDarknessThrown>().Texture;
+        public override string Texture => GetInstance<SpearOfDarkness>().Texture;
         public override void ExSSD()
         {
             Projectile.ToTrailSetting();
@@ -163,8 +163,8 @@ namespace LostbeltTraveler.Projs.Melee
             }
             Texture2D projTex = IdlePosIndex == 0 ? Request<Texture2D>(GetInstance<SpearofDarknessThrownProj>().Texture).Value : Projectile.GetTexture();
             for (int i = 0; i < 8; i++)
-                SB.Draw(projTex, Projectile.Center - Main.screenPosition + ToRadians(i * 60f).ToRotationVector2() * 2f, null, Color.Purple.ToAddColor() * Projectile.Opacity, Projectile.rotation + PiOver4, projTex.ToOrigin(), Projectile.scale, 0, 0);
-            SB.Draw(projTex, Projectile.Center - Main.screenPosition, null, Color.Black * Projectile.Opacity, Projectile.rotation + PiOver4, projTex.ToOrigin(), Projectile.scale, 0, 0);
+                SB.Draw(projTex, Projectile.Center - Main.screenPosition + ToRadians(i * 60f).ToRotationVector2() * 2f, null, Color.Purple.ToAddColor() * Projectile.Opacity, Projectile.rotation + PiOver4, projTex.Size() / 2f, Projectile.scale, 0, 0);
+            SB.Draw(projTex, Projectile.Center - Main.screenPosition, null, Color.Black * Projectile.Opacity, Projectile.rotation + PiOver4, projTex.Size() / 2f, Projectile.scale, 0, 0);
 
             return false;
         }

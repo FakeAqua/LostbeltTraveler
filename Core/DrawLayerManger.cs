@@ -25,15 +25,8 @@ namespace LostbeltTraveler.Core
             On_Main.DrawDust += ECSParticleDataManager.DrawParticle_ECS;
             //使用类射弹的实例化粒子
             On_Main.DrawDust += BaseParticleManager.DrawParticles;
-            //缩放遮罩
-            On_Main.DrawDust += ScreenZoomSystem.DrawCameraMask;
             On_Main.DrawProjectiles += SeperateVisualManager.SeperateVisual_PreProjectiles;
-
             On_Main.DrawDust += SeperateVisualManager.SeperateVisual_PostDust;
-            //未使用，待删除
-            On_Main.DrawPlayers_BehindNPCs += MetaballManager.DrawRenderTargetPiority;
-            //未使用，待删除
-            On_Main.DrawProjectiles += PixelatedRenderManager.On_Main_DrawProjectiles;
             //像素化渲染
             On_Main.DrawDust += PixelatedRenderManager.DrawTarget_BeforeDust;
             On_Main.DrawPlayers_AfterProjectiles += PixelatedRenderManager.DrawTarget_BeforePlayers;
@@ -56,14 +49,8 @@ namespace LostbeltTraveler.Core
             On_Main.DrawDust -= ECSParticleDataManager.DrawParticle_ECS;
             //使用类射弹的实例化粒子
             On_Main.DrawDust -= BaseParticleManager.DrawParticles;
-            //缩放遮罩
-            On_Main.DrawDust -= ScreenZoomSystem.DrawCameraMask;
             On_Main.DrawProjectiles -= SeperateVisualManager.SeperateVisual_PreProjectiles;
             On_Main.DrawDust -= SeperateVisualManager.SeperateVisual_PostDust;
-            //待删除
-            On_Main.DrawPlayers_BehindNPCs -= MetaballManager.DrawRenderTargetPiority;
-            //待删除
-            On_Main.DrawProjectiles -= PixelatedRenderManager.On_Main_DrawProjectiles;
             //像素化渲染
             On_Main.DrawDust -= PixelatedRenderManager.DrawTarget_BeforeDust;
             On_Main.DrawPlayers_AfterProjectiles -= PixelatedRenderManager.DrawTarget_BeforePlayers;

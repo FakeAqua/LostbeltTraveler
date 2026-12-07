@@ -280,24 +280,10 @@ namespace LostbeltTraveler.Projs.Melee
         public BlendState BlendState => BlendState.Additive;
         public void RenderPixelated(SpriteBatch sb)
         {
-            float endPro = SlashProgress;
-            float pro;
-            float threshold = .5f;
-            if (endPro < threshold)
-            {
-                float p = Utils.GetLerpValue(0, threshold, endPro, true);
-                pro = EaseOutExpo(p);
-            }
-            else
-            {
-                float p = Utils.GetLerpValue(threshold, 1f, endPro, true);
-                pro = EaseInCubic(1 - p);
-            }
-            pro = 1;
+            float pro = 1;
 
             LostbeltMethods.EnterShaderAreaPixel(BlendState.Additive);
             Texture2D texture = LostbeltModAssets.Texture_StandardGradient.Value;
-            Effect effect = LostbeltShaderAssets.AlphaFade;
             LostbeltMethods.ApplyAlphaCut(new Vector4(.31f, .3f, 1f, 0), Vector2.Zero, Vector2.One);
             DrawSlash(texture, Color.DarkViolet * 0.90f * pro, 0.85f);
             DrawSlash(texture, Color.Purple * 0.7f * pro, 0.60f);
@@ -306,7 +292,6 @@ namespace LostbeltTraveler.Projs.Melee
 
 
             texture = LostbeltModAssets.Texture_SwordSlash.Value;
-            effect = LostbeltShaderAssets.AlphaFade;
             LostbeltMethods.ApplyAlphaCut(new Vector4(.21f, .3f, 0f, 0), Vector2.Zero, Vector2.One);
             DrawSlash(texture, Color.DarkViolet * 0.85f * pro, 0.95f);
             DrawSlash(texture, Color.Violet * 0.6f * pro, 0.5f);

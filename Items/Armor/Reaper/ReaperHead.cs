@@ -5,7 +5,6 @@ using LostbeltTraveler.Globals.Database.List;
 using LostbeltTraveler.Globals.Executor;
 using LostbeltTraveler.Items.Useables;
 using LostbeltTraveler.Rarity.RarityDrawHandler;
-using Newtonsoft.Json.Serialization;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.ID;

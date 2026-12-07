@@ -160,22 +160,6 @@ namespace LostbeltTraveler.Core.PixelatedRender
             }
         }
 
-        public static void On_Main_DrawProjectiles(On_Main.orig_DrawProjectiles orig, Main self)
-        {
-            // 只有当前面标记启用时才会尝试画出
-            if (BeginDrawBeforeProjs)
-            {
-                Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, RasterizerState.CullCounterClockwise, null, Main.GameViewMatrix.TransformationMatrix);
-                Effect effect = LostbeltShaderAssets.Pixelation;
-                effect.Parameters["uTargetResolution"].SetValue(LostbeltMethods.GetScreenSize / 2);
-                effect.CurrentTechnique.Passes[0].Apply();
-                Main.spriteBatch.Draw(BeforeProjTarget, Vector2.Zero, null, Color.White, 0f, Vector2.Zero, 1f, SpriteEffects.None, 0f);
-                Main.spriteBatch.End();
-                BeginDrawBeforeProjs = false;
-            }
-            orig(self);
-        }
-
 
         public static void DrawTarget_BeforePlayers(On_Main.orig_DrawPlayers_AfterProjectiles orig, Main self)
         {

@@ -1,5 +1,5 @@
 ﻿using LostbeltTraveler.Buffs.GoodBuffs;
-using LostbeltTraveler.Globals.Graphics.Particles;
+using LostbeltTraveler.Core.ParticleECS;
 using LostbeltTraveler.Items.Weapons.Melee;
 using Terraria;
 using Terraria.Audio;
@@ -66,7 +66,7 @@ namespace LostbeltTraveler.Projs.Melee
                     for (int i = 0; i < 10; i++)
                     {
                         Vector2 spawnPos = Projectile.Center - dir * 50;
-                        new Leafs(spawnPos + Main.rand.NextVector2Circular(10f, 10f) + dir * (i * 10), needPlayer.velocity.SafeNormalize(Vector2.UnitY) * 10f, Color.Green, 120, 0, 1, 0.1f, Main.rand.NextFloat(1f, 1.4f)).Spawn();
+                        ECSParticle.LiliesPetal(spawnPos + Main.rand.NextVector2Circular(10f, 10f) + dir * (i * 10), needPlayer.velocity.SafeNormalize(Vector2.UnitY) * 10f, Color.Green, 120, 0, 1, 0.1f, Main.rand.NextFloat(1f, 1.4f), false, alterTexture: true, blendState: BlendState.AlphaBlend);
                     }
                     SoundEngine.PlaySound(SoundID.Grass, Projectile.Center);
                     Projectile.Kill();

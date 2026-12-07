@@ -46,9 +46,15 @@ TheFinalDawn: {
 	DisplayName: 落日余晖
 	Tooltip:
 		'''
-		在光标位置降下一个小型太阳
-		小型太阳会在一定时间后展开为大型火柱，滞留在场上持续造成伤害
-		火柱会在消失时，对世界范围内的所有敌人造成一次伤害
+		在光标位置展开一个巨型火柱
+		对火柱内的敌人将施加[ScarletDebuff/ContinentOfJourney/SolarBurntBuff]
+		一次只能存在一个火柱
+		'''
+	PanelTooltip:
+		'''
+		你与队内的玩家位于火柱内时
+		将增加15%全局伤害，并+4HP/s
+		生命恢复速度
 		'''
 }
 
@@ -140,11 +146,16 @@ VampireBatStaff: {
 }
 
 AbyssalWorld: {
+	PanelTooltip: Mods.LostbeltTraveler.Weapons.Magic.AbyssalWorld.PanelTooltip
 	DisplayName: 深渊世界
 	Tooltip:
 		'''
 		召唤鱼群
 		位于海边时增强
 		'''
-	PanelTooltip: Mods.LostbeltTraveler.Weapons.Magic.AbyssalWorld.PanelTooltip
+}
+
+BookofMatters: {
+	DisplayName: 物质法书
+	Tooltip: 物质神的力量与你同在
 }

@@ -36,13 +36,6 @@ namespace LostbeltTraveler.Projs.Pets
             Projectile.ignoreWater = true;
             Projectile.scale = 1.1f;
         }
-        public override void SimplePetFunction()
-        {
-            if (Owner.dead)
-                Owner.Lostbelt().petLifeWorm = false;
-            if (Owner.Lostbelt().petLifeWorm)
-                Projectile.timeLeft = 2;
-        }
         public override void PetAI()
         {
             LostbeltMethods.PetCommonBuffCheck(Projectile, BuffType<LifeWormBuff>());

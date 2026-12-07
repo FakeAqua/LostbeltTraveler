@@ -1,6 +1,4 @@
-﻿using ContinentOfJourney.Items.Material;
-using ContinentOfJourney.Tiles;
-using LostbeltTraveler.Globals.Classes;
+﻿using LostbeltTraveler.Globals.Classes;
 using Terraria;
 using Terraria.ID;
 using Terraria.Localization;

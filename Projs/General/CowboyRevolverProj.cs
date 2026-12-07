@@ -116,10 +116,10 @@ namespace LostbeltTraveler.Projs.General
             {
                 for (int i = 0; i < 8; i++)
                 {
-                    SB.Draw(tex, Projectile.Center - Main.screenPosition + ToRadians(60f * i).ToRotationVector2() * 2f, null, Color.Lerp(Color.Transparent, Color.White, Helper.GetAniProgress(0)).ToAddColor(), Projectile.rotation, tex.ToOrigin(), Projectile.scale * 1.05f, se, 0);
+                    SB.Draw(tex, Projectile.Center - Main.screenPosition + ToRadians(60f * i).ToRotationVector2() * 2f, null, Color.Lerp(Color.Transparent, Color.White, Helper.GetAniProgress(0)).ToAddColor(), Projectile.rotation, tex.Size() / 2f, Projectile.scale * 1.05f, se, 0);
                 }
             }
-            SB.Draw(tex, Projectile.Center - Main.screenPosition, null, Color.Lerp(Color.Black, Color.White, Helper.GetAniProgress(0)) * Projectile.Opacity, Projectile.rotation, tex.ToOrigin(), Projectile.scale, se, 0);
+            SB.Draw(tex, Projectile.Center - Main.screenPosition, null, Color.Lerp(Color.Black, Color.White, Helper.GetAniProgress(0)) * Projectile.Opacity, Projectile.rotation, tex.Size() / 2f, Projectile.scale, se, 0);
             return false;
         }
     }

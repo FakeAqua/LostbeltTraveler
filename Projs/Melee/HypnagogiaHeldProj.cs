@@ -134,8 +134,9 @@ namespace LostbeltTraveler.Projs.Melee
             if (Main.rand.NextFloat() * 2f < Projectile.Opacity)
             {
                 // Original Excalibur color: Color.Gold, Color.White
-                Color dustColor = Color.Lerp(Color.SkyBlue, Color.White, Main.rand.NextFloat() * 0.3f);
-                Dust coloredDust = Dust.NewDustPerfect(Projectile.Center + dustRotation.ToRotationVector2() * (Main.rand.NextFloat() * 80f * Projectile.scale + 20f * Projectile.scale), DustID.FireworksRGB, dustVelocity * 1f, 100, dustColor, 0.4f);
+                Color dustColor = Color.Lerp(Color.DarkViolet, Color.Violet, Main.rand.NextFloat() * 0.3f);
+                Dust coloredDust = Dust.NewDustPerfect(Projectile.Center + dustRotation.ToRotationVector2() * (Main.rand.NextFloat() * 80f * Projectile.scale + 20f * Projectile.scale),
+                    DustID.ShadowbeamStaff, dustVelocity * 1f, 100, dustColor, 0.4f);
                 coloredDust.fadeIn = 0.4f + Main.rand.NextFloat() * 0.15f;
                 coloredDust.noGravity = true;
             }
@@ -143,7 +144,7 @@ namespace LostbeltTraveler.Projs.Melee
             if (Main.rand.NextFloat() * 1.5f < Projectile.Opacity)
             {
                 // Original Excalibur color: Color.White
-                Dust.NewDustPerfect(dustPosition, DustID.TintableDustLighted, dustVelocity, 100, Color.SkyBlue * Projectile.Opacity, 1.2f * Projectile.Opacity);
+                Dust.NewDustPerfect(dustPosition, DustID.ShadowbeamStaff, dustVelocity, 100, Color.Violet * Projectile.Opacity, 1.2f * Projectile.Opacity);
             }
 
             Projectile.scale *= Projectile.ai[2]; // Set the scale of the projectile to the scale of the item.
@@ -178,16 +179,16 @@ namespace LostbeltTraveler.Projs.Melee
             Texture2D texture = TextureAssets.Projectile[Type].Value;
             Rectangle sourceRectangle = texture.Frame(1, 4); // The sourceRectangle says which frame to use.
             Vector2 origin = sourceRectangle.Size() / 2f;
-            float scale = Projectile.scale * 1.1f;
+            float scale = Projectile.scale * 1.40f;
             SpriteEffects spriteEffects = ((!(Projectile.ai[0] >= 0f)) ? SpriteEffects.FlipVertically : SpriteEffects.None); // Flip the sprite based on the direction it is facing.
             float percentageOfLife = Projectile.localAI[0] / Projectile.ai[1]; // The current time over the max time.
             float lerpTime = Utils.Remap(percentageOfLife, 0f, 0.6f, 0f, 1f) * Utils.Remap(percentageOfLife, 0.6f, 1f, 1f, 0f);
-            float lightingColor = Lighting.GetColor(Projectile.Center.ToTileCoordinates()).ToVector3().Length() / (float)Math.Sqrt(3.0);
+            float lightingColor = Color.Violet.ToVector3().Length() / (float)Math.Sqrt(3.0);
             lightingColor = Utils.Remap(lightingColor, 0.2f, 1f, 0f, 1f);
 
-            Color backDarkColor = new Color(60, 160, 180); // Original Excalibur color: Color(180, 160, 60)
-            Color middleMediumColor = new Color(80, 255, 255); // Original Excalibur color: Color(255, 255, 80)
-            Color frontLightColor = new Color(150, 240, 255); // Original Excalibur color: Color(255, 240, 150)
+            Color backDarkColor = Color.Lerp(Color.DarkViolet, Color.Violet, .15f); // Original Excalibur color: Color(180, 160, 60)
+            Color middleMediumColor = Color.Lerp(Color.Violet, Color.White, .4f); // Original Excalibur color: Color(255, 255, 80)
+            Color frontLightColor = Color.Lerp(Color.Violet, Color.Pink, .2f); // Original Excalibur color: Color(255, 240, 150)
 
             Color whiteTimesLerpTime = Color.White * lerpTime * 0.5f;
             whiteTimesLerpTime.A = (byte)(whiteTimesLerpTime.A * (1f - lightingColor));
@@ -196,7 +197,7 @@ namespace LostbeltTraveler.Projs.Melee
             faintLightingColor.B = (byte)(faintLightingColor.R * (0.25f + lightingColor * 0.75f));
 
             // Back part
-            Main.EntitySpriteDraw(texture, position, sourceRectangle, backDarkColor * lightingColor * lerpTime, Projectile.rotation + Projectile.ai[0] * MathHelper.PiOver4 * -1f * (1f - percentageOfLife), origin, scale, spriteEffects, 0f);
+            Main.EntitySpriteDraw(texture, position, sourceRectangle, backDarkColor.ToAddColor() * lightingColor * lerpTime, Projectile.rotation + Projectile.ai[0] * MathHelper.PiOver4 * -1f * (1f - percentageOfLife), origin, scale, spriteEffects, 0f);
             // Very faint part affected by the light color
             Main.EntitySpriteDraw(texture, position, sourceRectangle, faintLightingColor * 0.15f, Projectile.rotation + Projectile.ai[0] * 0.01f, origin, scale, spriteEffects, 0f);
             // Middle part
@@ -221,7 +222,6 @@ namespace LostbeltTraveler.Projs.Melee
             // This draws a large star sparkle at the front of the projectile.
             Vector2 drawPos2 = position + (Projectile.rotation + Utils.Remap(percentageOfLife, 0f, 1f, 0f, MathHelper.PiOver4) * Projectile.ai[0]).ToRotationVector2() * ((float)texture.Width * 0.5f - 4f) * scale;
             DrawPrettyStarSparkle(Projectile.Opacity, SpriteEffects.None, drawPos2, new Color(255, 255, 255, 0) * lerpTime * 0.5f, middleMediumColor, percentageOfLife, 0f, 0.5f, 0.5f, 1f, 0f, new Vector2(2f, Utils.Remap(percentageOfLife, 0f, 1f, 4f, 1f)) * scale, Vector2.One * scale);
-
             // Uncomment this line for a visual representation of the projectile's size.
             // Main.EntitySpriteDraw(TextureAssets.MagicPixel.Value, position, sourceRectangle, Color.Orange * 0.75f, 0f, origin, scale, spriteEffects);
 

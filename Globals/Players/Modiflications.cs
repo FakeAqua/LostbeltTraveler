@@ -25,11 +25,6 @@ namespace LostbeltTraveler.Globals.Players
                 if (item.DamageType.CountsAsClass<RangedDamageClass>())
                     crit += DragonHunterHead.RangedCrit;
             }
-            if (monkExecutor)
-            {
-                if (item.type == ItemID.MonkStaffT3 || item.type == ItemID.MonkStaffT1)
-                    crit += 15;
-            }
             if (EnchantedBundle() && item.type == ItemID.EnchantedSword)
             {
                 crit += 30;
@@ -59,9 +54,8 @@ namespace LostbeltTraveler.Globals.Players
                 int curMana = item.mana - totalReduce;
                 if (curMana > 1)
                 {
-                    totalReduce += heartoftheCrystalManaCounts * HeartoftheCrystal.ReduceMana;
+                    reduce -= heartoftheCrystalManaCounts * HeartoftheCrystal.ReduceMana;
                 }
-
             }
             reduce -= totalReduce;
         }
@@ -71,13 +65,6 @@ namespace LostbeltTraveler.Globals.Players
             if (dragonHunter && !item.DamageType.CountsAsClass<ExecutorDamageClass>() && !item.DamageType.CountsAsClass<GenericDamageClass>() && item.damage > 0)
             {
                 ApplyWeaponDamageMult(ref damage, item.damage, ExecutorDamageClass.Instance, 1);
-            }
-            if (monkExecutor)
-            {
-                if (item.type == ItemID.MonkStaffT3)
-                    ApplyWeaponDamageMult(ref damage, item.damage, ExecutorDamageClass.Instance, 1.35f);
-                if (item.type == ItemID.MonkStaffT1)
-                    ApplyWeaponDamageMult(ref damage, item.damage, ExecutorDamageClass.Instance, 1.2f);
             }
             if (creationHat && item.DamageType.CountsAsClass<MagicDamageClass>() && CreationHat.Staffs.Contains(item.type))
                 ApplyWeaponDamageMult(ref damage, item.damage, DamageClass.Magic, 10);

@@ -418,7 +418,7 @@ namespace LostbeltTraveler.Projs.Executor.Thrown
                 return false;
             }
             Texture2D tex = Projectile.GetTexture();
-            Vector2 ori = tex.ToOrigin();
+            Vector2 ori = tex.Size() / 2f;
             float rotFixer = Projectile.spriteDirection > 0 ? PiOver4 : -PiOver4 + Pi;
             SpriteEffects se = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
             Vector2 offsetPos = new Vector2(0, 0);

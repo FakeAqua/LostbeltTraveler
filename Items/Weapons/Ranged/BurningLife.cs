@@ -9,7 +9,7 @@ using Terraria.ID;
 
 namespace LostbeltTraveler.Items.Weapons.Ranged
 {
-    public class BurningLife:LostbeltWeapon
+    public class BurningLife : LostbeltWeapon
     {
         public override EnumDamageClass Category => EnumDamageClass.Ranged;
         public override void SetStaticDefaults()

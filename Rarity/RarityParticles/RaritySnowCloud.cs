@@ -1,5 +1,6 @@
 ﻿using LostbeltTraveler.Rarity.RarityDrawHandler;
 using ReLogic.Content;
+using Terraria;
 
 namespace LostbeltTraveler.Rarity.RarityParticles
 {
@@ -30,7 +31,7 @@ namespace LostbeltTraveler.Rarity.RarityParticles
         public override void CustomDraw(SpriteBatch spriteBatch, Vector2 drawPosition)
         {
             Asset<Texture2D> texture = LostbeltModAssets.Texture_SnowCloud.Texture;
-            Vector2 origin = texture.Value.ToOrigin();
+            Vector2 origin = texture.Value.Size() / 2f;
             if (UseAdd)
                 spriteBatch.Draw(texture.Value, drawPosition, null, DrawColor.ToAddColor() * Opacity, Rotation, origin, Scale, 0, 0f);
             else

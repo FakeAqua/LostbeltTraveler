@@ -16,6 +16,19 @@ namespace LostbeltTraveler.Core.Cooldowns
         {
             if (ActiveCooldown.Count == 0)
                 return;
+            for (int i = 0; i < ActiveCooldown.Count; i++)
+            {
+                // 在这里更新FadeInOut是因为保证别的玩家可以正常删除CD
+                ActiveCooldown[i].FadeIn();
+            }
+            ActiveCooldown?.RemoveAll((i) =>
+            {
+                if (i.Time <= 0 && i.AniProgress <= 0 && i.BeginFadeOut)
+                {
+                    return true;
+                }
+                return false;
+            });
         }
         public override void PostUpdateMiscEffects()
         {
@@ -23,20 +36,26 @@ namespace LostbeltTraveler.Core.Cooldowns
                 return;
             for (int i = 0; i < ActiveCooldown.Count; i++)
             {
-                ActiveCooldown[i].Update(Player);
+                ActiveCooldown[i].FadeIn();
+                if (!ActiveCooldown[i].BeginFadeOut)
+                {
+                    ActiveCooldown[i].Update(Player);
+
+                    if (ActiveCooldown[i].Time <= 0)
+                    {
+                        ActiveCooldown[i].BeginFadeOut = true;
+                        ActiveCooldown[i].OnKill(Player);
+                        if (ActiveCooldown[i].DeactiveSound is not null)
+                            SoundEngine.PlaySound(ActiveCooldown[i].DeactiveSound, Player.Center);
+                    }
+                }
                 if (ActiveCooldown[i].Time > 0 && ActiveCooldown[i].CanTickDown())
                     ActiveCooldown[i].Time--;
 
-                if (ActiveCooldown[i].Time <= 0)
-                {
-                    ActiveCooldown[i].OnKill(Player);
-                    if (ActiveCooldown[i].DeactiveSound is not null)
-                        SoundEngine.PlaySound(ActiveCooldown[i].DeactiveSound, Player.Center);
-                }
             }
             ActiveCooldown?.RemoveAll(i =>
             {
-                if (i.Time <= 0)
+                if (i.Time <= 0 && i.AniProgress <= 0 && i.BeginFadeOut)
                     return true;
                 return false;
             });

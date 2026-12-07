@@ -182,9 +182,9 @@ namespace LostbeltTraveler.Projs.General
             Color firstC = BeginColor[CurSelected];
             Color endC = EndColor[CurSelected];
 
-            SB.Draw(orb, drawPos, null, firstC * 1f, rot, orb.ToOrigin(), scale * newVec, 0, 0);
+            SB.Draw(orb, drawPos, null, firstC * 1f, rot, orb.Size() / 2f, scale * newVec, 0, 0);
             orb = LostbeltModAssets.Particle_HRShinyOrb.Value;
-            SB.Draw(orb, drawPos, null, Color.White * 1f, rot, orb.ToOrigin(), scale * newVec * 0.85f, 0, 0);
+            SB.Draw(orb, drawPos, null, Color.White * 1f, rot, orb.Size() / 2f, scale * newVec * 0.85f, 0, 0);
 
             TrailFunc(LostbeltModAssets.Trail_ManaStreak.Texture, 1f, firstC * 0.65f);
             TrailFunc(LostbeltModAssets.Trail_Lightning0.Texture, 0.8f, endC * 0.95f);

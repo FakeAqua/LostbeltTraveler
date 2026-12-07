@@ -64,6 +64,7 @@ namespace LostbeltTraveler.Globals.Players
         public bool goldenAppleEnchantedFully = false;
         public bool handOfGods = false;
         public bool heartoftheCrystal = false;
+        public bool heartoftheMountain = false;
         public bool infiniteBreath = false;
         public bool infiniteFlightTime = false;
         public bool isBeingLove = false;
@@ -73,7 +74,6 @@ namespace LostbeltTraveler.Globals.Players
         public bool mayaPumper = false;
         public bool mayaPumperParty = false;
 
-        public bool monkExecutor = false;
         public bool monkStaffHeal = false;
         public bool mouseHoveringBanWeaponAbility = false;
         public bool parrying = false;
@@ -87,15 +87,7 @@ namespace LostbeltTraveler.Globals.Players
         public bool royalGel = false;
         public bool sacarbWings = false;
         public bool theDragonBallSwordMode = false;
-        public bool petNone = false;
-        public bool petShadow = false;
-        public bool petSon = false;
-        public bool petSquid = false;
-        public bool petWatcher = false;
-        public bool petWhale = false;
-        public bool petLifeWorm = false;
         public bool saintChurch = false;
-        public bool shinobiExecutor = false;
         public bool souloftheTidalMark = false;
         public bool terraRecipe = false;
         public bool terraSparkBoostImmnue = false;
@@ -134,6 +126,7 @@ namespace LostbeltTraveler.Globals.Players
         public int galvanizedHandDashCD = 0;
         public int goldenAppleDamageAbsorb = 0;
         public int heartoftheCrystalManaCounts = 0;
+        public int heartoftheMoutainDefenseCounts = 0;
         public int iFrameHurtAdd = 0;
         public int jellyfishGroupIndex = -1;
         public int lastHeldItemIndex = -1;

@@ -59,8 +59,8 @@ namespace LostbeltTraveler.Globals.Players.Dashes
                 Color color2 = RandLerpColor(Color.RoyalBlue, Color.WhiteSmoke);
                 ECSParticle.SnowCloud(pos2, vel2, color2, 40, 0, .85f, 0.4f * 0.25f);
             }
-            new ShinyRing(target.Center, Vector2.Zero, Color.White, 40, 0.15f, opacity: .75f, fadeIn: true).Spawn();
-            new ShinyRing(target.Center, Vector2.Zero, RandLerpColor(Color.RoyalBlue, Color.LightSkyBlue), 40, 0.15f, fadeIn: true).SpawnToPriorityNonPreMult();
+            ECSParticle.Ring(target.Center, Vector2.Zero, Color.White, 40, .75f, 0, .15f);
+            ECSParticle.Ring(target.Center, Vector2.Zero, Color.RoyalBlue, 40, .75f, 0, .15f, blendState: BlendState.NonPremultiplied);
             for (int i = 0; i < 4; i++)
             {
                 for (int j = 0; j < 30; j++)

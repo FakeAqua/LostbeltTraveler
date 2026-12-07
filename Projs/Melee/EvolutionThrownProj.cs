@@ -1,4 +1,5 @@
 ﻿using ContinentOfJourney.Projectiles;
+using LostbeltTraveler.Core.ParticleECS;
 using LostbeltTraveler.Globals.Graphics.Particles;
 using System.Collections.Generic;
 using Terraria;
@@ -54,7 +55,7 @@ namespace LostbeltTraveler.Projs.Melee
             vel -= Vector2.UnitY * Main.rand.NextFloat(10f, 12f);
 
             Color drawColor = RandLerpColor(Color.GreenYellow, Color.LightGreen);
-            new PetalNoCollision(spawnPos, vel, drawColor, 60, RandRotTwoPi, 1f, 0.1f, 1f, true).Spawn();
+            ECSParticle.LiliesPetal(spawnPos, vel, drawColor, 60, RandRotTwoPi, 1f, 0.1f, 1f, true, blendState: BlendState.Additive);
             for (int i = 0; i <= 3; i++)
             {
                 Color beginColor = new(77, 42, 26);

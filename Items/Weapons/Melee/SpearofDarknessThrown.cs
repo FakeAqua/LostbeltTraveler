@@ -1,11 +1,12 @@
-﻿using LostbeltTraveler.Projs.Melee;
+﻿using ContinentOfJourney.Items;
+using LostbeltTraveler.Projs.Melee;
 using Terraria.ID;
 
 namespace LostbeltTraveler.Items.Weapons.Melee
 {
     public class SpearofDarknessThrown : ThrownSpearClass
     {
-        public override string Texture => LostbeltItemProj.Item_SpearofDarknessThrown.Path;
+        public override string Texture => GetInstance<SpearOfDarkness>().Texture;
         public override bool HasLegendary => false;
         public int StrikeTime = 0;
         public override void ExSD()

@@ -71,11 +71,17 @@ Items: {
 		DisplayName: Tech Cannon
 		Tooltip: ""
 	}
+
+	TechMinion: {
+		DisplayName: Tech Minion
+		Tooltip: ""
+	}
 }
 
 Projectiles: {
 	TechBladeHeldProj.DisplayName: Tech Blade Held Proj
 	TechBladeLaser.DisplayName: Tech Blade Laser
+	TechMinionProj.DisplayName: Tech Minion Proj
 }
 
 NPCs: {

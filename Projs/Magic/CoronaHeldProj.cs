@@ -209,10 +209,10 @@ namespace LostbeltTraveler.Projs.Magic
             SB.Draw(tex, drawPos, null, Color.White * Projectile.Opacity, drawRot, rotationPoint, Projectile.scale, flipSprite, default);
             tex = LostbeltModAssets.Particle_RingShiny.Value;
             float ratiosReal = Clamp(DrawRatios, 0f, 1) * 0.5f;
-            SB.Draw(tex, drawPos, null, Color.Black * DrawRatios, Pi, tex.ToOrigin(), ratiosReal * 0.4f, 0, 0);
+            SB.Draw(tex, drawPos, null, Color.Black * DrawRatios, Pi, tex.Size() / 2f, ratiosReal * 0.4f, 0, 0);
             SB.EnterShaderArea();
-            SB.Draw(tex, drawPos, null, Color.OrangeRed * DrawRatios, 0, tex.ToOrigin(), ratiosReal * 0.4f, 0, 0);
-            SB.Draw(tex, drawPos, null, Color.WhiteSmoke * DrawRatios, Pi, tex.ToOrigin(), ratiosReal * 0.4f, 0, 0);
+            SB.Draw(tex, drawPos, null, Color.OrangeRed * DrawRatios, 0, tex.Size() / 2f, ratiosReal * 0.4f, 0, 0);
+            SB.Draw(tex, drawPos, null, Color.WhiteSmoke * DrawRatios, Pi, tex.Size() / 2f, ratiosReal * 0.4f, 0, 0);
             SB.EndShaderArea();
             return false;
         }

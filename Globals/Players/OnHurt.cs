@@ -6,13 +6,11 @@ using LostbeltTraveler.Core.ScreenEffect;
 using LostbeltTraveler.Globals.Database.IDSets;
 using LostbeltTraveler.Globals.Database.List;
 using LostbeltTraveler.Globals.Database.Localization;
-using LostbeltTraveler.Globals.Executor;
 using LostbeltTraveler.Globals.Graphics.Particles;
 using LostbeltTraveler.Globals.Players.InnerCooldown.Methods;
 using LostbeltTraveler.Items.Accessories;
 using LostbeltTraveler.Items.Armor.SaintChurch;
 using LostbeltTraveler.Items.Useables;
-using LostbeltTraveler.Projs.Executor;
 using LostbeltTraveler.Projs.Executor.Assistance;
 using LostbeltTraveler.Projs.General;
 using Terraria;
@@ -290,20 +288,6 @@ namespace LostbeltTraveler.Globals.Players
                     Player.Suicide(PlayerDeathReason.ByCustomReason(text), 99999, 0, false, true);
                 }
             }
-            if (Player.HasProj<MonkStaffSkillProj>())
-            {
-                foreach (var projID in Main.ActiveProjectiles)
-                {
-                    if (projID.owner != Player.whoAmI)
-                        continue;
-                    if (projID.DamageType != ExecutorDamageClass.Instance)
-                        continue;
-                    if (projID.type != ProjectileType<MonkStaffSkillProj>())
-                        continue;
-                    projID.Kill();
-                }
-            }
-            monkStaffHeal = false;
 
             //处刑者剑章的判定
             if (executorSwordMarkLevel > 0)

@@ -80,11 +80,7 @@ namespace LostbeltTraveler.Projs.Melee
                 Dust d = Dust.NewDustPerfect(pos, DustID.Torch, vel);
                 d.scale *= 1.25f;
                 d.noGravity = true;
-                //new ShinyOrbParticle(pos, vel, RandLerpColor(Color.OrangeRed, Color.Orange), 30, 0.8f).Spawn();
-                //new ShinyOrbParticle(pos, vel, Color.White, 30, 0.3f).Spawn();
             }
-            new OpticalLineGlow(Projectile.Center, Color.Orange, 40, 1f, 0.15f).Spawn();
-            //new BloomShockwave(Projectile.Center, Color.Gold, 40, 0.74f, 0.15f).Spawn();
 
         }
         public override void AI()

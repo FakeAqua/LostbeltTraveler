@@ -1,7 +1,6 @@
 ﻿using LostbeltTraveler.Globals.Configs;
 using LostbeltTraveler.Globals.Database.IDSets;
 using LostbeltTraveler.Globals.Database.List;
-using LostbeltTraveler.Globals.Executor;
 using LostbeltTraveler.Globals.Players;
 using ReLogic.Graphics;
 using Terraria;
@@ -62,8 +61,8 @@ namespace LostbeltTraveler.Globals.Huds
 
             SB.Begin(SpriteSortMode.Deferred, BlendState.NonPremultiplied, SamplerState.LinearClamp, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
             //Texture2D t2d2 = TextureAssets.MagicPixel.Value;
-            //SB.Draw(t2d2, pos, null, Color.Black* .4f* GeneralOpacity, 0f, t2d2.ToOrigin(), new Vector2(161.5f * .95f,.040f), SpriteEffects.None, 0f);
-            SB.Draw(t2d, pos, null, Color.Red * GeneralOpacity, 0f, t2d.ToOrigin(), 1.2f, SpriteEffects.None, 0f);
+            //SB.Draw(t2d2, pos, null, Color.Black* .4f* GeneralOpacity, 0f, t2d2.Size()/2f, new Vector2(161.5f * .95f,.040f), SpriteEffects.None, 0f);
+            SB.Draw(t2d, pos, null, Color.Red * GeneralOpacity, 0f, t2d.Size() / 2f, 1.2f, SpriteEffects.None, 0f);
             DrawNumberWithEffect(SB, pos, CurExecutionCounter, GeneralOpacity);
 
             SB.End();
@@ -133,8 +132,7 @@ namespace LostbeltTraveler.Globals.Huds
             Player localPlayer = Main.LocalPlayer;
             Item heldItem = localPlayer.HeldItem;
             bool hasReforged = ModLoader.HasMod("ExpandedReforge");
-            bool isExectuorWeapon = heldItem.DamageType.CountsAsClass<ExecutorDamageClass>();
-            isExectuorWeapon = LostbeltList.ExecuteRequests.ContainsKey(heldItem.type) && !ScarletItemIDSets.NoGeneralExecutionProgressDraw[heldItem.type];
+            bool isExectuorWeapon = LostbeltList.ExecuteRequests.ContainsKey(heldItem.type) && !ScarletItemIDSets.NoGeneralExecutionProgressDraw[heldItem.type];
             if (isExectuorWeapon)
             {
                 if (!ModPlayer.Executor_DrawFadeIn)

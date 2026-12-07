@@ -86,7 +86,7 @@ namespace LostbeltTraveler.Projs.Melee
             }
             void QuickDraw(float rotPlus, float scale)
             {
-                SB.Draw(cube, drawPos, null, Color.RoyalBlue, Projectile.rotation + rotPlus, cube.ToOrigin(), Projectile.scale * scale, 0, 0);
+                SB.Draw(cube, drawPos, null, Color.RoyalBlue, Projectile.rotation + rotPlus, cube.Size() / 2f, Projectile.scale * scale, 0, 0);
             }
             SB.EndShaderArea();
             return false;

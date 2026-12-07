@@ -7,7 +7,7 @@ using Terraria.ID;
 
 namespace LostbeltTraveler.Projs.Executor.ColdSteel
 {
-    public class JoustingShadowExecutorHeldProj:ExecutorHeldProj
+    public class JoustingShadowExecutorHeldProj : ExecutorHeldProj
     {
         public float TargetRotation = 0;
         public AnimationStruct Helper = new AnimationStruct(3);
@@ -148,11 +148,11 @@ namespace LostbeltTraveler.Projs.Executor.ColdSteel
             Vector2 pos = drawPos + Projectile.rotation.ToRotationVector2() * 7f;
             float rot = Main.GlobalTimeWrappedHourly * 0.32f + Projectile.rotation;
             float ringScale = CharingProgress * 0.20f * Projectile.scale;
-            SB.FastDraw(tex, pos, Color.DarkViolet* .5f, rot, tex.Size() / 2f, ringScale, 0);
-            SB.FastDraw(tex, pos, Color.DarkViolet* .5f, rot + PiOver2, tex.Size() / 2f, ringScale * .96f, 0);
+            SB.FastDraw(tex, pos, Color.DarkViolet * .5f, rot, tex.Size() / 2f, ringScale, 0);
+            SB.FastDraw(tex, pos, Color.DarkViolet * .5f, rot + PiOver2, tex.Size() / 2f, ringScale * .96f, 0);
             tex = LostbeltModAssets.Particle_CrossGlow.Value;
-            SB.FastDraw(tex, pos, Color.Violet* .55f, 0, tex.Size() / 2f, ringScale, 0);
-            SB.FastDraw(tex, pos, Color.Violet* .55f, 0 + PiOver2, tex.Size() / 2f, ringScale * .96f, 0);
+            SB.FastDraw(tex, pos, Color.Violet * .55f, 0, tex.Size() / 2f, ringScale, 0);
+            SB.FastDraw(tex, pos, Color.Violet * .55f, 0 + PiOver2, tex.Size() / 2f, ringScale * .96f, 0);
             SB.EndShaderArea();
             SB.EndShaderArea();
             DrawCharging();
@@ -189,5 +189,5 @@ namespace LostbeltTraveler.Projs.Executor.ColdSteel
             SB.FastDraw(tex2, pos, Color.Purple.ToAddColor() * .75f * overallAlpha, drawRot + rotFixer, rotPoint2, scale * sharpScale, 0);
         }
 
-           }
+    }
 }

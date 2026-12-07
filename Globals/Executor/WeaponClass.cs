@@ -117,7 +117,7 @@ namespace LostbeltTraveler.Globals.Executor
         }
         public void SetStrikeTooltips(ReadOnlyCollection<TooltipLine> lines, ref int x, ref int y, params object[] args)
         {
-            string detailText = this.GetLocalization("ExecutionStrike").Value; 
+            string detailText = this.GetLocalization("ExecutionStrike").Value;
             if (args.Length > 0)
             {
                 detailText = detailText.ToFormatValue(args);

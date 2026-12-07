@@ -1,8 +1,6 @@
 ﻿using LostbeltTraveler.Globals.Classes;
 using LostbeltTraveler.Globals.Database.Enums;
-using LostbeltTraveler.Globals.Executor;
 using LostbeltTraveler.Items.Weapons.Magic;
-using Terraria.ModLoader;
 
 namespace LostbeltTraveler.Projs.Magic
 {

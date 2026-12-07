@@ -2,12 +2,9 @@
 using LostbeltTraveler.Core.ParticleECS;
 using LostbeltTraveler.Globals.Database.List;
 using LostbeltTraveler.Globals.Graphics.Particles;
-using LostbeltTraveler.Globals.Systems.Conditions;
 using LostbeltTraveler.Items.Accessories;
-using LostbeltTraveler.Items.Armor.Diver;
 using LostbeltTraveler.Items.Useables;
 using LostbeltTraveler.Items.Weapons.Melee;
-using System.Collections.Generic;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;

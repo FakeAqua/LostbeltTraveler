@@ -210,11 +210,11 @@ namespace LostbeltTraveler.Projs.Executor.Caster
             Texture2D star = LostbeltModAssets.Particle_CrossGlow.Value;
             Vector2 pos = drawPos + dir * 60f * Projectile.scale;
             float scale = Projectile.scale * .285f * Clamp(Math.Abs(Math.Sign(Main.timeForVisualEffects)), 0.2f, 1f) * 1.1f;
-            SB.Draw(star, pos, null, Color.RoyalBlue * .9f, 0, star.ToOrigin(), scale * 0.95f, 0, 0);
-            SB.Draw(star, pos, null, Color.SkyBlue * .9f, 0, star.ToOrigin(), scale * .90f, 0, 0);
-            SB.Draw(star, pos, null, Color.LightBlue * .85f, 0, star.ToOrigin(), scale * 0.85f, 0, 0);
+            SB.Draw(star, pos, null, Color.RoyalBlue * .9f, 0, star.Size() / 2f, scale * 0.95f, 0, 0);
+            SB.Draw(star, pos, null, Color.SkyBlue * .9f, 0, star.Size() / 2f, scale * .90f, 0, 0);
+            SB.Draw(star, pos, null, Color.LightBlue * .85f, 0, star.Size() / 2f, scale * 0.85f, 0, 0);
             star = LostbeltModAssets.Particle_RingShiny.Value;
-            SB.Draw(star, pos, null, Color.LightBlue * .35f, 0, star.ToOrigin(), scale * 0.35f, 0, 0);
+            SB.Draw(star, pos, null, Color.LightBlue * .35f, 0, star.Size() / 2f, scale * 0.35f, 0, 0);
             //出于我不清楚的原因，这里得重置两次批次，才能确保正常
             SB.EndShaderArea();
             SB.EndShaderArea();

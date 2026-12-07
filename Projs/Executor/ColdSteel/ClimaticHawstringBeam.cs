@@ -82,10 +82,10 @@ namespace LostbeltTraveler.Projs.Executor.ColdSteel
                 Color lerpColor = Color.Lerp(Color.DarkGoldenrod, Color.Goldenrod, ratios) * 0.85f;
                 if (i < 2 || i > 8)
                     scale = new Vector2(0.35f, 2.80f) * 0.825f;
-                SB.Draw(starShape, drawPos - projDir * i * 3f, null, lerpColor, Projectile.rotation + PiOver2, starShape.ToOrigin(), Projectile.scale * scale, 0, 0);
+                SB.Draw(starShape, drawPos - projDir * i * 3f, null, lerpColor, Projectile.rotation + PiOver2, starShape.Size() / 2f, Projectile.scale * scale, 0, 0);
                 lerpColor = Color.Lerp(Color.Goldenrod, Color.LightGoldenrodYellow, ratios) * 0.85f;
-                SB.Draw(starShape, drawPos - projDir * i * 6f, null, lerpColor * 0.85f, Projectile.rotation + PiOver2, starShape.ToOrigin(), Projectile.scale * scale, 0, 0);
-                SB.Draw(starShape, drawPos - projDir * i * 3f, null, Color.White, Projectile.rotation + PiOver2, starShape.ToOrigin(), Projectile.scale * scale * 0.535f, 0, 0);
+                SB.Draw(starShape, drawPos - projDir * i * 6f, null, lerpColor * 0.85f, Projectile.rotation + PiOver2, starShape.Size() / 2f, Projectile.scale * scale, 0, 0);
+                SB.Draw(starShape, drawPos - projDir * i * 3f, null, Color.White, Projectile.rotation + PiOver2, starShape.Size() / 2f, Projectile.scale * scale * 0.535f, 0, 0);
             }
 
 

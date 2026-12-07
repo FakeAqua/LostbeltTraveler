@@ -228,8 +228,8 @@ namespace LostbeltTraveler.Projs.Executor.ColdSteel
             tex = LostbeltModAssets.Particle_CrossGlow.Value;
             float easedProgress = EaseOutBack(Helper.GetAniProgress(1));
             float progress = Clamp(easedProgress, 0f, .91f);
-            SB.Draw(tex, realDrawPos + Projectile.SafeDirByRot() * 60f * Projectile.scale, null, Color.RoyalBlue, ToRadians(0f), tex.ToOrigin(), Projectile.scale * 0.31f * progress, se, 0);
-            SB.Draw(tex, realDrawPos + Projectile.SafeDirByRot() * 60f * Projectile.scale, null, Color.White, ToRadians(0f), tex.ToOrigin(), Projectile.scale * 0.28f * progress, se, 0);
+            SB.Draw(tex, realDrawPos + Projectile.SafeDirByRot() * 60f * Projectile.scale, null, Color.RoyalBlue, ToRadians(0f), tex.Size() / 2f, Projectile.scale * 0.31f * progress, se, 0);
+            SB.Draw(tex, realDrawPos + Projectile.SafeDirByRot() * 60f * Projectile.scale, null, Color.White, ToRadians(0f), tex.Size() / 2f, Projectile.scale * 0.28f * progress, se, 0);
             SB.EndShaderArea();
             SB.EndShaderArea();
         }

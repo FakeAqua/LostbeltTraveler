@@ -334,9 +334,9 @@ namespace LostbeltTraveler.Projs.Executor.Caster
             float easedProgress = EaseOutCubic(Helper.GetAniProgress(0));
             Vector2 pos = drawPos + dir * 60f * Projectile.scale;
             float scale = Projectile.scale * .285f * easedProgress;
-            SB.Draw(star, pos, null, Color.RoyalBlue * .9f * easedProgress, 0, star.ToOrigin(), scale * 0.95f, 0, 0);
-            SB.Draw(star, pos, null, Color.SkyBlue * .9f * easedProgress, 0, star.ToOrigin(), scale * .90f, 0, 0);
-            SB.Draw(star, pos, null, Color.LightBlue * .85f * easedProgress, 0, star.ToOrigin(), scale * 0.85f, 0, 0);
+            SB.Draw(star, pos, null, Color.RoyalBlue * .9f * easedProgress, 0, star.Size() / 2f, scale * 0.95f, 0, 0);
+            SB.Draw(star, pos, null, Color.SkyBlue * .9f * easedProgress, 0, star.Size() / 2f, scale * .90f, 0, 0);
+            SB.Draw(star, pos, null, Color.LightBlue * .85f * easedProgress, 0, star.Size() / 2f, scale * 0.85f, 0, 0);
 
 
             //出于我不清楚的原因，这里得重置两次批次，才能确保正常

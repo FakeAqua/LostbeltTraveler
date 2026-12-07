@@ -90,33 +90,6 @@ namespace LostbeltTraveler.Globals.Instances.NPCs
         {
             SmoothLerpingSelf(inHorror, ref horrorLerp);
             SmoothLerpingSelf(inCursedHeavy, ref cursedLerp);
-
-            //if (parryTime > 0 && !npc.CountAsBoss())
-            //{
-            //    parryTime--;
-            //    if (parryTime < 60)
-            //    {
-            //        dizzedStarIconLerp = Lerp(dizzedStarIconLerp, 0f, parryTime / 30f);
-
-            //    }
-            //    else
-            //    {
-            //        dizzedStarIconLerp = Lerp(dizzedStarIconLerp, 1.01f, .12f);
-            //    }
-            //    if (parryTime < 1)
-            //    {
-            //        isBeingParry = false;
-            //        npc.noTileCollide = parryNoPassingWall;
-            //        return true;
-            //    }
-            //    isBeingParry = true;
-            //    npc.velocity.X *= .96f;
-            //    npc.velocity.Y += 0.85f;
-            //    if (npc.velocity.Y > 32f)
-            //        npc.velocity.Y = 32f;
-            //    npc.noTileCollide = false;
-            //    return true;
-            //}
             bool activeParry = UpdateParrying(npc);
             if (!activeParry)
                 return false;
@@ -206,7 +179,7 @@ namespace LostbeltTraveler.Globals.Instances.NPCs
             {
                 spriteBatch.EnterShaderArea();
                 Texture2D ring = LostbeltModAssets.Particle_RingShiny.Value;
-                spriteBatch.Draw(ring, npc.Center - screenPos, null, Color.LimeGreen.ToAddColor(), 0, ring.ToOrigin(), 0.5f, 0, 0);
+                spriteBatch.Draw(ring, npc.Center - screenPos, null, Color.LimeGreen.ToAddColor(), 0, ring.Size() / 2f, 0.5f, 0, 0);
                 spriteBatch.EndShaderArea();
             }
             //这里目前需求量不够并且为局部方法，直接栈内存丢出去

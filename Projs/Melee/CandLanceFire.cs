@@ -89,8 +89,8 @@ namespace LostbeltTraveler.Projs.Melee
 
             SB.End();
             SB.Begin(SpriteSortMode.Immediate, BlendState.NonPremultiplied, SamplerState.LinearClamp, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
-            SB.Draw(ring, Projectile.Center - Main.screenPosition, null, Color.DeepSkyBlue * Projectile.Opacity, 0, ring.ToOrigin(), 0.13f * DrawGlowScale * Projectile.scale * Projectile.Opacity, SpriteEffects.None, 0);
-            SB.Draw(ring, Projectile.Center - Main.screenPosition, null, Color.White * Projectile.Opacity * 0.85f, 0, ring.ToOrigin(), 0.13f * DrawGlowScale * Projectile.scale * Projectile.Opacity, SpriteEffects.None, 0);
+            SB.Draw(ring, Projectile.Center - Main.screenPosition, null, Color.DeepSkyBlue * Projectile.Opacity, 0, ring.Size() / 2f, 0.13f * DrawGlowScale * Projectile.scale * Projectile.Opacity, SpriteEffects.None, 0);
+            SB.Draw(ring, Projectile.Center - Main.screenPosition, null, Color.White * Projectile.Opacity * 0.85f, 0, ring.Size() / 2f, 0.13f * DrawGlowScale * Projectile.scale * Projectile.Opacity, SpriteEffects.None, 0);
             SB.End();
             SB.BeginDefault();
             for (int i = 0; i < 8; i++)
@@ -98,7 +98,7 @@ namespace LostbeltTraveler.Projs.Melee
             SB.Draw(projTex, drawPos, null, Color.White * Projectile.Opacity, Projectile.rotation + RotFix, ori, Projectile.scale * Projectile.Opacity, 0, 0);
             SB.End();
             SB.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.LinearClamp, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
-            SB.Draw(star, Projectile.Center - Main.screenPosition, null, Color.SkyBlue * Projectile.Opacity, 0, star.ToOrigin(), 0.20f * DrawGlowScale * Projectile.scale * Projectile.Opacity, SpriteEffects.None, 0);
+            SB.Draw(star, Projectile.Center - Main.screenPosition, null, Color.SkyBlue * Projectile.Opacity, 0, star.Size() / 2f, 0.20f * DrawGlowScale * Projectile.scale * Projectile.Opacity, SpriteEffects.None, 0);
             SB.EndShaderArea();
 
 

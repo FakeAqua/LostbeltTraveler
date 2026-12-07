@@ -10,15 +10,14 @@ namespace LostbeltTraveler.Items.Accessories
     public class ExecutorsSwordMarkSmall : LostbeltItemClass
     {
         public static float CritDamage = .05f;
-        public static int ExecutionProgressRegen = 1;
-        public static int CasterExecutionProgressRegen = 8;
+        public static float ExecutionProgressRegen = .1f;
+        public static float CasterExecutionProgressRegen = .25f;
         public override string AssetPath => AssetHandler.Equips;
-        public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(ExecutionProgressRegen, CasterExecutionProgressRegen, CritDamage.ToPercent());
+        public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(ExecutionProgressRegen.ToPercent(), CasterExecutionProgressRegen.ToPercent(), CritDamage.ToPercent());
         public override void ExSD()
         {
             Item.accessory = true;
             Item.SetUpRarityPrice(ItemRarityID.Orange);
-
         }
         public override void UpdateAccessory(Player player, bool hideVisual)
         {

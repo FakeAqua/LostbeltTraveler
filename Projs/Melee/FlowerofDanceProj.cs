@@ -226,7 +226,7 @@ namespace LostbeltTraveler.Projs.Melee
 
             Texture2D tex = Projectile.GetTexture();
             Vector2 pos = Projectile.Center - Main.screenPosition + DrawOffset;
-            Vector2 ori = tex.ToOrigin();
+            Vector2 ori = tex.Size() / 2f;
             float scale = Projectile.scale * 0.45f;
             float rotFixer = PiOver4;
             float timeLeftProgress = Clamp(Projectile.timeLeft / 50f, 0, 1);

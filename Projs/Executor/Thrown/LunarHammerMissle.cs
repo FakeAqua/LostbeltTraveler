@@ -32,6 +32,8 @@ namespace LostbeltTraveler.Projs.Executor.Thrown
         }
         public override void ProjAI()
         {
+            if (Collision.CanHitLine(Owner.MountedCenter, 1, 1, Projectile.Center, 30, 30) && Projectile.tileCollide == false)
+                Projectile.tileCollide = true;
             Projectile.rotation = Projectile.velocity.ToRotation();
             float timeToMaxSize = 15f * Projectile.MaxUpdates;
             float aniProgress = Utils.GetLerpValue(0, timeToMaxSize, Timer, true);
@@ -71,6 +73,10 @@ namespace LostbeltTraveler.Projs.Executor.Thrown
                 ECSParticle.TurbulenceShinyOrb(Projectile.Center.ToRandCirclePos(60), 1.9f, Color.Aquamarine, 60, 1, .1f);
             }
             Projectile proj = Projectile.NewProjectileDirect(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ProjectileType<LunarHammerBoom>(), Projectile.damage, Projectile.knockBack, Projectile.owner);
+        }
+        public override void OnKill(int timeLeft)
+        {
+            base.OnKill(timeLeft);
         }
         public ScarletDrawLayer LayerToRenderTo => ScarletDrawLayer.BeforePlayer;
         public BlendState BlendState => BlendState.Additive;

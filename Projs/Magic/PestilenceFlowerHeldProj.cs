@@ -163,15 +163,15 @@ namespace LostbeltTraveler.Projs.Magic
             float ringScale = Projectile.scale * 0.17f * globalTimeProgress * progress2;
             Texture2D ring = LostbeltModAssets.Particle_RingShiny.Value;
             float ringRot = Projectile.spriteDirection == -1 ? Projectile.rotation + PiOver4 + ToRadians(80) : Projectile.rotation + PiOver4 + ToRadians(15) - PiOver2;
-            SB.Draw(ring, realDrawPos, null, Color.DarkGreen * .25f * progress2, ringRot, ring.ToOrigin(), ringScale, 0, 0);
-            SB.Draw(ring, realDrawPos, null, Color.DarkGreen * .25f * progress2, ringRot + PiOver2, ring.ToOrigin(), ringScale, 0, 0);
-            SB.Draw(ring, realDrawPos, null, Color.Green * .25f * progress2, ringRot + Pi, ring.ToOrigin(), ringScale, 0, 0);
-            SB.Draw(ring, realDrawPos, null, Color.Green * .25f * progress2, ringRot - PiOver2, ring.ToOrigin(), ringScale, 0, 0);
+            SB.Draw(ring, realDrawPos, null, Color.DarkGreen * .25f * progress2, ringRot, ring.Size() / 2f, ringScale, 0, 0);
+            SB.Draw(ring, realDrawPos, null, Color.DarkGreen * .25f * progress2, ringRot + PiOver2, ring.Size() / 2f, ringScale, 0, 0);
+            SB.Draw(ring, realDrawPos, null, Color.Green * .25f * progress2, ringRot + Pi, ring.Size() / 2f, ringScale, 0, 0);
+            SB.Draw(ring, realDrawPos, null, Color.Green * .25f * progress2, ringRot - PiOver2, ring.Size() / 2f, ringScale, 0, 0);
             SB.EnterShaderArea();
-            SB.Draw(ring, realDrawPos, null, Color.LimeGreen * .75f * progress2, ringRot, ring.ToOrigin(), ringScale, 0, 0);
+            SB.Draw(ring, realDrawPos, null, Color.LimeGreen * .75f * progress2, ringRot, ring.Size() / 2f, ringScale, 0, 0);
             ring = LostbeltModAssets.Particle_CrossGlow.Value;
-            SB.Draw(ring, realDrawPos, null, Color.DarkGreen * .5f * progress2, Projectile.rotation, ring.ToOrigin(), ringScale * 2f, 0, 0);
-            SB.Draw(ring, realDrawPos, null, Color.White * .5f * progress2, Projectile.rotation, ring.ToOrigin(), ringScale * 1.8f, 0, 0);
+            SB.Draw(ring, realDrawPos, null, Color.DarkGreen * .5f * progress2, Projectile.rotation, ring.Size() / 2f, ringScale * 2f, 0, 0);
+            SB.Draw(ring, realDrawPos, null, Color.White * .5f * progress2, Projectile.rotation, ring.Size() / 2f, ringScale * 1.8f, 0, 0);
             SB.EndShaderArea();
             return false;
         }

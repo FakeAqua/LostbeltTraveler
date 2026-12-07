@@ -1,14 +1,10 @@
 ﻿using ContinentOfJourney.Items;
-using LostbeltTraveler.Globals.Configs;
 using LostbeltTraveler.Globals.Database.Enums;
 using LostbeltTraveler.Globals.Database.List;
 using LostbeltTraveler.Items.Materials;
 using LostbeltTraveler.Projs.Melee;
-using LostbeltTraveler.Rarity.RarityShiny;
-using System.Collections.Generic;
 using Terraria;
 using Terraria.ID;
-using Terraria.ModLoader;
 
 namespace LostbeltTraveler.Items.Weapons.Melee
 {

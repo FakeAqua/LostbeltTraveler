@@ -1,4 +1,5 @@
-﻿using LostbeltTraveler.Core.PixelatedRender;
+﻿using LostbeltTraveler.Core.ParticleECS;
+using LostbeltTraveler.Core.PixelatedRender;
 using LostbeltTraveler.Globals.Database.Enums;
 using LostbeltTraveler.Globals.Graphics.Particles;
 using System;
@@ -71,7 +72,7 @@ namespace LostbeltTraveler.Projs.Melee
             if (Main.rand.NextBool(6))
             {
                 Vector2 vel = Projectile.velocity.ToRandVelocity(ToRadians(30f), 2f, 6f);
-                new PetalNoCollision(Projectile.Center.ToRandCirclePosEdge(4f), vel, RandLerpColor(Color.LightPink, Color.Violet).ToAddColor(), 30, RandRotTwoPi, 1f, .1f, 0.8f, true).Spawn();
+                ECSParticle.LiliesPetal(Projectile.Center.ToRandCirclePosEdge(4f), vel, RandLerpColor(Color.LightPink, Color.Violet).ToAddColor(), 30, RandRotTwoPi, 1f, .1f, 0.8f, true, blendState: BlendState.Additive);
             }
         }
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
@@ -131,7 +132,6 @@ namespace LostbeltTraveler.Projs.Melee
                 new StarShape(spawnPos, Projectile.velocity.ToRandVelocity(ToRadians(15f), 3f), RandLerpColor(Color.Pink, Color.HotPink), 0.5f, 40).Spawn();
             }
             new CrossGlow(spawnPos + Projectile.SafeDir() * 5f, color, 20, 1, 0.05f).Spawn();
-            new BloomShockwave(spawnPos + Projectile.SafeDir() * 5f, color, 20, 1, 0.015f).Spawn();
             for (int i = 0; i < 18; i++)
             {
                 Vector2 dVel = Math.Sign(i - 18 / 2) * Main.rand.NextFloat(3f) * Projectile.SafeDir();
@@ -199,10 +199,10 @@ namespace LostbeltTraveler.Projs.Melee
                 Vector2 lerpPos = PosList[i] - Main.screenPosition;
                 if (shapeScale.X > 0.3f && shapeScale.Y > 0.5f)
                 {
-                    sb.Draw(starShape, lerpPos, null, drawColor, RotList[i] + PiOver2, starShape.ToOrigin(), shapeScale, 0, 0);
-                    sb.Draw(starShape, lerpPos - Projectile.SafeDir() * 10f, null, drawColor, RotList[i] + PiOver2, starShape.ToOrigin(), shapeScale, 0, 0);
-                    sb.Draw(starShape, lerpPos, null, Color.White.ToAddColor(50), RotList[i] + PiOver2, starShape.ToOrigin(), shapeScale * 0.25f, 0, 0);
-                    sb.Draw(starShape, lerpPos - Projectile.SafeDir() * 10f, null, Color.White.ToAddColor(50), RotList[i] + PiOver2, starShape.ToOrigin(), shapeScale * 0.25f, 0, 0);
+                    sb.Draw(starShape, lerpPos, null, drawColor, RotList[i] + PiOver2, starShape.Size() / 2f, shapeScale, 0, 0);
+                    sb.Draw(starShape, lerpPos - Projectile.SafeDir() * 10f, null, drawColor, RotList[i] + PiOver2, starShape.Size() / 2f, shapeScale, 0, 0);
+                    sb.Draw(starShape, lerpPos, null, Color.White.ToAddColor(50), RotList[i] + PiOver2, starShape.Size() / 2f, shapeScale * 0.25f, 0, 0);
+                    sb.Draw(starShape, lerpPos - Projectile.SafeDir() * 10f, null, Color.White.ToAddColor(50), RotList[i] + PiOver2, starShape.Size() / 2f, shapeScale * 0.25f, 0, 0);
                 }
             }
         }

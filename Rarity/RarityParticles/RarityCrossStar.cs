@@ -1,5 +1,4 @@
-﻿using LostbeltTraveler.Core.ParticleSystem;
-using LostbeltTraveler.Rarity.RarityDrawHandler;
+﻿using LostbeltTraveler.Rarity.RarityDrawHandler;
 using System;
 using Terraria;
 

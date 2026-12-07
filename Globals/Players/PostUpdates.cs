@@ -1,6 +1,7 @@
 ﻿using ContinentOfJourney;
 using LostbeltTraveler.Buffs.Debuffs;
 using LostbeltTraveler.Buffs.GoodBuffs;
+using LostbeltTraveler.Buffs.Status;
 using LostbeltTraveler.Core.NetCode;
 using LostbeltTraveler.Core.ParticleECS;
 using LostbeltTraveler.Core.ScreenEffect;
@@ -19,7 +20,6 @@ using LostbeltTraveler.Items.Weapons.Executor.ColdSteel;
 using LostbeltTraveler.Items.Weapons.Executor.Misc;
 using LostbeltTraveler.Items.Weapons.Melee;
 using LostbeltTraveler.Items.Weapons.Ranged;
-using LostbeltTraveler.Projs.Executor;
 using LostbeltTraveler.Projs.Executor.ColdSteel;
 using LostbeltTraveler.Projs.General;
 using LostbeltTraveler.Projs.Ranged;
@@ -73,6 +73,10 @@ namespace LostbeltTraveler.Globals.Players
         #region PostUpdateMiscEffects 辅助方法
         public void UpdateMiscBuff()
         {
+            if (heartoftheMountain && Player.HasBuff<HeartoftheMountainBuff>())
+            {
+                Player.statDefense += heartoftheMoutainDefenseCounts;
+            }
             if (providenceHolyWater)
             {
                 Player.manaFlower = true;
@@ -371,28 +375,6 @@ namespace LostbeltTraveler.Globals.Players
                 ((CrimsonScytheSkillProj)proj.ModProjectile).BeginTargetRotation = 0;
                 ((CrimsonScytheSkillProj)proj.ModProjectile).Flip = true;
             }
-
-            if (!CanWeaponSpecialAbility)
-                return;
-            CanWeaponSpecialAbility = false;
-            if (monkExecutor && !Player.HasProj<MonkStaffSkillProj>())
-            {
-                int[] list = [ProjectileID.MonkStaffT3, ProjectileID.MonkStaffT3_Alt, ProjectileID.MonkStaffT1];
-                Player.KillCertainProj(list);
-                //玩家拥有任何手持的棍子都会直接处死掉，不要试图打断玩家的治疗
-                if (Player.HeldItem.type == ItemID.MonkStaffT1)
-                {
-                    Projectile proj = Projectile.NewProjectileDirect(Player.GetSource_FromThis(), Player.Center, Vector2.Zero, ProjectileType<MonkStaffSkillProj>(), 0, 0, Player.whoAmI);
-                    //标记为1说明是瞌睡章鱼
-                    proj.ai[0] = 1;
-                }
-                if (Player.HeldItem.type == ItemID.MonkStaffT3)
-                {
-                    Projectile proj = Projectile.NewProjectileDirect(Player.GetSource_FromThis(), Player.Center, Vector2.Zero, ProjectileType<MonkStaffSkillProj>(), 0, 0, Player.whoAmI);
-                    //标记为1说明是瞌睡章鱼
-                    proj.ai[0] = 0;
-                }
-            }
         }
 
         #region 手持物品管理
@@ -605,7 +587,7 @@ namespace LostbeltTraveler.Globals.Players
             //是否允许处决，且是否已经进入mark状态，这个主要是为了考虑手动处决的情况
             if (CanExecutionStrike && !executorSwordMark)
                 executorSwordMark = true;
-            int casterMult = executorSwordMarkLevel switch
+            float casterMult = executorSwordMarkLevel switch
             {
                 1 => ExecutorsSwordMarkSmall.CasterExecutionProgressRegen,
                 2 => ExecutorsSwordMark.CasterExecutionProgressRegen,
@@ -625,10 +607,15 @@ namespace LostbeltTraveler.Globals.Players
                     _ => 0,
                 };
                 if (LostbeltList.ExecutorTypes.TryGetValue(heldType, out var weaponType) && weaponType == ExecutorWeaponType.Caster)
-                    addTime = LostbeltList.ExecuteRequests[heldType] / casterMult;
+                    addTime = casterMult;
+                if (LostbeltList.ExecuteRequests.TryGetValue(heldType, out float v))
+                {
+                    addTime = v * addTime;
+                }
                 //移除当前列表所有的处决进程
                 for (int i = 0; i < ExecutionListStored.Count; i++)
                     Player.RemoveExecutionProgress(i);
+
                 //在直接加上
                 Player.AddExecutionTimeDirectly(heldType, addTime);
                 //重置mark的标记状态

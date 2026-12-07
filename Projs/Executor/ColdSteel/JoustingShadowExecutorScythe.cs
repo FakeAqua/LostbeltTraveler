@@ -6,7 +6,7 @@ using Terraria.ID;
 
 namespace LostbeltTraveler.Projs.Executor.ColdSteel
 {
-    public class JoustingShadowExecutorScythe:LostbeltProjs,IPixelatedRenderer
+    public class JoustingShadowExecutorScythe : LostbeltProjs, IPixelatedRenderer
     {
         public override string Texture => GetVanillaAssetPath(VanillaAsset.Projectile, ProjectileID.DeathSickle);
         public override EnumDamageClass Category => EnumDamageClass.Executor;
@@ -36,7 +36,7 @@ namespace LostbeltTraveler.Projs.Executor.ColdSteel
         }
         public void RenderPixelated(SpriteBatch spriteBatch)
         {
-            
+
         }
         public override bool PreDraw(ref Color lightColor)
         {

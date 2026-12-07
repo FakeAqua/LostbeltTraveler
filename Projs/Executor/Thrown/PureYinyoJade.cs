@@ -189,9 +189,9 @@ namespace LostbeltTraveler.Projs.Executor.Thrown
             {
                 float rotArgs = TwoPi * (float)i / 8;
 
-                SB.Draw(shard, drawPos + rotArgs.ToRotationVector2() * 1.5f, null, edgeColor, rotation, shard.ToOrigin(), scale, 0, 0);
+                SB.Draw(shard, drawPos + rotArgs.ToRotationVector2() * 1.5f, null, edgeColor, rotation, shard.Size() / 2f, scale, 0, 0);
             }
-            SB.Draw(shard, drawPos, null, Color.White, rotation, shard.ToOrigin(), scale, 0, 0);
+            SB.Draw(shard, drawPos, null, Color.White, rotation, shard.Size() / 2f, scale, 0, 0);
             return false;
         }
     }

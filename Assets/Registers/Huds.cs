@@ -19,6 +19,7 @@ namespace LostbeltTraveler.Assets.Registers
         public static Asset<Texture2D> Hud_GlowNoEdgeAlt { get; set; }
         public static Asset<Texture2D> Hud_GlowEdge { get; set; }
         public static Asset<Texture2D> Hud_GlowEdgeAlt { get; set; }
+        public static Asset<Texture2D> Hud_CooldownFrame { get; set; }
 
         public void LoadHud()
         {
@@ -35,6 +36,7 @@ namespace LostbeltTraveler.Assets.Registers
             Hud_ExecutorCaster = Request<Texture2D>($"{Path_Huds}{nameof(Hud_ExecutorCaster)}");
             Hud_ExecutorColdSteel = Request<Texture2D>($"{Path_Huds}{nameof(Hud_ExecutorColdSteel)}");
             Hud_ExecutorThrown = Request<Texture2D>($"{Path_Huds}{nameof(Hud_ExecutorThrown)}");
+            Hud_CooldownFrame = Request<Texture2D>($"{Path_Huds}{nameof(Hud_CooldownFrame)}");
         }
         public static void UnloadHud()
         {
@@ -52,6 +54,7 @@ namespace LostbeltTraveler.Assets.Registers
             Hud_ExecutorMisc = null;
             Hud_ExecutorFirearm = null;
             Hud_ExecutorThrown = null;
+            Hud_CooldownFrame = null;
         }
     }
 }

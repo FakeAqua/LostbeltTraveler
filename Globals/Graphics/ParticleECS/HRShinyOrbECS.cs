@@ -19,9 +19,9 @@ namespace LostbeltTraveler.Globals.Graphics.ParticleECS
             //中心辉光大小
             float glowMultValue = data.aifloat0;
             Texture2D orb = LostbeltModAssets.Particle_HRShinyOrb.Value;
-            Main.spriteBatch.Draw(orb, data.Position - Main.screenPosition, null, data.DrawColor * data.Opacity, 0, orb.ToOrigin(), data.Scale, 0, 0);
+            Main.spriteBatch.Draw(orb, data.Position - Main.screenPosition, null, data.DrawColor * data.Opacity, 0, orb.Size() / 2f, data.Scale, 0, 0);
             if (glowMultValue > 0)
-                Main.spriteBatch.Draw(orb, data.Position - Main.screenPosition, null, Color.White * data.Opacity, 0, orb.ToOrigin(), data.Scale * glowMultValue, 0, 0);
+                Main.spriteBatch.Draw(orb, data.Position - Main.screenPosition, null, Color.White * data.Opacity, 0, orb.Size() / 2f, data.Scale * glowMultValue, 0, 0);
         }
     }
 }

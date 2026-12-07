@@ -146,7 +146,7 @@ namespace LostbeltTraveler.Projs.Executor.Thrown
         public void QuickDraw(SpriteBatch sb, Texture2D tex, Color color, Vector2 shape, float scaleMul, float posOffset = 0f, float rotFixer = 0f)
         {
             Vector2 projPos = Projectile.Center - Main.screenPosition;
-            sb.Draw(tex, projPos - Projectile.SafeDir() * posOffset, null, color, Projectile.rotation + rotFixer, tex.ToOrigin(), Projectile.scale * shape * scaleMul, 0, 0);
+            sb.Draw(tex, projPos - Projectile.SafeDir() * posOffset, null, color, Projectile.rotation + rotFixer, tex.Size() / 2f, Projectile.scale * shape * scaleMul, 0, 0);
         }
         public void DrawTrails(Asset<Texture2D> useTex, Color drawColor, float multipleSize = 1f, float alphaValue = 1f, float offsetHeight = 1f)
         {

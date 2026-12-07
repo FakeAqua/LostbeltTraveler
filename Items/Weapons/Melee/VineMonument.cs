@@ -11,6 +11,7 @@ namespace LostbeltTraveler.Items.Weapons.Melee
     public class VineMonument : LostbeltWeapon
     {
         public override EnumDamageClass Category => EnumDamageClass.Melee;
+        public bool Reverse = false;
         public override void ExSD()
         {
             Item.SetUpNoUseGraphicItem(true);
@@ -32,6 +33,7 @@ namespace LostbeltTraveler.Items.Weapons.Melee
             Projectile proj = Projectile.NewProjectileDirect(source, position, velocity, type, damage, knockback, player.whoAmI);
             ((VineMonumentHeldProj)proj.ModProjectile).TargetRotation = dir.ToRotation();
             ((VineMonumentHeldProj)proj.ModProjectile).Flip = Main.rand.NextBool();
+            Reverse = !Reverse;
             return false;
         }
         public override void AddRecipes()

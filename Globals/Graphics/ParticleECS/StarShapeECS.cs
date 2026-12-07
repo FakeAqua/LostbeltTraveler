@@ -24,9 +24,9 @@ namespace LostbeltTraveler.Globals.Graphics.ParticleECS
             bool drawGlow = data.aifloat0 > 0;
             Vector2 scale = new Vector2(.5f, 1.6f) * data.Scale;
             Texture2D tex = LostbeltModAssets.Particle_SharpTear;
-            Main.spriteBatch.Draw(tex, data.Position - Main.screenPosition, null, data.DrawColor * data.Opacity, data.Rotation + PiOver2, tex.ToOrigin(), scale, 0, 0);
+            Main.spriteBatch.Draw(tex, data.Position - Main.screenPosition, null, data.DrawColor * data.Opacity, data.Rotation + PiOver2, tex.Size() / 2f, scale, 0, 0);
             if (drawGlow)
-                Main.spriteBatch.Draw(tex, data.Position - Main.screenPosition, null, Color.White * data.Opacity, data.Rotation + PiOver2, tex.ToOrigin(), scale * data.aifloat0, 0, 0);
+                Main.spriteBatch.Draw(tex, data.Position - Main.screenPosition, null, Color.White * data.Opacity, data.Rotation + PiOver2, tex.Size() / 2f, scale * data.aifloat0, 0, 0);
         }
     }
 }

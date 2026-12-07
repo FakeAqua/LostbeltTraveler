@@ -19,10 +19,6 @@ namespace LostbeltTraveler.Items.Accessories
     public class LightofHorizon : LostbeltItemClass
     {
         public override string AssetPath => AssetHandler.Equips;
-        public override bool AllowPrefix(int pre)
-        {
-            return false;
-        }
         public override void SetStaticDefaults()
         {
             LostbeltList.ShinyRarityItemDictionary.Add(Type, ShinyRarityType.StardustFancy);
@@ -38,6 +34,7 @@ namespace LostbeltTraveler.Items.Accessories
             Item.accessory = true;
             Item.expert = true;
             Item.SetUpRarityPrice(ItemRarityID.Red);
+            Item.Lostbelt().drawBuffIcon = true;
         }
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
@@ -54,21 +51,11 @@ namespace LostbeltTraveler.Items.Accessories
             player.Lostbelt().infiniteBreath = true;
             //无限飞行时间
             player.Lostbelt().infiniteFlightTime = true;
-            player.Lostbelt().LightofHorizon = true;
             //泰拉闪耀靴的各种效果
             player.Lostbelt().terraSparkBoostImmnue = true;
             player.GrazeBadge().deceleration = 4f;
             //下方继承视界的效果
-            player.desertBoots = true;
-            player.accRunSpeed = 12f;
-            player.moveSpeed += 0.2f;
-            player.autoJump = true;
-            player.jumpSpeedBoost += 1.6f;
             player.noFallDmg = true;
-            player.flowerBoots = true;
-            player.fairyBoots = true;
-            player.ignoreWater = true;
-            player.accFlipper = true;
             player.buffImmune[BuffType<VulnerableBuff>()] = true;
 
             if (player.whoAmI == Main.myPlayer)
@@ -120,8 +107,6 @@ namespace LostbeltTraveler.Items.Accessories
             CreateRecipe().
                 AddIngredient<SkyofHorizon>().
                 AddIngredient<Altitude>().
-                AddIngredient<Horizon>().
-                AddIngredient(ItemID.ArcticDivingGear).
                 AddIngredient<EssenceofDeath>(15).
                 AddIngredient<CrownofSilveryLight>(15).
                 AddTile(FinalAnvilTile).

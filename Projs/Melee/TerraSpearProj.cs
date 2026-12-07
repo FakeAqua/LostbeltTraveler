@@ -338,10 +338,10 @@ namespace LostbeltTraveler.Projs.Melee
                 Vector2 lerpPos = PosList[i] - Main.screenPosition - Projectile.SafeDir() * 20f;
                 if (shapeScale.X > 0.3f && shapeScale.Y > 0.5f)
                 {
-                    SB.Draw(starShape, lerpPos, null, drawColor, RotList[i] + PiOver2, starShape.ToOrigin(), shapeScale, 0, 0);
-                    SB.Draw(starShape, lerpPos, null, Color.White.ToAddColor(50), RotList[i] + PiOver2, starShape.ToOrigin(), shapeScale * 0.35f, 0, 0);
-                    SB.Draw(starShape, lerpPos - Projectile.SafeDir() * 10f, null, drawColor, RotList[i] + PiOver2, starShape.ToOrigin(), shapeScale, 0, 0);
-                    SB.Draw(starShape, lerpPos - Projectile.SafeDir() * 10f, null, Color.White.ToAddColor(50), RotList[i] + PiOver2, starShape.ToOrigin(), shapeScale * 0.35f, 0, 0);
+                    SB.Draw(starShape, lerpPos, null, drawColor, RotList[i] + PiOver2, starShape.Size() / 2f, shapeScale, 0, 0);
+                    SB.Draw(starShape, lerpPos, null, Color.White.ToAddColor(50), RotList[i] + PiOver2, starShape.Size() / 2f, shapeScale * 0.35f, 0, 0);
+                    SB.Draw(starShape, lerpPos - Projectile.SafeDir() * 10f, null, drawColor, RotList[i] + PiOver2, starShape.Size() / 2f, shapeScale, 0, 0);
+                    SB.Draw(starShape, lerpPos - Projectile.SafeDir() * 10f, null, Color.White.ToAddColor(50), RotList[i] + PiOver2, starShape.Size() / 2f, shapeScale * 0.35f, 0, 0);
                 }
             }
         }

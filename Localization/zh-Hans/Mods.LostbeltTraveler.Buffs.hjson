@@ -321,3 +321,22 @@ LouhiBuff: {
 	DisplayName: 提灯鸟
 	Description: 真想变成萨卡班甲鱼……
 }
+
+HeartoftheMountainBuff: {
+	DisplayName: 大山的祝福
+	Description:
+		'''
+		根据使用的魔力药水减少魔力消耗量
+		当前减少0点
+		'''
+}
+
+TechMinionBuff: {
+	// DisplayName: Tech Minion Buff
+	// Description: Mods.LostbeltTraveler.Buffs.TechMinionBuff.Description
+}
+
+TheFinalDawnBuff: {
+	DisplayName: 喷发
+	Description: 你感到你的身体如同火焰般沸腾
+}

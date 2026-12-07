@@ -10,7 +10,7 @@ namespace LostbeltTraveler.Items.Armor.ExecutorVanillaHead
     [AutoloadEquip(EquipType.Head)]
     public class PalladiumHeadExecutor : LostbeltArmor
     {
-        
+
         public float Damage = 0.10f;
         public int LifeRegen = 4;
         public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(Damage.ToPercent(), LifeRegen.ToLifeRegenFormat());

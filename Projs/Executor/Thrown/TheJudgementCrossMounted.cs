@@ -176,8 +176,8 @@ namespace LostbeltTraveler.Projs.Executor.Thrown
             //最后我们实际绘制他。
             sb.Draw(tex, Projectile.Center - Main.screenPosition, null, Color.Gold, Projectile.rotation, ori, dynamicBackgroundScale, SpriteEffects.None, 0.1f);
             sb.Draw(tex, Projectile.Center - Main.screenPosition, null, Color.White, Projectile.rotation, ori, dynamicBloomScale, SpriteEffects.None, 0.1f);
-            sb.Draw(ring, Projectile.Center - Main.screenPosition, null, Color.Gold, Projectile.rotation, ring.ToOrigin(), ringScale, 0, 0);
-            sb.Draw(ring, Projectile.Center - Main.screenPosition, null, Color.White, Projectile.rotation, ring.ToOrigin(), ringScale, 0, 0);
+            sb.Draw(ring, Projectile.Center - Main.screenPosition, null, Color.Gold, Projectile.rotation, ring.Size() / 2f, ringScale, 0, 0);
+            sb.Draw(ring, Projectile.Center - Main.screenPosition, null, Color.White, Projectile.rotation, ring.Size() / 2f, ringScale, 0, 0);
             LostbeltMethods.EndShaderAreaPixel();
         }
 

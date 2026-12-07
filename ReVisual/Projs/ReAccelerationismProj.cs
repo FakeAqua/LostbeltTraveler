@@ -44,7 +44,7 @@ namespace LostbeltTraveler.ReVisual.Projs
         public override void PreDrawRevisual(Projectile proj, ref Color lightColor)
         {
             Texture2D tex = Request<Texture2D>(GetInstance<AcceleratingArrow>().Texture).Value;
-            SB.Draw(tex, proj.Center - Main.screenPosition, null, Color.White * proj.Opacity, proj.rotation, tex.ToOrigin(), proj.scale, 0, 0);
+            SB.Draw(tex, proj.Center - Main.screenPosition, null, Color.White * proj.Opacity, proj.rotation, tex.Size() / 2f, proj.scale, 0, 0);
             if (PosList2.Count < 1 && RotList2.Count < 1)
                 return;
             DrawGlow(proj, proj.Center - Main.screenPosition);

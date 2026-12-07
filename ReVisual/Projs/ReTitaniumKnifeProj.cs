@@ -75,8 +75,8 @@ namespace LostbeltTraveler.ReVisual.Projs
                 Color drawColor = (Color.Lerp(Color.DarkGray, Color.Silver, rads).ToAddColor(100)) * 0.4f * proj.Opacity * (1 - rads);
                 if (RotList.Count > 0)
                 {
-                    SB.Draw(starShape, PosList2[i] - proj.SafeDir() * 10f - Main.screenPosition, null, drawColor, RotList2[i] + PiOver2, starShape.ToOrigin(), scale * 1f, 0, 0);
-                    SB.Draw(starShape, PosList2[i] - Main.screenPosition, null, drawColor, RotList2[i] + PiOver2, starShape.ToOrigin(), scale, 0, 0);
+                    SB.Draw(starShape, PosList2[i] - proj.SafeDir() * 10f - Main.screenPosition, null, drawColor, RotList2[i] + PiOver2, starShape.Size() / 2f, scale * 1f, 0, 0);
+                    SB.Draw(starShape, PosList2[i] - Main.screenPosition, null, drawColor, RotList2[i] + PiOver2, starShape.Size() / 2f, scale, 0, 0);
                 }
                 scale *= new Vector2(0.97f, 0.99f);
             }
@@ -87,13 +87,13 @@ namespace LostbeltTraveler.ReVisual.Projs
                 float rads = 1f - i / (float)PosList2.Count;
                 float colorRads = 0.9f * proj.Opacity * (1 - rads);
                 Color drawColor2 = Color.Lerp(Color.DarkGray, Color.White, rads).ToAddColor(150) * colorRads;
-                SB.Draw(tex, PosList2[i] - Main.screenPosition, null, drawColor2, RotList2[i] + PiOver4, tex.ToOrigin(), proj.scale * (1f - rads) * 0.99f, 0, 0);
+                SB.Draw(tex, PosList2[i] - Main.screenPosition, null, drawColor2, RotList2[i] + PiOver4, tex.Size() / 2f, proj.scale * (1f - rads) * 0.99f, 0, 0);
             }
             float speedRot = proj.velocity.ToRotation();
             Color silverColor = Color.Lerp(Color.White, Color.Silver, Clamp(Timer / 40f, 0f, 1f));
             for (int i = 0; i < 8; i++)
-                SB.Draw(tex, drawPos + ToRadians(60f * i).ToRotationVector2() * 2f, null, Color.DarkGray.ToAddColor(0), speedRot + PiOver4, tex.ToOrigin(), proj.scale, 0, 0);
-            SB.Draw(tex, drawPos, null, silverColor.ToAddColor(200), speedRot + PiOver4, tex.ToOrigin(), proj.scale, 0, 0);
+                SB.Draw(tex, drawPos + ToRadians(60f * i).ToRotationVector2() * 2f, null, Color.DarkGray.ToAddColor(0), speedRot + PiOver4, tex.Size() / 2f, proj.scale, 0, 0);
+            SB.Draw(tex, drawPos, null, silverColor.ToAddColor(200), speedRot + PiOver4, tex.Size() / 2f, proj.scale, 0, 0);
         }
     }
 }

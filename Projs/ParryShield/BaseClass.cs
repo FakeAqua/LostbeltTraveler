@@ -67,6 +67,7 @@ namespace LostbeltTraveler.Projs.ParryShield
         /// <br>Y：结束角度相对于格挡生成时鼠标角度的偏移量。</br>
         /// </summary>
         protected virtual Vector2 ParryAngleRange => new Vector2(-185f, 185f);
+        protected virtual Vector2 ParryBuffAndTime => new Vector2(-1);
         public Vector2 _parryRange => new Vector2(ParryRange * ApplyParryShieldHorizonalRangeScale(), 0).RotatedBy(Projectile.rotation);
         private int AttackSpeed => AnimationTime * Projectile.MaxUpdates;
         public List<Vector2> OldParryShieldPos = new List<Vector2>();
@@ -226,10 +227,13 @@ namespace LostbeltTraveler.Projs.ParryShield
                 target.PunchTarget(dir, ParryPower);
                 target.AddParry(Owner, GetSeconds(3));
                 new ParryParticle(target.Center, 1, 40).Spawn();
+                if (ParryBuffAndTime != -Vector2.One && target.Lostbelt().ParryProgress >= 1 && !Owner.HasBuff((int)ParryBuffAndTime.X))
+                {
+                    Owner.AddBuff((int)ParryBuffAndTime.X, (int)ParryBuffAndTime.Y);
+                }
                 ScreenShakeSystem.AddScreenShakes(target.Center, 30, 30, RandRotTwoPi, RandRotTwoPi);
                 ScarletSound(LostbeltSoundAssets.Tlipoca_StoneBonk, target.Center, pitch: .24f, pitchVariance: .1f, variantType: 2);
                 PostOnHitNPC(target, hit, damageDone, finalDir.ToSafeNormalize());
-
             }
         }
         protected virtual void PostOnHitNPC(NPC target, NPC.HitInfo hit, int damageDone, Vector2 parryDirection)
@@ -238,7 +242,6 @@ namespace LostbeltTraveler.Projs.ParryShield
         }
         public override bool PreDraw(ref Color lightColor)
         {
-
             return false;
         }
     }

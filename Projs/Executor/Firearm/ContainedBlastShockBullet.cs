@@ -119,7 +119,7 @@ namespace LostbeltTraveler.Projs.Executor.Firearm
                 float rot = Projectile.oldRot[i];
                 Color color = Color.Lerp(Color.White, Color.WhiteSmoke, ratios).ToAddColor() * 0.50f * Clamp(Projectile.velocity.Length(), 0f, 1f) * Projectile.Opacity;
                 Vector2 scale = new Vector2(0.55f, 1f);
-                SB.Draw(sharpTear, pos, null, color * .75f, rot + PiOver2, sharpTear.ToOrigin(), Projectile.scale * scale, 0, 0);
+                SB.Draw(sharpTear, pos, null, color * .75f, rot + PiOver2, sharpTear.Size() / 2f, Projectile.scale * scale, 0, 0);
             }
             for (int i = length - 1; i >= 0; i--)
             {
@@ -128,15 +128,15 @@ namespace LostbeltTraveler.Projs.Executor.Firearm
                 Vector2 pos = lerpPos + Projectile.PosToCenter();
                 float rot = Projectile.oldRot[i];
                 Color color = Color.Lerp(Color.White, Color.Transparent, ratios).ToAddColor() * 0.964f * Projectile.Opacity;
-                SB.Draw(tex, pos, null, color, rot + rotFixer, tex.ToOrigin(), Projectile.scale, 0, 0);
+                SB.Draw(tex, pos, null, color, rot + rotFixer, tex.Size() / 2f, Projectile.scale, 0, 0);
             }
             Vector2 projPos = Projectile.Center - Main.screenPosition;
             Vector2 projScale = Projectile.scale * new Vector2(0.75f, 1.2f);
             for (int i = 0; i < 16; i++)
             {
-                SB.Draw(tex, projPos + (TwoPi / 16f * i).ToRotationVector2() * 1.5f, null, Color.White.ToAddColor(50) * 0.5f * Projectile.Opacity, Projectile.rotation + rotFixer, tex.ToOrigin(), projScale, 0, 0);
+                SB.Draw(tex, projPos + (TwoPi / 16f * i).ToRotationVector2() * 1.5f, null, Color.White.ToAddColor(50) * 0.5f * Projectile.Opacity, Projectile.rotation + rotFixer, tex.Size() / 2f, projScale, 0, 0);
             }
-            SB.Draw(tex, projPos, null, Color.White.ToAddColor(180) * Projectile.Opacity, Projectile.rotation + rotFixer, tex.ToOrigin(), projScale, 0, 0);
+            SB.Draw(tex, projPos, null, Color.White.ToAddColor(180) * Projectile.Opacity, Projectile.rotation + rotFixer, tex.Size() / 2f, projScale, 0, 0);
             return false;
         }
     }

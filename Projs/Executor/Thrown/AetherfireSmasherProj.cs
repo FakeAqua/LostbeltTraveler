@@ -381,9 +381,9 @@ namespace LostbeltTraveler.Projs.Executor.Thrown
             Texture2D orbs = LostbeltModAssets.Particle_HRShinyOrbSmall.Value;
             float opValue = Projectile.Opacity * OpacityGlow;
             float scaleValue = Projectile.scale * ScaleGlow;
-            SB.Draw(ring, pos, null, Color.Purple * opValue, 0, ring.ToOrigin(), scaleValue * 0.45f, 0, 0);
-            SB.Draw(orbs, pos, null, Color.DarkViolet * opValue, 0, orbs.ToOrigin(), scaleValue * 0.45f, 0, 0);
-            SB.Draw(kiraStar, pos, null, Color.Violet * opValue, 0, kiraStar.ToOrigin(), scaleValue * 0.15f, 0, 0);
+            SB.Draw(ring, pos, null, Color.Purple * opValue, 0, ring.Size() / 2f, scaleValue * 0.45f, 0, 0);
+            SB.Draw(orbs, pos, null, Color.DarkViolet * opValue, 0, orbs.Size() / 2f, scaleValue * 0.45f, 0, 0);
+            SB.Draw(kiraStar, pos, null, Color.Violet * opValue, 0, kiraStar.Size() / 2f, scaleValue * 0.15f, 0, 0);
             SB.EndShaderArea();
 
             return false;

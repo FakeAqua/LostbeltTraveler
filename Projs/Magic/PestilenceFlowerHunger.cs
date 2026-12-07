@@ -113,7 +113,7 @@ namespace LostbeltTraveler.Projs.Magic
 
             if (Main.rand.NextBool(22))
             {
-                new PetalNoCollision(Projectile.Center.ToRandCirclePosEdge(6), Projectile.velocity / 8f, RandLerpColor(Color.LimeGreen, Color.LightGreen), 45, RandRotTwoPi, 1, 0.10f, 0.4f, true).Spawn();
+                ECSParticle.LiliesPetal(Projectile.Center.ToRandCirclePos(6), Projectile.velocity / 8f, RandLerpColor(Color.LimeGreen, Color.LightGreen), 45, RandRotTwoPi, 1, 0.10f, 0.4f, true, blendState: BlendState.Additive);
             }
         }
         public override bool OnTileCollide(Vector2 oldVelocity)

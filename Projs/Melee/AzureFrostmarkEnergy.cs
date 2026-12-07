@@ -82,7 +82,7 @@ namespace LostbeltTraveler.Projs.Melee
         {
             Texture2D projTex = LostbeltModAssets.Particle_ShinyOrbHard.Value;
             Vector2 projPos = Projectile.Center - Main.screenPosition;
-            Vector2 ori = projTex.ToOrigin();
+            Vector2 ori = projTex.Size() / 2f;
             //绘制残影
             float oriScale = 0.64f;
             float scale = 1f;

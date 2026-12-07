@@ -32,7 +32,7 @@ namespace LostbeltTraveler.Globals.Graphics.Particles
         public override void Draw(SpriteBatch spriteBatch)
         {
             Asset<Texture2D> texture = LostbeltModAssets.Texture_SnowCloud.Texture;
-            spriteBatch.Draw(texture.Value, Position - Main.screenPosition, null, DrawColor * Opacity, Rotation, texture.Value.ToOrigin(), Scale, 0, 0f);
+            spriteBatch.Draw(texture.Value, Position - Main.screenPosition, null, DrawColor * Opacity, Rotation, texture.Value.Size() / 2f, Scale, 0, 0f);
         }
     }
 }

@@ -567,7 +567,7 @@ namespace LostbeltTraveler.Projs.Executor.Thrown
             if (!Helper.IsDone[0])
                 return false;
             Texture2D tex = Projectile.GetTexture();
-            Vector2 ori = tex.ToOrigin();
+            Vector2 ori = tex.Size() / 2f;
             float rotFixer = Projectile.spriteDirection > 0 ? PiOver4 : -PiOver4 + Pi;
             SpriteEffects se = Projectile.spriteDirection > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
             Vector2 posBase = Projectile.Center - Main.screenPosition;
@@ -589,9 +589,9 @@ namespace LostbeltTraveler.Projs.Executor.Thrown
                 float eased = EaseOutBack(progress2);
                 Vector2 dir = Projectile.rotation.ToRotationVector2() * 30f;
                 Vector2 glowPos = posBase + dir;
-                SB.Draw(glow, glowPos, null, Color.DarkRed * eased, 0, glow.ToOrigin(), scale, se, 0);
-                SB.Draw(glow, glowPos, null, Color.Red * eased, 0, glow.ToOrigin(), scale * .95f, se, 0);
-                SB.Draw(glow, glowPos, null, Color.White * eased, 0, glow.ToOrigin(), scale * .90f, se, 0);
+                SB.Draw(glow, glowPos, null, Color.DarkRed * eased, 0, glow.Size() / 2f, scale, se, 0);
+                SB.Draw(glow, glowPos, null, Color.Red * eased, 0, glow.Size() / 2f, scale * .95f, se, 0);
+                SB.Draw(glow, glowPos, null, Color.White * eased, 0, glow.Size() / 2f, scale * .90f, se, 0);
                 SB.EndShaderArea();
             }
         }

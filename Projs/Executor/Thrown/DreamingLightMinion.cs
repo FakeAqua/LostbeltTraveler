@@ -258,8 +258,8 @@ namespace LostbeltTraveler.Projs.Executor.Thrown
         {
             Texture2D tex = Projectile.GetTexture();
             for (int i = 0; i < 8; i++)
-                SB.Draw(tex, Projectile.Center - Main.screenPosition + ToRadians(60 * i).ToRotationVector2() * 2f, null, Color.DarkViolet.ToAddColor(), Projectile.rotation + PiOver4, tex.ToOrigin(), Projectile.scale * 1.2f, 0, 0);
-            SB.Draw(tex, Projectile.Center - Main.screenPosition, null, Color.Lerp(Color.White, Color.Black, Helper.GetAniProgress(1)), Projectile.rotation + PiOver4, tex.ToOrigin(), Projectile.scale * 1.2f, 0, 0);
+                SB.Draw(tex, Projectile.Center - Main.screenPosition + ToRadians(60 * i).ToRotationVector2() * 2f, null, Color.DarkViolet.ToAddColor(), Projectile.rotation + PiOver4, tex.Size() / 2f, Projectile.scale * 1.2f, 0, 0);
+            SB.Draw(tex, Projectile.Center - Main.screenPosition, null, Color.Lerp(Color.White, Color.Black, Helper.GetAniProgress(1)), Projectile.rotation + PiOver4, tex.Size() / 2f, Projectile.scale * 1.2f, 0, 0);
             return false;
         }
     }

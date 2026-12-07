@@ -1,6 +1,5 @@
 ﻿using LostbeltTraveler.Buffs.Pets;
 using LostbeltTraveler.Globals.Classes;
-using Newtonsoft.Json.Serialization;
 using Terraria;
 using Terraria.ID;
 

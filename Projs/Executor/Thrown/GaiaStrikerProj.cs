@@ -219,7 +219,7 @@ namespace LostbeltTraveler.Projs.Executor.Thrown
         {
             //一堆基础数据，巴拉巴拉。
             Texture2D tex = Projectile.GetTexture();
-            Vector2 ori = tex.ToOrigin();
+            Vector2 ori = tex.Size() / 2f;
             int length = Projectile.oldPos.Length;
             float rotFixer = Projectile.velocity.X > 0 ? PiOver4 : -PiOver4 + Pi;
             SpriteEffects se = Projectile.velocity.X > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;

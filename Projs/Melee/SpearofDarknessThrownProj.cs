@@ -1,4 +1,5 @@
-﻿using LostbeltTraveler.Globals.Graphics.Particles;
+﻿using ContinentOfJourney.Projectiles;
+using LostbeltTraveler.Globals.Graphics.Particles;
 using LostbeltTraveler.Items.Weapons.Melee;
 using Terraria;
 using Terraria.GameContent;
@@ -8,7 +9,7 @@ namespace LostbeltTraveler.Projs.Melee
 {
     public class SpearofDarknessThrownProj : ThrownSpearProjClass
     {
-        public override string Texture => ProjPath + GetType().Name;
+        public override string Texture => GetInstance<ShadowSpear>().Texture;
         public int TargetIndex = -1;
         private enum Styles
         {

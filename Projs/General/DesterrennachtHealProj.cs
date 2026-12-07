@@ -83,7 +83,7 @@ namespace LostbeltTraveler.Projs.General
                 sb.Draw(star, drawPos, null, drawColor, Projectile.rotation + PiOver2, star.Size() / 2, starScale, SpriteEffects.None, 0);
                 sb.Draw(star, drawPos, null, Color.White * colorAlpha, Projectile.rotation, star.Size() / 2, new Vector2(starScale.X, starScale.Y / 3f) * 0.5f, SpriteEffects.None, 0);
                 sb.Draw(star, drawPos, null, Color.White * colorAlpha, Projectile.rotation + PiOver2, star.Size() / 2, starScale * 0.5f, SpriteEffects.None, 0);
-                sb.Draw(LostbeltModAssets.Texture_BloomShockwave.Value, drawPos, null, drawColor * colorAlpha, 0, LostbeltModAssets.Texture_BloomShockwave.Value.ToOrigin(), 0.05f, 0, 0);
+                sb.Draw(LostbeltModAssets.Texture_BloomShockwave.Value, drawPos, null, drawColor * colorAlpha, 0, LostbeltModAssets.Texture_BloomShockwave.Value.Size() / 2f, 0.05f, 0, 0);
             }
         }
         public void DrawTrails(Asset<Texture2D> useTex, Color drawColor, float multipleSize = 1f, float alphaValue = 1f, float offsetHeight = 1f)

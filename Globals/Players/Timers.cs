@@ -129,9 +129,21 @@ namespace LostbeltTraveler.Globals.Players
                 if (Player.miscCounter % 10 == 0 && crimsonCharmReduceTime > 0)
                     crimsonCharmReduceTime--;
             }
-            if (!heartoftheCrystal || !Player.HasBuff<HeartoftheCrystalBuff>())
+            if (!heartoftheCrystal)
             {
                 heartoftheCrystalManaCounts = 0;
+                heartoftheMoutainDefenseCounts = 0;
+            }
+            else
+            {
+                bool reset = (!heartoftheMountain && !Player.HasBuff<HeartoftheCrystalBuff>()) || (heartoftheMountain && (!Player.HasBuff<HeartoftheMountainBuff>()));
+                if (reset)
+                {
+                    heartoftheCrystalManaCounts = 0;
+                    heartoftheMoutainDefenseCounts = 0;
+
+                }
+
             }
             if (!Player.HasInnerCooldown(InnerCooldownType.ContainedBlastBuff))
                 containedBlastBoomCount = 0;

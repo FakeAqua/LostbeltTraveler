@@ -176,12 +176,12 @@ namespace LostbeltTraveler.Projs.Executor.Thrown
             SpriteEffects se = Projectile.spriteDirection < 0 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
             float rotSe = Projectile.spriteDirection < 0 ? PiOver2 : 0;
             for (int i = 0; i < 8; i++)
-                SB.Draw(tex, Projectile.Center + ToRadians(60f * i).ToRotationVector2() * 2f, null, Color.RoyalBlue.ToAddColor(), Projectile.rotation + PiOver4 + rotSe, tex.ToOrigin(), Projectile.scale, se, 0);
+                SB.Draw(tex, Projectile.Center + ToRadians(60f * i).ToRotationVector2() * 2f, null, Color.RoyalBlue.ToAddColor(), Projectile.rotation + PiOver4 + rotSe, tex.Size() / 2f, Projectile.scale, se, 0);
             for (int i = Projectile.oldPos.Length - 1; i >= 0; i--)
             {
                 float ratios = (float)i / (Projectile.oldPos.Length - 1);
                 Color lerpColor = Color.Lerp(Color.White, Color.Blue, ratios);
-                SB.Draw(tex, Projectile.oldPos[i] + Projectile.PosToCenter(), null, lerpColor * (1 - ratios), Projectile.oldRot[i] + PiOver4 + rotSe, tex.ToOrigin(), Projectile.scale, se, 0);
+                SB.Draw(tex, Projectile.oldPos[i] + Projectile.PosToCenter(), null, lerpColor * (1 - ratios), Projectile.oldRot[i] + PiOver4 + rotSe, tex.Size() / 2f, Projectile.scale, se, 0);
             }
 
             return false;

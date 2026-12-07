@@ -48,8 +48,8 @@ namespace LostbeltTraveler.Projs.Melee
         public void DrawAmethystYoyo()
         {
             Projectile.GetProjDrawData(out Texture2D projTex, out Vector2 drawPos, out Vector2 _);
-                        Rectangle frame = projTex.Frame(8, 1, 0, 0);
-           Vector2 ori = frame.Size() / 2f;
+            Rectangle frame = projTex.Frame(8, 1, 0, 0);
+            Vector2 ori = frame.Size() / 2f;
 
             int length = Projectile.oldPos.Length;
             for (int i = length - 1; i >= 0; i--)
@@ -65,8 +65,8 @@ namespace LostbeltTraveler.Projs.Melee
                 Color c = Color.Lerp(Color.White, Color.Lerp(Color.DarkViolet, Color.Purple, .63f), EaseInOutQuad(progress));
                 float opac = Lerp(1f, .59f, EaseInOutExpo(progress));
                 Color pixelColor = Color.Lerp(Color.White, Color.Lerp(Color.Violet, Color.Purple, .63f), EaseInOutQuad(progress));
-                SB.Draw(projTex, oldPos + Main.rand.NextVector2Circular(5, 5), frame, pixelColor.ToAddColor(50) * opac * 0.815f, oldRot, ori, scale * .95f, 0,0);
-                SB.Draw(projTex, oldPos, frame,c.ToAddColor(0) * opac * .315f, oldRot, ori, scale * .98f, 0,0);
+                SB.Draw(projTex, oldPos + Main.rand.NextVector2Circular(5, 5), frame, pixelColor.ToAddColor(50) * opac * 0.815f, oldRot, ori, scale * .95f, 0, 0);
+                SB.Draw(projTex, oldPos, frame, c.ToAddColor(0) * opac * .315f, oldRot, ori, scale * .98f, 0, 0);
             }
 
             for (int i = 0; i < 8; i++)

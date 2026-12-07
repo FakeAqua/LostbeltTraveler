@@ -87,7 +87,7 @@ namespace LostbeltTraveler.Globals.Classes
             PrevProgress1 = -1;
             Helper.MaxProgress[0] = (int)(AttackSpeed * .75f);
             Helper.MaxProgress[1] = (int)(AttackSpeed * .35f);
-            ScarletSound(LostbeltSoundAssets.Misc_KnifeExpired, Projectile.Center, .5f,1,-0.5f);
+            ScarletSound(LostbeltSoundAssets.Misc_KnifeExpired, Projectile.Center, .5f, 1, -0.5f);
         }
         public void HandleBookAttack()
         {

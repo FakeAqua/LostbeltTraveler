@@ -3,11 +3,6 @@ using LostbeltTraveler.Core.ScreenEffect;
 using LostbeltTraveler.Globals.Classes;
 using LostbeltTraveler.Globals.Database.Enums;
 using LostbeltTraveler.Globals.Graphics.Particles;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 
 namespace LostbeltTraveler.Projs.Executor.ColdSteel
@@ -18,7 +13,7 @@ namespace LostbeltTraveler.Projs.Executor.ColdSteel
         public override string Texture => LostbeltModAssets.InvisAsset.Path;
         public Vector2 BeginPos;
         public Vector2 BeginDashVelocity = Vector2.Zero;
-                public int BeginTime => Projectile.MaxUpdates * 70;
+        public int BeginTime => Projectile.MaxUpdates * 70;
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
@@ -45,13 +40,13 @@ namespace LostbeltTraveler.Projs.Executor.ColdSteel
 
                 Vector2 BeginPos = glowbalOffset + new Vector2(1, 0).RotatedBy(Projectile.rotation) * Main.rand.NextFloat() * 500f + Main.rand.NextVector2Circular(30, 30);
                 Vector2 FirVel = Projectile.rotation.ToRotationVector2() * 32 * Main.rand.NextFloat(0, 1f);
-                new TrailGlowBall(BeginPos, FirVel, Color.Violet* 0.5f, Main.rand.Next(45, 65), 0.2f, true).Spawn();
+                new TrailGlowBall(BeginPos, FirVel, Color.Violet * 0.5f, Main.rand.Next(45, 65), 0.2f, true).Spawn();
             }
             for (int i = 0; i < 30; i++)
             {
                 Vector2 BeginPos = glowbalOffset + new Vector2(1, 0).RotatedBy(Projectile.rotation) * Main.rand.NextFloat() * 500f + Main.rand.NextVector2Circular(30, 30);
                 Vector2 FirVel = Projectile.rotation.ToRotationVector2() * 38 * Main.rand.NextFloat(0, 1f);
-                new TrailGlowBall(BeginPos, FirVel, Color.DarkViolet* 0.5f, Main.rand.Next(45, 65), 0.2f, true).Spawn();
+                new TrailGlowBall(BeginPos, FirVel, Color.DarkViolet * 0.5f, Main.rand.Next(45, 65), 0.2f, true).Spawn();
             }
             for (int i = 0; i < 60; i++)
             {
@@ -115,8 +110,8 @@ namespace LostbeltTraveler.Projs.Executor.ColdSteel
             Texture2D texture = LostbeltModAssets.Texture_BloodStain.Value;
             Vector2 drawPosition = Projectile.Center - Main.screenPosition + Vector2.UnitX.RotatedBy(Projectile.rotation + ProjRotOffset) * -200;
             Vector2 orig = new Vector2(0, texture.Height / 2);
-            SB.Draw(texture, drawPosition, null, Color.DarkViolet* 0.84f * Projectile.Opacity, Projectile.rotation + ProjRotOffset, orig, new Vector2(3.5f,3.1f), SpriteEffects.FlipHorizontally, 0f);
-            SB.Draw(texture, drawPosition, null, Color.White* 0.755f * Projectile.Opacity, Projectile.rotation + ProjRotOffset, orig, new Vector2(3f, 1.54f), SpriteEffects.FlipHorizontally, 0f);
+            SB.Draw(texture, drawPosition, null, Color.DarkViolet * 0.84f * Projectile.Opacity, Projectile.rotation + ProjRotOffset, orig, new Vector2(3.5f, 3.1f), SpriteEffects.FlipHorizontally, 0f);
+            SB.Draw(texture, drawPosition, null, Color.White * 0.755f * Projectile.Opacity, Projectile.rotation + ProjRotOffset, orig, new Vector2(3f, 1.54f), SpriteEffects.FlipHorizontally, 0f);
             Vector2 drawPosition2 = Projectile.Center - Main.screenPosition + Vector2.UnitX.RotatedBy(Projectile.rotation + ProjRotOffset) * -100;
             Texture2D texture2 = LostbeltModAssets.Noise_Aura.Value;
             orig = new Vector2(0, texture2.Height / 2);

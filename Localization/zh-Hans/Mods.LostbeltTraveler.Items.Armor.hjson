@@ -39,40 +39,6 @@ RedDragonKnightLegs: {
 	Tooltip: 增加{0}移动速度
 }
 
-RuneWizardExecutor: {
-	HelmetTooltip: 增加12%代行者暴击概率
-	ChestplateTooltip: 增加20%代行者伤害
-	SetBonus: 攻击时追加符文魔法
-}
-
-CowboyExecutor: {
-	HelmetTooltip: 增加5%代行者伤害
-	ChestplateTooltip: 增加5%代行者暴击概率
-	LegsTooltip: 增加15%移动速度
-	SetBonus: 命中时追加一把左轮攻击，造成40点伤害，受代行者伤害加成
-}
-
-MaidExecutor: {
-	HelmetTooltip:
-		'''
-		增加10%代行者伤害
-		增加5%代行者暴击概率
-		'''
-	ChestplateTooltip: ""
-	LegsTooltip: ""
-	SetBonus: ""
-}
-
-RaincoatExecutor: {
-	HelmetTooltip: 增加5%代行者暴击概率
-	ChestplateTooltip: 增加5%代行者伤害
-	SetBonus:
-		'''
-		正上方来犯的射弹在接触帽子时减少35%伤害
-		该射弹也不会造成击退和较弱的减益
-		'''
-}
-
 FloretProtectorExecutor: {
 	HelmetTooltip: 增加30%代行者伤害和暴击概率
 	ChestplateTooltip:
@@ -117,19 +83,6 @@ FloretProtectorExecutor: {
 		[i:Shiverthorn]寒颤棘：
 		以1/4的概率命中时对敌人造成额外的1.15倍伤害
 		已拥有护林草药Buff时，以1/4的概率命中时对敌人造成额外的1.10倍伤害
-		'''
-}
-
-FishCostumeExecutor: {
-	HelmetTooltip: 增加5%代行者伤害
-	ChestplateTooltip: 允许你水下呼吸
-	LegsTooltip: 增加10%移动速度
-	SetBonus:
-		'''
-		允许在空气中如同在水面一样自由游泳
-		处决攻击命中时存储至多一个小鱼冲刺
-		在需要的时候按下 <SCARLETMOD:MODKEY> 即可释放
-		浸入岩浆时会持续损失生命值，无关是否拥有免疫岩浆的道具
 		'''
 }
 
@@ -240,7 +193,7 @@ ReaperHead: {
 	SetBonus:
 		'''
 		+2HP/s 生命恢复速度
-		按下 <SCARLETMOD:MODKEY> 以消耗当前代行者武器的处决进程收割敌人的血量
+		按下<SCARLETMOD:MODKEY>以消耗当前代行者武器的处决进程收割敌人的血量
 		收割的血量由敌人的当前生命值，与当前武器处决进程和处决次数要求的比率共同决定
 		收割的血量越多，该能力的冷却时间越长，最大收割敌人当前血量的5%
 		该能力的优先级低于手动处决的优先级

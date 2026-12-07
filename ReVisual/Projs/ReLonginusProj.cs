@@ -30,7 +30,7 @@ namespace LostbeltTraveler.ReVisual.Projs
                 Vector2 argDir = projDir.RotatedBy(ToRadians(360f / starDrawTime * i)) * 12f;
                 Vector2 starPos = drawPos + argDir - projDir * 25f;
                 Vector2 scale = proj.scale * new Vector2(0.2f, 0.3f) * 0.8f * proj.Opacity;
-                SB.Draw(starShape, starPos, null, Color.Lerp(Color.Gold, Color.White, i / starDrawTime).ToAddColor(150), argDir.ToRotation(), starShape.ToOrigin(), scale, 0, 0);
+                SB.Draw(starShape, starPos, null, Color.Lerp(Color.Gold, Color.White, i / starDrawTime).ToAddColor(150), argDir.ToRotation(), starShape.Size() / 2f, scale, 0, 0);
             }
         }
         public override void PreDrawRevisual(Projectile proj, ref Color lightColor)
@@ -53,10 +53,10 @@ namespace LostbeltTraveler.ReVisual.Projs
                 Vector2 lerpPos = PosList[i] - Main.screenPosition - proj.SafeDir() * 12f;
                 if (shapeScale.X > 0.1f && shapeScale.Y > 0.2f)
                 {
-                    SB.Draw(starShape, lerpPos, null, drawColor, RotList[i] + PiOver2, starShape.ToOrigin(), shapeScale, 0, 0);
-                    SB.Draw(starShape, lerpPos - proj.SafeDir() * 10f, null, drawColor, RotList[i] + PiOver2, starShape.ToOrigin(), shapeScale, 0, 0);
-                    SB.Draw(starShape, lerpPos, null, Color.White.ToAddColor(50), RotList[i] + PiOver2, starShape.ToOrigin(), shapeScale * 0.35f, 0, 0);
-                    SB.Draw(starShape, lerpPos - proj.SafeDir() * 10f, null, Color.White.ToAddColor(50), RotList[i] + PiOver2, starShape.ToOrigin(), shapeScale * 0.35f, 0, 0);
+                    SB.Draw(starShape, lerpPos, null, drawColor, RotList[i] + PiOver2, starShape.Size() / 2f, shapeScale, 0, 0);
+                    SB.Draw(starShape, lerpPos - proj.SafeDir() * 10f, null, drawColor, RotList[i] + PiOver2, starShape.Size() / 2f, shapeScale, 0, 0);
+                    SB.Draw(starShape, lerpPos, null, Color.White.ToAddColor(50), RotList[i] + PiOver2, starShape.Size() / 2f, shapeScale * 0.35f, 0, 0);
+                    SB.Draw(starShape, lerpPos - proj.SafeDir() * 10f, null, Color.White.ToAddColor(50), RotList[i] + PiOver2, starShape.Size() / 2f, shapeScale * 0.35f, 0, 0);
                 }
                 Color drawColor2 = (Color.Lerp(Color.White, Color.Yellow, rads) with { A = 150 }) * 1f * proj.Opacity * (1 - rads);
                 SB.Draw(tex, lerpPos, null, drawColor2, RotList[i] + PiOver4, ori, proj.scale * (1f - rads), 0, 0);

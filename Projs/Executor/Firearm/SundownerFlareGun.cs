@@ -184,7 +184,7 @@ namespace LostbeltTraveler.Projs.Executor.Firearm
             if (!Helper.IsDone[0] && Helper.GetAniProgress(0) > 0)
             {
                 Texture2D ring = LostbeltModAssets.Particle_RingShiny.Value;
-                Vector2 ori = ring.ToOrigin();
+                Vector2 ori = ring.Size() / 2f;
                 Rectangle cutSource = ring.Bounds;
                 //切边。
                 cutSource.Height /= 2;
@@ -193,7 +193,7 @@ namespace LostbeltTraveler.Projs.Executor.Firearm
                 SB.EnterShaderArea();
                 SB.Draw(ring, drawPos, cutSource, Color.DarkRed, drawRot, ori, Projectile.scale * .09f, flipSprite, 0);
                 SB.Draw(ring, drawPos, cutSource, Color.OrangeRed, drawRot, ori, Projectile.scale * .09f, flipSprite, 0);
-                SB.Draw(ring, drawPos, null, Color.OrangeRed * .85f, drawRot + Pi + PiOver2 + PiOver4, ring.ToOrigin(), Projectile.scale * .09f, flipSprite, 0);
+                SB.Draw(ring, drawPos, null, Color.OrangeRed * .85f, drawRot + Pi + PiOver2 + PiOver4, ring.Size() / 2f, Projectile.scale * .09f, flipSprite, 0);
                 SB.EndShaderArea();
             }
             return false;

@@ -4,10 +4,10 @@ using Terraria;
 
 namespace LostbeltTraveler.Projs.Executor.ColdSteel
 {
-    public class JoustingHallowedExecutorBeam:LostbeltProjs
+    public class JoustingHallowedExecutorBeam : LostbeltProjs
     {
         public override string Texture => GetInstance<JoustingHallowedExecutorHeldProj>().Texture;
-        public override EnumDamageClass Category =>  EnumDamageClass.Executor;
+        public override EnumDamageClass Category => EnumDamageClass.Executor;
         public override void SetStaticDefaults()
         {
             Projectile.ToTrailSetting(33);

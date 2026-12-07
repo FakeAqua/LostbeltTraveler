@@ -111,17 +111,6 @@ TonbogiriThrown: {
 		'''
 }
 
-SodomsDisaster: {
-	DisplayName: Eclipse Wraith
-	Tooltip:
-		'''
-		Increases melee critical damage by 30% while being held
-		Penetrates multiple enemies and explodes on all hit targets
-		Calls down celestial fireballs from above to strike all hit enemies
-		'''
-	FlavorTooltips: -Umbral beast, devour the sun. Fire and curse, second sign of doom-
-}
-
 Bamboomerang: {
 	DisplayName: Bamboomerang
 	Tooltip:
@@ -139,11 +128,6 @@ FierySpear: {
 		Spawns two fireballs home in on your target on hit
 		Fireballs seek nearby enemies if directly hit the walls.
 		'''
-}
-
-BeetleSpear: {
-	DisplayName: Beetle Spear
-	Tooltip: ""
 }
 
 TheMars: {
@@ -227,11 +211,6 @@ TerraSpear: {
 		'''
 }
 
-AbyssalWorld: {
-	DisplayName: Abyssal World
-	Tooltip: ""
-}
-
 DragonSword: {
 	DisplayName: Dragon Sword
 	Tooltip: ""
@@ -254,11 +233,6 @@ EthrealSwordfish: {
 		'''
 }
 
-SamsaraofDawnlightAlter: {
-	DisplayName: Samsaraof Dawnlight Alter
-	Tooltip: ""
-}
-
 FlowerofDance: {
 	DisplayName: Flower of Dance
 	Tooltip:
@@ -266,11 +240,6 @@ FlowerofDance: {
 		Throw four dagger sthat home in after a delay and spawn a flower on hit.
 		Any additional dagger hit will make the flower fires seeking petals
 		'''
-}
-
-HighTechBlade: {
-	DisplayName: High Tech Blade
-	Tooltip: ""
 }
 
 RitualofRepose: {

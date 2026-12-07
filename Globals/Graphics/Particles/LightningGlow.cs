@@ -34,7 +34,7 @@ namespace LostbeltTraveler.Globals.Graphics.Particles
             for (int i = 0; i < 6; i++)
             {
                 Vector2 offsetVec = Velocity.ToSafeNormalize() * i * 1.4f;
-                spriteBatch.Draw(tex, drawPos + offsetVec, null, DrawColor, Velocity.ToRotation() + PiOver2, tex.ToOrigin(), Scale * drawScale, 0, 0);
+                spriteBatch.Draw(tex, drawPos + offsetVec, null, DrawColor, Velocity.ToRotation() + PiOver2, tex.Size() / 2f, Scale * drawScale, 0, 0);
             }
         }
     }

@@ -29,7 +29,6 @@ namespace LostbeltTraveler.Assets.Registers
         internal static string AccessoriesPath = $"{ItemPath}/Equips";
         internal static string MaterialsPath = $"{ItemPath}/Materials";
         internal static Tex2DWithPath Wreach { get; private set; }
-        internal static Tex2DWithPath Item_SpearofDarknessThrown { get; private set; }
         internal static Tex2DWithPath Item_DialecticsThrown { get; private set; }
         internal static Tex2DWithPath DualWraithStaffBlade { get; private set; }
         internal static Tex2DWithPath DualWraithStaff { get; private set; }
@@ -38,7 +37,6 @@ namespace LostbeltTraveler.Assets.Registers
         {
             Wreach = new Tex2DWithPath($"{ItemPath}/{nameof(Wreach)}");
 
-            Item_SpearofDarknessThrown = new Tex2DWithPath($"{WeaponPath}/{nameof(SpearofDarknessThrown)}");
             Item_DialecticsThrown = new Tex2DWithPath($"{WeaponPath}/{nameof(DialecticsThrown)}");
             DualWraithStaffBlade = new Tex2DWithPath($"{WeaponPath}/{nameof(DualWraithStaffBlade)}");
             DualWraithStaff = new Tex2DWithPath($"{WeaponPath}/{nameof(DualWraithStaff)}");
@@ -48,7 +46,6 @@ namespace LostbeltTraveler.Assets.Registers
         {
             Wreach = null;
 
-            Item_SpearofDarknessThrown = null;
             Item_DialecticsThrown = null;
             DualWraithStaffBlade = null;
             DualWraithStaff = null;

@@ -35,36 +35,6 @@ RedDragonKnightLegs: {
 	Tooltip: "{0} increased movement speed"
 }
 
-RuneWizardExecutor: {
-	HelmetTooltip: 12% increased executor critcal strike chance
-	ChestplateTooltip: 20% increased exectuor damage
-	SetBonus: Spawns rune magic on attacks
-}
-
-CowboyExecutor: {
-	HelmetTooltip: 5% increased executor damage
-	ChestplateTooltip: 5% increased executor critcal strike chance
-	LegsTooltip: 15% increased movement speed
-	SetBonus: On hit, adds a revolver attack, deals 40 damage, affected by executor class
-}
-
-MaidExecutor: {
-	HelmetTooltip: ""
-	ChestplateTooltip: ""
-	LegsTooltip: ""
-	SetBonus: ""
-}
-
-RaincoatExecutor: {
-	HelmetTooltip: 5% increased executor critcal strike chance
-	ChestplateTooltip: 5% increased executor damage
-	SetBonus:
-		'''
-		Projectiles coming from directly above have their damage reduced by 35% upon touching the hat
-		Such projectiles also don't cause knockback or strong debuffs
-		'''
-}
-
 FloretProtectorExecutor: {
 	HelmetTooltip: 30% increased executor damage and critcal strike chance
 	ChestplateTooltip:
@@ -109,19 +79,6 @@ FloretProtectorExecutor: {
 		[i:Shiverthorn]Shiverthorn:
 		Has a 1/4 chance to deal an extra 1.15x damage on hit
 		When already under Forest Herb buff: has a 1/4 chance to deal an extra 1.10x damage on hit
-		'''
-}
-
-FishCostumeExecutor: {
-	HelmetTooltip: 5% increased executor damage
-	ChestplateTooltip: Allows you breath in the water
-	LegsTooltip: 10% increased movement speed
-	SetBonus:
-		'''
-		Allows you to swim freely in air as if it were water
-		Stores up to one Small Fish Dash when Execution Strike hits an enemy
-		Press the Interact key to release it when needed
-		Submerging in lava will continuously drain life, regardless of any lava immunity items
 		'''
 }
 

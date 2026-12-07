@@ -953,7 +953,7 @@ PrestigiousEnergyRifle: {
 
 BloodMoonMachet: {
 	DisplayName: 血月砍刀
-	Tooltip: "挥舞时释放血弹"
+	Tooltip: 挥舞时释放血弹
 	ExecutionStrike:
 		'''
 		强化接下来10秒内的攻击
@@ -963,28 +963,23 @@ BloodMoonMachet: {
 
 FrostbiteBlossomCane: {
 	DisplayName: 冰冻花芽
-	Tooltip: "释放一枚寒霜火球"
+	Tooltip: 释放一枚寒霜火球
 	ExecutionStrike:
 		'''
 		切换为直剑模式
 		该模式下降低攻击速度，伤害翻倍
 		'''
-
 }
 
 HellfireBlossomCane: {
 	DisplayName: 火焰花芽
-	Tooltip:
-		'''
-		释放两枚小火球
-		'''
+	Tooltip: 释放两枚小火球
 	ExecutionStrike:
 		'''
 		切换为直剑模式
 		该模式下降低伤害，但每次
 		挥舞会释放火光，穿透多个敌人
 		'''
-
 }
 
 JoustingNormalExecutor: {

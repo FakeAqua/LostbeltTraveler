@@ -795,3 +795,8 @@ Adjudication: {
 	DisplayName: Adjudication
 	Tooltip: ""
 }
+
+Epilogue: {
+	DisplayName: Epilogue
+	Tooltip: ""
+}

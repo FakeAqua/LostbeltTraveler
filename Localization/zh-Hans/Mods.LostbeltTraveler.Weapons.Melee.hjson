@@ -115,17 +115,6 @@ TonbogiriThrown: {
 		'''
 }
 
-SodomsDisaster: {
-	DisplayName: 蚀日兽影
-	Tooltip:
-		'''
-		手持时增加30%近战暴击伤害
-		穿透多个单位，且对被命中的所有单位造成一次爆炸
-		同时，从天上降下天灾火球攻击被命中的敌人
-		'''
-	FlavorTooltips: -漆黑兽影，吞天噬日，炎唤来兽，兽唤来咒，此乃末日预兆之二-
-}
-
 Bamboomerang: {
 	DisplayName: 回旋竹
 	Tooltip:
@@ -139,11 +128,6 @@ Bamboomerang: {
 FierySpear: {
 	DisplayName: 炽焰巨矛
 	Tooltip: 消失时生成追击敌人的火球
-}
-
-BeetleSpear: {
-	// DisplayName: Beetle Spear
-	// Tooltip: ""
 }
 
 TheMars: {
@@ -217,11 +201,6 @@ TerraSpear: {
 		'''
 }
 
-AbyssalWorld: {
-	DisplayName: 时限残片
-	Tooltip: '''"不要被那些乍看之下美妙的东西所迷惑，触手可及不意味着立刻得到。"'''
-}
-
 DragonSword: {
 	// DisplayName: Dragon Sword
 	// Tooltip: ""
@@ -253,26 +232,12 @@ EthrealSwordfish: {
 		'''
 }
 
-SamsaraofDawnlightAlter: {
-	// DisplayName: Samsaraof Dawnlight Alter
-	// Tooltip: ""
-}
-
 FlowerofDance: {
 	DisplayName: 花之舞
 	Tooltip:
 		'''
 		掷出四把投刀，一定时间后追踪附近的敌人
 		在命中时生成一朵小花，并在投刀命中时让小花发射追踪的花瓣
-		'''
-}
-
-HighTechBlade: {
-	DisplayName: 高频红刃
-	Tooltip:
-		'''
-		手持时使你免疫击退
-		斩切敌人，无视敌方防御力
 		'''
 }
 

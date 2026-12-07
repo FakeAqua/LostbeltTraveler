@@ -129,9 +129,9 @@ namespace LostbeltTraveler.Projs.Executor.Caster
             float scale = Projectile.scale * 0.40f * Lerp(1f, 1.12f, (float)(Math.Abs(Math.Sin(Main.GlobalTimeWrappedHourly)))) * Projectile.Opacity;
             Vector2 newVec = new(1);
             float rot = Main.GlobalTimeWrappedHourly * 1.2f + Projectile.rotation;
-            SB.Draw(orb, drawPos, null, Color.DeepSkyBlue * 1f, rot, orb.ToOrigin(), scale * newVec, 0, 0);
+            SB.Draw(orb, drawPos, null, Color.DeepSkyBlue * 1f, rot, orb.Size() / 2f, scale * newVec, 0, 0);
             orb = LostbeltModAssets.Particle_HRShinyOrb.Value;
-            SB.Draw(orb, drawPos, null, Color.White * 1f, rot, orb.ToOrigin(), scale * newVec * 0.85f, 0, 0);
+            SB.Draw(orb, drawPos, null, Color.White * 1f, rot, orb.Size() / 2f, scale * newVec * 0.85f, 0, 0);
 
             DrawTrail(LostbeltModAssets.Trail_ManaStreak.Texture, 1f, Color.DeepSkyBlue * 0.65f);
             DrawTrail(LostbeltModAssets.Trail_Lightning0.Texture, 0.8f, Color.LightSkyBlue * 0.95f);

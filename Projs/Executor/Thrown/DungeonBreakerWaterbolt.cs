@@ -89,8 +89,8 @@ namespace LostbeltTraveler.Projs.Executor.Thrown
             for (int i = 0; i < 7; i++)
             {
                 Vector2 scale = new Vector2(Lerp(0.35f, 0.25f, i / 7f), Lerp(0.85f, 1.15f, i / 7f)) * 1.05f;
-                sb.Draw(starShape, Projectile.Center - Main.screenPosition - Projectile.SafeDir() * 5.5f * i - Projectile.SafeDir() * 10f, null, Color.White.ToAddColor(100), Projectile.velocity.ToRotation() + PiOver2, starShape.ToOrigin(), scale * 0.5f, 0, 0);
-                sb.Draw(starShape, Projectile.Center - Main.screenPosition - Projectile.SafeDir() * 5.5f * i - Projectile.SafeDir() * 10f, null, Color.Lerp(Color.RoyalBlue, Color.MidnightBlue, i / 7f).ToAddColor(50), Projectile.velocity.ToRotation() + PiOver2, starShape.ToOrigin(), scale, 0, 0);
+                sb.Draw(starShape, Projectile.Center - Main.screenPosition - Projectile.SafeDir() * 5.5f * i - Projectile.SafeDir() * 10f, null, Color.White.ToAddColor(100), Projectile.velocity.ToRotation() + PiOver2, starShape.Size() / 2f, scale * 0.5f, 0, 0);
+                sb.Draw(starShape, Projectile.Center - Main.screenPosition - Projectile.SafeDir() * 5.5f * i - Projectile.SafeDir() * 10f, null, Color.Lerp(Color.RoyalBlue, Color.MidnightBlue, i / 7f).ToAddColor(50), Projectile.velocity.ToRotation() + PiOver2, starShape.Size() / 2f, scale, 0, 0);
             }
 
             EndShaderAreaPixel();

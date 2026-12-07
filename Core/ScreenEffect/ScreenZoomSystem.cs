@@ -1,5 +1,4 @@
-﻿using System;
-using Terraria;
+﻿using Terraria;
 using Terraria.Graphics;
 using Terraria.ModLoader;
 
@@ -79,21 +78,6 @@ namespace LostbeltTraveler.Core.ScreenEffect
         public override void ModifyTransformMatrix(ref SpriteViewMatrix Transform)
         {
             Transform.Zoom *= 1f + ZoomValue;
-        }
-        public static void DrawCameraMask(On_Main.orig_DrawDust orig, Main self)
-        {
-            orig(self);
-            if (!UseTexture)
-                return;
-            float v = (Math.Abs(ZoomValue - 1f));
-            float cV = Utils.GetLerpValue(1f, 0f, v, true);
-            if (cV <= .02f)
-                return;
-
-            Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.TransformationMatrix);
-            Main.spriteBatch.Draw(MaskTexture, Main.LocalPlayer.Center - Main.screenPosition, null, Color.White * (cV), 0, MaskTexture.Size() / 2f, new Vector2(1) * Lerp(.3f, 1f, v), 0, 0);
-            Main.spriteBatch.Draw(MaskTexture, Main.LocalPlayer.Center - Main.screenPosition, null, Color.White * (cV), 0, MaskTexture.Size() / 2f, new Vector2(1) * Lerp(.3f, 1f, v), 0, 0);
-            Main.spriteBatch.End();
         }
     }
 }

@@ -24,23 +24,6 @@ namespace LostbeltTraveler.Globals.Players
             {
                 hit.DamageType = ExecutorDamageClass.Instance;
             }
-            if (monkExecutor && (hit.DamageType.CountsAsClass<MeleeDamageClass>() || hit.DamageType.CountsAsClass<SummonDamageClass>()))
-            {
-                switch (proj.type)
-                {
-                    case ProjectileID.MonkStaffT3:
-                    case ProjectileID.MonkStaffT3_Alt:
-                    case ProjectileID.MonkStaffT3_AltShot:
-                    case 1110:
-                    case ProjectileID.MonkStaffT1:
-                    case ProjectileID.DD2LightningAuraT1:
-                    case ProjectileID.DD2LightningAuraT2:
-                    case ProjectileID.DD2LightningAuraT3:
-                        hit.DamageType = ExecutorDamageClass.Instance;
-                        break;
-                }
-
-            }
             GlobalOnHitNPCWithSomething(target, hit, damageDone);
             if (proj.DamageType.CountsAsClass<ExecutorDamageClass>())
             {
@@ -147,17 +130,6 @@ namespace LostbeltTraveler.Globals.Players
         {
             ModifyCritDamage(target, ref modifiers);
             float sourceDamageModify = 1f;
-            if (monkExecutor && (modifiers.DamageType.CountsAsClass<MeleeDamageClass>() || modifiers.DamageType.CountsAsClass<SummonDamageClass>()))
-            {
-                switch (proj.type)
-                {
-                    case ProjectileID.DD2LightningAuraT1:
-                    case ProjectileID.DD2LightningAuraT2:
-                    case ProjectileID.DD2LightningAuraT3:
-                        modifiers.FinalDamage *= 2f + shinobiExecutor.ToInt() * 3f;
-                        break;
-                }
-            }
             if (preciousTargetLevel > 0 && modifiers.DamageType.CountsAsClass<RangedDamageClass>() && target.Lostbelt().isUnderPreciousTargetCross > 0)
             {
                 if (preciousTargetLevel == 1)

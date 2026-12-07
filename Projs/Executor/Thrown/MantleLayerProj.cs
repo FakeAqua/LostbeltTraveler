@@ -379,7 +379,7 @@ namespace LostbeltTraveler.Projs.Executor.Thrown
             {
                 float ratios = ((float)i / (Projectile.oldPos.Length - 1));
                 Color lerpColor = Color.Lerp(Color.White, Color.Orange, ratios);
-                SB.Draw(tex, Projectile.oldPos[i] + Projectile.PosToCenter(), null, lerpColor * (1 - ratios), Projectile.oldRot[i] + rotSe, tex.ToOrigin(), Projectile.scale, se, 0);
+                SB.Draw(tex, Projectile.oldPos[i] + Projectile.PosToCenter(), null, lerpColor * (1 - ratios), Projectile.oldRot[i] + rotSe, tex.Size() / 2f, Projectile.scale, se, 0);
             }
             return false;
         }

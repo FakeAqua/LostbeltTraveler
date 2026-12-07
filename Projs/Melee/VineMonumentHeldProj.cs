@@ -168,8 +168,6 @@ namespace LostbeltTraveler.Projs.Melee
             if (Projectile.numHits < 1)
             {
                 StopTiming = 6 * Projectile.MaxUpdates;
-                //SoundEngine.PlaySound(ESSoundID.Hit1 with { MaxInstances = 1, Volume = .54f, Pitch = .05f }, Projectile.Center);
-                //SoundEngine.PlaySound(ESSoundID.HunterSwordHit with { MaxInstances = 1, Volume = .54f, Pitch = .05f }, Projectile.Center);
                 ScreenShakeSystem.AddScreenShakes(Projectile.Center, 17f, 17, vel.ToRotation(), 0.1f, false, 1000, EaseOutCubic);
             }
             ScarletSound(LostbeltSoundAssets.Misc_HeavySwordHit, Projectile.Center, .7f, 1, 0.4f, 0.1f);

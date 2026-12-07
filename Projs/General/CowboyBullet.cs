@@ -37,7 +37,7 @@ namespace LostbeltTraveler.Projs.General
         public override bool PreDraw(ref Color lightColor)
         {
             Texture2D tex = LostbeltModAssets.Texture_WhiteCube.Value;
-            SB.Draw(tex, Projectile.Center - Main.screenPosition, null, Color.LightGoldenrodYellow, Projectile.rotation + PiOver2, tex.ToOrigin(), new Vector2(0.18f, 2.1f) * Projectile.scale, 0, 0);
+            SB.Draw(tex, Projectile.Center - Main.screenPosition, null, Color.LightGoldenrodYellow, Projectile.rotation + PiOver2, tex.Size() / 2f, new Vector2(0.18f, 2.1f) * Projectile.scale, 0, 0);
             return false;
         }
     }

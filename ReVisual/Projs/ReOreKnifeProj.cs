@@ -129,7 +129,7 @@ namespace LostbeltTraveler.ReVisual.Projs
         public override void ExPreDrawRevisual(Projectile proj, ref Color lightColor)
         {
             for (int i = 0; i < 6; i++)
-                SB.Draw(proj.GetTexture(), proj.Center - Main.screenPosition + ToRadians(60f * i).ToRotationVector2() * 2f, null, Color.White.ToAddColor(), SpriteRotation + PiOver4 * (Spin == 0).ToInt(), proj.GetTexture().ToOrigin(), proj.scale, 0, 0);
+                SB.Draw(proj.GetTexture(), proj.Center - Main.screenPosition + ToRadians(60f * i).ToRotationVector2() * 2f, null, Color.White.ToAddColor(), SpriteRotation + PiOver4 * (Spin == 0).ToInt(), proj.GetTexture().Size() / 2f, proj.scale, 0, 0);
 
         }
     }
@@ -151,7 +151,7 @@ namespace LostbeltTraveler.ReVisual.Projs
         public override void ExPreDrawRevisual(Projectile proj, ref Color lightColor)
         {
             for (int i = 0; i < 6; i++)
-                SB.Draw(proj.GetTexture(), proj.Center - Main.screenPosition + ToRadians(60f * i).ToRotationVector2() * 2f, null, Color.White.ToAddColor(), SpriteRotation + PiOver4 * (Spin == 0).ToInt(), proj.GetTexture().ToOrigin(), proj.scale, 0, 0);
+                SB.Draw(proj.GetTexture(), proj.Center - Main.screenPosition + ToRadians(60f * i).ToRotationVector2() * 2f, null, Color.White.ToAddColor(), SpriteRotation + PiOver4 * (Spin == 0).ToInt(), proj.GetTexture().Size() / 2f, proj.scale, 0, 0);
         }
     }
 
@@ -173,7 +173,7 @@ namespace LostbeltTraveler.ReVisual.Projs
         public override void ExPreDrawRevisual(Projectile proj, ref Color lightColor)
         {
             for (int i = 0; i < 6; i++)
-                SB.Draw(proj.GetTexture(), proj.Center - Main.screenPosition + ToRadians(60f * i).ToRotationVector2() * 2f, null, Color.White.ToAddColor(), SpriteRotation + PiOver4 * (Spin == 0).ToInt(), proj.GetTexture().ToOrigin(), proj.scale, 0, 0);
+                SB.Draw(proj.GetTexture(), proj.Center - Main.screenPosition + ToRadians(60f * i).ToRotationVector2() * 2f, null, Color.White.ToAddColor(), SpriteRotation + PiOver4 * (Spin == 0).ToInt(), proj.GetTexture().Size() / 2f, proj.scale, 0, 0);
         }
     }
     public class RePlatinumKnifeProj : ReOreKnifeProj
@@ -194,7 +194,7 @@ namespace LostbeltTraveler.ReVisual.Projs
         public override void ExPreDrawRevisual(Projectile proj, ref Color lightColor)
         {
             for (int i = 0; i < 6; i++)
-                SB.Draw(proj.GetTexture(), proj.Center - Main.screenPosition + ToRadians(60f * i).ToRotationVector2() * 2f, null, Color.White.ToAddColor(), SpriteRotation + PiOver4 * (Spin == 0).ToInt(), proj.GetTexture().ToOrigin(), proj.scale, 0, 0);
+                SB.Draw(proj.GetTexture(), proj.Center - Main.screenPosition + ToRadians(60f * i).ToRotationVector2() * 2f, null, Color.White.ToAddColor(), SpriteRotation + PiOver4 * (Spin == 0).ToInt(), proj.GetTexture().Size() / 2f, proj.scale, 0, 0);
         }
     }
 }

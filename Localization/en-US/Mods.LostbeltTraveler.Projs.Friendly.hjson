@@ -78,6 +78,8 @@ Typeless: {
 	SupremeGemYoyoProjDiamond.DisplayName: Supreme Gem Yoyo Proj Diamond
 	XCanonHeldProj.DisplayName: A X Cannon Held Proj
 	LostbeltStaffProj.DisplayName: Lostbelt Staff Proj
+	FragmentLight.DisplayName: Fragment Light
+	TomorrowTorch.DisplayName: Tomorrow Torch
 }
 
 Executor: {
@@ -375,6 +377,7 @@ Magic: {
 	VampireBatStaffHeldProj.DisplayName: Vampire Bat Staff Held Proj
 	AbyssalWorldBolt.DisplayName: Abyssal World Bolt
 	AbyssalWorldHeldProj.DisplayName: Abyssal World Held Proj
+	BookofMattersProj.DisplayName: Bookof Matters Proj
 }
 
 Melee: {

@@ -8,6 +8,9 @@ namespace LostbeltTraveler.Globals.Methods
         public List<Vector2> CurvePositionList = rawPosList;
         public List<float> CurveRotationList = rawRotList;
     }
+    /// <summary>
+    /// 贝塞尔曲线，不过我一次都没用过
+    /// </summary>
 
     public static class BezierCurveHandler
     {

@@ -1,6 +1,4 @@
-﻿using LostbeltTraveler.Core.ParticleSystem;
-
-namespace LostbeltTraveler.Rarity.RarityDrawHandler
+﻿namespace LostbeltTraveler.Rarity.RarityDrawHandler
 {
     /// <summary>
     /// 从炼狱那复制过来，但引入了自己的改动

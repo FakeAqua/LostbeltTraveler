@@ -77,7 +77,7 @@ namespace LostbeltTraveler.ReVisual.Projs
                 float rads = 1f - i / (float)PosList.Count;
                 float colorRads = 0.9f * proj.Opacity * (1 - rads);
                 Color drawColor2 = Color.Lerp(Color.DeepSkyBlue, Color.SeaGreen, rads).ToAddColor(100) * colorRads;
-                SB.Draw(tex, PosList[i] - Main.screenPosition, null, drawColor2, RotList2[i] + PiOver4, tex.ToOrigin(), proj.scale * (1f - rads) * 0.99f, 0, 0);
+                SB.Draw(tex, PosList[i] - Main.screenPosition, null, drawColor2, RotList2[i] + PiOver4, tex.Size() / 2f, proj.scale * (1f - rads) * 0.99f, 0, 0);
             }
             for (int i = 0; i < RotList.Count; i++)
             {
@@ -86,14 +86,14 @@ namespace LostbeltTraveler.ReVisual.Projs
                 float rads = 1f - i / (float)PosList.Count;
                 Color drawColor = (Color.Lerp(Color.DeepSkyBlue, Color.SeaGreen, rads) with { A = 0 }) * 0.9f * proj.Opacity * (1 - rads);
                 if (RotList.Count > 0)
-                    SB.Draw(starShape, PosList[i] - Main.screenPosition, null, drawColor, RotList2[i] + PiOver2, starShape.ToOrigin(), scale, 0, 0);
+                    SB.Draw(starShape, PosList[i] - Main.screenPosition, null, drawColor, RotList2[i] + PiOver2, starShape.Size() / 2f, scale, 0, 0);
                 scale *= 0.97f;
             }
             for (int i = 0; i < 8; i++)
             {
-                SB.Draw(tex, drawPos + ToRadians(60f * i).ToRotationVector2() * 1.5f, null, Color.White.ToAddColor(), proj.velocity.ToRotation() + PiOver4, tex.ToOrigin(), proj.scale, 0, 0);
+                SB.Draw(tex, drawPos + ToRadians(60f * i).ToRotationVector2() * 1.5f, null, Color.White.ToAddColor(), proj.velocity.ToRotation() + PiOver4, tex.Size() / 2f, proj.scale, 0, 0);
             }
-            SB.Draw(tex, drawPos, null, Color.White, proj.velocity.ToRotation() + PiOver4, tex.ToOrigin(), proj.scale, 0, 0);
+            SB.Draw(tex, drawPos, null, Color.White, proj.velocity.ToRotation() + PiOver4, tex.Size() / 2f, proj.scale, 0, 0);
         }
     }
 }

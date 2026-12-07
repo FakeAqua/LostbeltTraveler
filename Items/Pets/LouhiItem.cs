@@ -26,7 +26,7 @@ namespace LostbeltTraveler.Items.Pets
             {
                 list.Add(new SideTextPanelData(new(Mod, "FlavorTooltip" + i, textBundle[i]), 1));
             }
-            SideTextPanelMethods.DrawSideTextEdgePanel(lines, list, x, y, Color.RoyalBlue, true, .85f, Color.RoyalBlue* .7f, Color.LightSkyBlue,0,true);
+            SideTextPanelMethods.DrawSideTextEdgePanel(lines, list, x, y, Color.RoyalBlue, true, .85f, Color.RoyalBlue * .7f, Color.LightSkyBlue, 0, true);
             return base.PreDrawTooltip(lines, ref x, ref y);
         }
         public override void AddRecipes()

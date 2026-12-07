@@ -1,5 +1,4 @@
 ﻿using LostbeltTraveler.Globals.Handlers;
-using Terraria;
 
 namespace LostbeltTraveler.Globals.Classes
 {

@@ -71,8 +71,6 @@ namespace LostbeltTraveler.Globals.Players
         }
         private void ResetArmor()
         {
-            shinobiExecutor = false;
-            monkExecutor = false;
             cowboyExecutor = false;
             floretProtectorExecutor = false;
             raincoatExecutor = false;
@@ -97,14 +95,6 @@ namespace LostbeltTraveler.Globals.Players
         }
         private void ResetPets()
         {
-            petWhale = false;
-            petNone = false;
-            petShadow = false;
-            petSquid = false;
-            petWatcher = false;
-            petDraco = false;
-            petSon = false;
-            petLifeWorm = false;
             goldenAppleEnchanted = false;
             goldenAppleDamageAbsorb = 0;
             goldenAppleEnchantedFully = false;

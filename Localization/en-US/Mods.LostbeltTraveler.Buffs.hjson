@@ -296,3 +296,18 @@ LouhiBuff: {
 	DisplayName: Louhi Buff
 	Description: Mods.LostbeltTraveler.Buffs.LouhiBuff.Description
 }
+
+HeartoftheMountainBuff: {
+	DisplayName: Heartofthe Mountain Buff
+	Description: Mods.LostbeltTraveler.Buffs.HeartoftheMountainBuff.Description
+}
+
+TechMinionBuff: {
+	DisplayName: Tech Minion Buff
+	Description: Mods.LostbeltTraveler.Buffs.TechMinionBuff.Description
+}
+
+TheFinalDawnBuff: {
+	DisplayName: The Final Dawn Buff
+	Description: Mods.LostbeltTraveler.Buffs.TheFinalDawnBuff.Description
+}

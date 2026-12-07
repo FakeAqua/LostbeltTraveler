@@ -93,11 +93,11 @@ namespace LostbeltTraveler.Projs.Melee
             Texture2D circle = LostbeltModAssets.Texture_SoftCircleEdge.Value;
             float scaleLerp = Projectile.Opacity * Projectile.scale;
             //底图处理
-            SB.Draw(backgroundCenter, drawPos, null, Color.Green, 0, backgroundCenter.ToOrigin(), 0.02f * scaleLerp, 0, 0);
+            SB.Draw(backgroundCenter, drawPos, null, Color.Green, 0, backgroundCenter.Size() / 2f, 0.02f * scaleLerp, 0, 0);
             SB.EnterShaderArea();
             //光圈，叠加
-            SB.Draw(bloomEdge, drawPos, null, Color.ForestGreen, 0, bloomEdge.ToOrigin(), 0.05f * scaleLerp, 0, 0);
-            SB.Draw(bloomEdge, drawPos, null, Color.ForestGreen, 0, bloomEdge.ToOrigin(), 0.05f * scaleLerp, 0, 0);
+            SB.Draw(bloomEdge, drawPos, null, Color.ForestGreen, 0, bloomEdge.Size() / 2f, 0.05f * scaleLerp, 0, 0);
+            SB.Draw(bloomEdge, drawPos, null, Color.ForestGreen, 0, bloomEdge.Size() / 2f, 0.05f * scaleLerp, 0, 0);
             //绘制辉光
             SB.Draw(circle, drawPos, null, Color.LightGreen, 0, circle.Size() / 2, 0.12f * scaleLerp, 0, 0);
             SB.Draw(crossGlow, drawPos, null, Color.Lerp(Color.Green, Color.Silver, 0.5f), 0, crossGlow.Size() / 2, 0.18f * scaleLerp, 0, 0);

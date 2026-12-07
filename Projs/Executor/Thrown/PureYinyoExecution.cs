@@ -447,9 +447,9 @@ namespace LostbeltTraveler.Projs.Executor.Thrown
             {
                 for (int i = 0; i < 16; i++)
                 {
-                    SB.Draw(yinyo, drawPos + ToRadians(360f / 16 * i).ToRotationVector2() * 2f, null, Color.White.ToAddColor() * Opac, Main.GlobalTimeWrappedHourly, yinyo.ToOrigin(), Projectile.scale * .65f * Opac, 0, 0);
+                    SB.Draw(yinyo, drawPos + ToRadians(360f / 16 * i).ToRotationVector2() * 2f, null, Color.White.ToAddColor() * Opac, Main.GlobalTimeWrappedHourly, yinyo.Size() / 2f, Projectile.scale * .65f * Opac, 0, 0);
                 }
-                SB.Draw(yinyo, drawPos, null, Color.White * Opac, Main.GlobalTimeWrappedHourly, yinyo.ToOrigin(), Projectile.scale * .65f * Opac, 0, 0);
+                SB.Draw(yinyo, drawPos, null, Color.White * Opac, Main.GlobalTimeWrappedHourly, yinyo.Size() / 2f, Projectile.scale * .65f * Opac, 0, 0);
             }
             Projectile.DrawGlowEdge(Color.White, rotFix: PiOver4);
             Projectile.DrawProj(Color.White, rotFix: PiOver4);
@@ -457,7 +457,7 @@ namespace LostbeltTraveler.Projs.Executor.Thrown
             {
                 Texture2D cross = LostbeltModAssets.Particle_KiraStarGlow.Value;
                 SB.EnterShaderArea();
-                SB.Draw(cross, drawPos, null, Color.WhiteSmoke * CrossGlowOpac, 0, cross.ToOrigin(), Projectile.scale * .25f, 0, 0);
+                SB.Draw(cross, drawPos, null, Color.WhiteSmoke * CrossGlowOpac, 0, cross.Size() / 2f, Projectile.scale * .25f, 0, 0);
                 SB.EndShaderArea();
             }
 

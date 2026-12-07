@@ -12,11 +12,6 @@ namespace LostbeltTraveler.Globals.Systems.Conditions
             () => Main.LocalPlayer.Lostbelt().firstTimeCraftGaia || Main.dedServ);
         public static Condition IsDownSlimeGodAndInEclipse = new Condition($"{ConditionString}.{nameof(IsDownSlimeGodAndInEclipse)}",
             () => DownedBossSystem.downedSunGod && Main.eclipse);
-
-        public static Condition HasFuckingCalamityMod = new Condition($"{ConditionString}.{nameof(HasFuckingCalamityMod)}", () => LostbeltTraveler.CrossMod_Calamity is not null);
-        public static Condition NoFuckingCalamityMod = new Condition($"{ConditionString}.{nameof(NoFuckingCalamityMod)}", () => LostbeltTraveler.CrossMod_Calamity is null);
-        public static Condition InMultiplayer = new Condition($"{ConditionString}.{nameof(InMultiplayer)}", () => Main.dedServ);
-        public static Condition InSingleplayer = new Condition($"{ConditionString}.{nameof(InSingleplayer)}", () => !Main.dedServ);
     }
 
 }

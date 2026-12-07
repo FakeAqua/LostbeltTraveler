@@ -22,22 +22,18 @@ namespace LostbeltTraveler
         public static Mod CrossMod_Calamity;
         public static Mod CrossMod_HomewardJourney;
         public static Mod CrossMod_UCA;
-        public static Mod CrossMod_FuckEmma = null;
         public override void Load()
         {
             Instance = this;
             ModLoader.TryGetMod(LostbeltMethods.CalamityMod, out CrossMod_Calamity);
             ModLoader.TryGetMod(LostbeltMethods.HomewardJourney, out CrossMod_HomewardJourney);
             ModLoader.TryGetMod("UCA", out CrossMod_UCA);
-            ModLoader.TryGetMod("Sounds_SakurabaEma", out CrossMod_FuckEmma);
         }
         public override void Unload()
         {
             Instance = null;
             CrossMod_Calamity = null;
             CrossMod_HomewardJourney = null;
-            CrossMod_Calamity = null;
-            CrossMod_FuckEmma = null;
         }
         public override void HandlePacket(BinaryReader reader, int whoAmI)
         {
@@ -62,18 +58,7 @@ namespace LostbeltTraveler
                 SmeltList.AddOres(TileType<ContinentOfJourney.Tiles.EternalOre>(), ItemType<EternalBar>());
                 SmeltList.AddOres(TileType<ContinentOfJourney.Tiles.LivingOre>(), ItemType<LivingBar>());
                 SmeltList.AddOres(TileType<ContinentOfJourney.Tiles.CubistOre>(), ItemType<CubistBar>());
-                if (CrossMod_Calamity != null)
-                {
-
-                }
             }
-        }
-        public int GetModTileSoftCalamity(string name)
-        {
-            if (CrossMod_Calamity.TryFind<ModTile>(name, out ModTile value))
-                return value.Type;
-            else
-                return -1;
         }
     }
 }

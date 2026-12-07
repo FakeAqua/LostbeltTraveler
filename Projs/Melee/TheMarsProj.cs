@@ -217,7 +217,7 @@ namespace LostbeltTraveler.Projs.Melee
                 Vector2 argDir = Vector2.UnitY.RotatedBy(ToRadians(360f / starDrawTime * i) + RingRotation) * 23f;
                 Vector2 starPos = drawPos + argDir;
                 Vector2 scale = Projectile.scale * new Vector2(0.2f, 0.5f) * 0.7f * Projectile.Opacity;
-                SB.Draw(starShape, starPos, null, Color.DeepSkyBlue with { A = 0 }, argDir.ToRotation(), starShape.ToOrigin(), scale, 0, 0);
+                SB.Draw(starShape, starPos, null, Color.DeepSkyBlue with { A = 0 }, argDir.ToRotation(), starShape.Size() / 2f, scale, 0, 0);
                 if (i % 4 == 0)
                 {
                     SB.Draw(starShape, starPos, null, Color.White with { A = 0 }, argDir.ToRotation() + PiOver2, starShape.Size() / 2, scale, 0, 0);
@@ -232,7 +232,7 @@ namespace LostbeltTraveler.Projs.Melee
                 Vector2 argDir = projDir.RotatedBy(ToRadians(360f / starDrawTime * i) + RingRotation) * 23f;
                 Vector2 starPos = drawPos + argDir + projDir * 45f;
                 Vector2 scale = Projectile.scale * new Vector2(0.2f, 0.5f) * 0.8f * Projectile.Opacity;
-                SB.Draw(starShape, starPos, null, Color.LawnGreen with { A = 0 }, argDir.ToRotation(), starShape.ToOrigin(), scale, 0, 0);
+                SB.Draw(starShape, starPos, null, Color.LawnGreen with { A = 0 }, argDir.ToRotation(), starShape.Size() / 2f, scale, 0, 0);
                 if (i % 4 == 0)
                 {
                     SB.Draw(starShape, starPos, null, Color.White with { A = 0 }, argDir.ToRotation() + PiOver2, starShape.Size() / 2, scale, 0, 0);

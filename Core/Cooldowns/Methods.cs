@@ -28,6 +28,7 @@ namespace LostbeltTraveler.Core.Cooldowns
             {
                 if (type == cdp.ActiveCooldown[i].Type)
                 {
+                    cdp.ActiveCooldown[i].BeginFadeOut = false;
                     cdp.ActiveCooldown[i].MaxTime = timeLeft;
                     cdp.ActiveCooldown[i].Time = timeLeft;
                     if (syned)
@@ -35,8 +36,11 @@ namespace LostbeltTraveler.Core.Cooldowns
                     return cd;
                 }
             }
+            Vector2 beginPos = new Vector2(56, ScarletCooldownManager.AllCDY);
+            cd.DrawPosition = beginPos;
             cd.MaxTime = timeLeft;
             cd.Time = timeLeft;
+            cd.BeginFadeOut = false;
             cdp.ActiveCooldown.Insert(0, cd);
             if (syned)
                 player.SyncedCooldown(type, timeLeft);
@@ -58,6 +62,8 @@ namespace LostbeltTraveler.Core.Cooldowns
                 ScarletCooldown sc = player.CDPlayer().ActiveCooldown[i];
                 if (sc.Type == type)
                 {
+                    if (!complete)
+                        sc.BeginFadeOut = true;
                     sc.Time = 0;
                     sc.OnDestroy(player);
                     break;

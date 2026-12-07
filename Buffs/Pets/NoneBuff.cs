@@ -1,5 +1,4 @@
 ﻿using LostbeltTraveler.Projs.Pets;
-using Terraria;
 
 namespace LostbeltTraveler.Buffs.Pets
 {

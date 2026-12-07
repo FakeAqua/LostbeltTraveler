@@ -12,7 +12,6 @@ namespace LostbeltTraveler.Globals.Methods
     public static partial class LostbeltMethods
     {
         public static Vector2 PosToCenter(this Projectile proj) => proj.Size / 2 - Main.screenPosition;
-        public static Vector2 ToOrigin(this Texture2D tex) => tex.Size() / 2;
         public static bool IsMe(this Projectile proj) => proj.owner == Main.myPlayer;
         public static Rectangle FastFrame(this Projectile proj) => proj.GetTexture().Frame(1, Main.projFrames[proj.type], 0, proj.frame);
         public static void GetProjDrawData(this Projectile proj, out Texture2D projTex, out Vector2 drawPos, out Vector2 ori)
@@ -165,49 +164,6 @@ namespace LostbeltTraveler.Globals.Methods
                 }
                 bool canHitline = hitLine && (Collision.CanHitLine(npc.Center, 1, 1, p, 1, 1));
                 if (curNpcDist < distStoraged && (ignoreTiles || isCanHit))
-                {
-                    distStoraged = curNpcDist;
-                    acceptableTarget = npc;
-                    if (tryGetBoss != null & bossFirst)
-                        acceptableTarget = tryGetBoss;
-                    //如果是数组优先，直接在这返回实例
-                    if (arrayFirst)
-                        return acceptableTarget;
-                }
-            }
-            //返回这个NPC实例
-            return acceptableTarget;
-        }
-        public static NPC FindClosestTarget(this Projectile p, float maxDist, Vector2 center, bool bossFirst = false, bool ignoreTiles = true, bool arrayFirst = false, bool hitLine = false)
-        {
-            //bro我真的要遍历整个NPC吗？
-            float distStoraged = maxDist;
-            NPC tryGetBoss = null;
-            NPC acceptableTarget = null;
-            bool alreadyGetBoss = false;
-            foreach (NPC npc in Main.ActiveNPCs)
-            {
-                float exDist = npc.width + npc.height;
-
-                //单位不可被追踪 或者 超出索敌距离则continue
-                if (Vector2.Distance(center, npc.Center) > distStoraged + exDist)
-                    continue;
-
-                if (!npc.active || npc.friendly || npc.lifeMax < 5 || !npc.CanBeChasedBy(p.Center, false))
-                    continue;
-
-                //补: 如果优先搜索Boss单位, 且附近至少有一个。我们直接存储这个Boss单位
-                //已经获取到的会被标记，使其不会再跑一遍搜索.
-                if (npc.boss && bossFirst && !alreadyGetBoss)
-                {
-                    tryGetBoss = npc;
-                    alreadyGetBoss = true;
-                }
-
-                //搜索符合条件的敌人, 准备返回这个NPC实例
-                float curNpcDist = Vector2.Distance(npc.Center, center);
-                bool canHitline = hitLine && Collision.CanHitLine(npc.Center, 1, 1, center, 1, 1);
-                if (curNpcDist < distStoraged && (ignoreTiles || canHitline || Collision.CanHit(center, 1, 1, npc.Center, 1, 1)))
                 {
                     distStoraged = curNpcDist;
                     acceptableTarget = npc;
@@ -409,6 +365,7 @@ namespace LostbeltTraveler.Globals.Methods
             }
             return (currentTargetPosition - startingPosition).SafeNormalize(Vector2.UnitY) * shootSpeed;
         }
+
         public static Vector2 BetterRotatedBy(this Vector2 spinningpoint, double radians, Vector2 center = default, float Xmult = 1f, float Ymult = 1f)
         {
             float num = (float)Math.Cos(radians);
@@ -533,29 +490,6 @@ namespace LostbeltTraveler.Globals.Methods
                     proj.Kill();
             }
         }
-        /// <summary>
-        /// 我草这个神人方法
-        /// </summary>
-        /// <param name="player"></param>
-        /// <param name="type"></param>
-        /// <param name="extraCondition"></param>
-        public static void KillCertainProj(this Player player, int[] type, bool extraCondition = true)
-        {
-            foreach (var proj in Main.ActiveProjectiles)
-            {
-                if (proj.owner != player.whoAmI)
-                    continue;
-                if (!proj.friendly)
-                    continue;
-                if (!extraCondition)
-                    continue;
-                for (int i = 0; i < type.Length; i++)
-                {
-                    if (type[i] == proj.type)
-                        proj.Kill();
-                }
-            }
-        }
         public static bool MinionAntiClump(this Projectile proj, float pushForce = 0.05f)
         {
             for (int k = 0; k < Main.maxProjectiles; k++)
@@ -609,14 +543,14 @@ namespace LostbeltTraveler.Globals.Methods
             rotationPoint = proj.spriteDirection == -1 ? new Vector2(texture.Width, texture.Height) : new Vector2(0, texture.Height);
             flipSprite = proj.spriteDirection == -1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
         }
-        public static float GetSeperateProgress(float progress, float threshold, Func<float,float> easingFuncBegin = null, Func<float,float> easingFuncEnd = null)
+        public static float GetSeperateProgress(float progress, float threshold, Func<float, float> easingFuncBegin = null, Func<float, float> easingFuncEnd = null)
         {
             if (progress < threshold)
             {
                 if (easingFuncBegin is null)
                     return Utils.GetLerpValue(0, threshold, progress, true);
                 else
-                    return easingFuncBegin( Utils.GetLerpValue(0, threshold, progress, true));
+                    return easingFuncBegin(Utils.GetLerpValue(0, threshold, progress, true));
             }
             else
             {
@@ -649,22 +583,6 @@ namespace LostbeltTraveler.Globals.Methods
         {
             Texture2D cube = LostbeltModAssets.Texture_WhiteCube.Value;
             sb.Draw(cube, pos - Main.screenPosition, null, Color.White, 0, cube.Size() / 2f, scale, 0, 0);
-        }
-        public static void DrawTrailFast(this Projectile proj, Color beginColor, Color endColor, int addColorNum, float targetScale, float targetOpacity, float rotFixer = 0)
-        {
-            Texture2D tex = proj.GetTexture();
-            int length = proj.oldPos.Length;
-            for (int i = length - 1; i >= 0; i--)
-            {
-                float ratios = (1f - i / (float)length);
-                Vector2 pos = proj.oldPos[i] - Main.screenPosition + proj.Size / 2f;
-                float scale = Lerp(targetScale, 1f, ratios);
-                float opa = Lerp(targetOpacity, 1f, ratios);
-                Vector2 sharpScale = new Vector2(1f);
-                Color c = Color.Lerp(endColor, beginColor, ratios).ToAddColor((byte)addColorNum);
-                Main.spriteBatch.FastDraw(tex, pos, c * opa, proj.oldRot[i] + rotFixer, tex.Size() / 2f, proj.scale * scale, 0);
-            }
-
         }
         /// <summary>
         /// 快速设置宠物静态默认值的辅助函数

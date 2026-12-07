@@ -70,7 +70,6 @@ namespace LostbeltTraveler.Core.NetCode
                 return !Main.mouseLeft && Main.mouseRight;
             else
                 return !player.Lostbelt().MouseLeft && player.Lostbelt().MouseRight;
-
         }
     }
 }

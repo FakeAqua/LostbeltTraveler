@@ -1,17 +1,12 @@
 ﻿using LostbeltTraveler.Globals.Executor;
 using LostbeltTraveler.Projs.Executor.ColdSteel;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
 
 namespace LostbeltTraveler.Items.Weapons.Executor.ColdSteel
 {
-    public class JoustingNormalExecutor:ExecutorWeaponClass
+    public class JoustingNormalExecutor : ExecutorWeaponClass
     {
         public override ExecutorWeaponType ExecutorWeaponType => ExecutorWeaponType.ColdSteel;
         public override int ExecutionProgress => 32;

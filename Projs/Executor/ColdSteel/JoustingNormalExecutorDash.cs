@@ -3,11 +3,6 @@ using LostbeltTraveler.Core.ScreenEffect;
 using LostbeltTraveler.Globals.Classes;
 using LostbeltTraveler.Globals.Database.Enums;
 using LostbeltTraveler.Globals.Graphics.Particles;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 
 namespace LostbeltTraveler.Projs.Executor.ColdSteel
@@ -18,7 +13,7 @@ namespace LostbeltTraveler.Projs.Executor.ColdSteel
         public override string Texture => LostbeltModAssets.InvisAsset.Path;
         public Vector2 BeginPos;
         public Vector2 BeginDashVelocity = Vector2.Zero;
-                public int BeginTime => Projectile.MaxUpdates * 70;
+        public int BeginTime => Projectile.MaxUpdates * 70;
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();

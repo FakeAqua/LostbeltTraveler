@@ -23,7 +23,7 @@ namespace LostbeltTraveler.Globals.Graphics.ParticleECS
             for (int i = 0; i < drawTime; i++)
             {
                 Vector2 offsetVec = data.Velocity.ToSafeNormalize() * i * 1.4f;
-                Main.spriteBatch.Draw(tex, pos + offsetVec, null, data.DrawColor, data.Velocity.ToRotation() + PiOver2, tex.ToOrigin(), data.Scale * scale, 0, 0);
+                Main.spriteBatch.Draw(tex, pos + offsetVec, null, data.DrawColor, data.Velocity.ToRotation() + PiOver2, tex.Size() / 2f, data.Scale * scale, 0, 0);
             }
         }
     }

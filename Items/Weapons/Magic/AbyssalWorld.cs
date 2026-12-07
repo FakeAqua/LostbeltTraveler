@@ -11,13 +11,13 @@ using Terraria.ModLoader;
 
 namespace LostbeltTraveler.Items.Weapons.Magic
 {
-    public class AbyssalWorld :LostbeltWeaponoutItemClass
+    public class AbyssalWorld : LostbeltWeaponoutItemClass
     {
         public override EnumDamageClass Category => EnumDamageClass.Magic;
         public LocalizedText PanelTooltip { get; private set; }
         public override void ExSSD()
         {
-            
+
             PanelTooltip = this.GetLocalization("PanelTooltip");
         }
         public override void ExSD()

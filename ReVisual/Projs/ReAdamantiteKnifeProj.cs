@@ -71,14 +71,14 @@ namespace LostbeltTraveler.ReVisual.Projs
                 float rads = 1f - i / (float)PosList.Count;
                 float colorRads = 0.9f * proj.Opacity * (1 - rads);
                 Color drawColor2 = Color.Lerp(Color.Crimson, Color.White, rads).ToAddColor(150) * colorRads;
-                SB.Draw(tex, PosList[i] - Main.screenPosition, null, drawColor2, RotList2[i] + PiOver4, tex.ToOrigin(), proj.scale * (1f - rads) * 0.99f, 0, 0);
+                SB.Draw(tex, PosList[i] - Main.screenPosition, null, drawColor2, RotList2[i] + PiOver4, tex.Size() / 2f, proj.scale * (1f - rads) * 0.99f, 0, 0);
             }
 
             for (int i = 0; i < 8; i++)
             {
-                SB.Draw(tex, drawPos + ToRadians(60f * i).ToRotationVector2() * 1.5f, null, Color.White.ToAddColor(), proj.velocity.ToRotation() + PiOver4, tex.ToOrigin(), proj.scale, 0, 0);
+                SB.Draw(tex, drawPos + ToRadians(60f * i).ToRotationVector2() * 1.5f, null, Color.White.ToAddColor(), proj.velocity.ToRotation() + PiOver4, tex.Size() / 2f, proj.scale, 0, 0);
             }
-            SB.Draw(tex, drawPos, null, Color.White, proj.velocity.ToRotation() + PiOver4, tex.ToOrigin(), proj.scale, 0, 0);
+            SB.Draw(tex, drawPos, null, Color.White, proj.velocity.ToRotation() + PiOver4, tex.Size() / 2f, proj.scale, 0, 0);
 
         }
         public void DrawTrailStarShape(Projectile proj)
@@ -98,7 +98,7 @@ namespace LostbeltTraveler.ReVisual.Projs
                     Vector2 posOffset = proj.Size / 2 + proj.SafeDir().RotatedBy(PiOver2 * j) * 7f - Main.screenPosition;
                     if (RotList2.Count > 0)
                     {
-                        SB.Draw(starShape, PosList2[i] + posOffset, null, j == -1 ? drawColor2 : drawColor, RotList2[i] + PiOver2, starShape.ToOrigin(), scale, 0, 0);
+                        SB.Draw(starShape, PosList2[i] + posOffset, null, j == -1 ? drawColor2 : drawColor, RotList2[i] + PiOver2, starShape.Size() / 2f, scale, 0, 0);
                     }
                 }
             }
@@ -113,7 +113,7 @@ namespace LostbeltTraveler.ReVisual.Projs
                 Vector2 argDir = projDir.RotatedBy(ToRadians(360f / starDrawTime * i)) * 12f;
                 Vector2 starPos = drawPos + argDir + projDir * 5f;
                 Vector2 scale = proj.scale * new Vector2(0.2f, 0.3f) * 0.8f * proj.Opacity;
-                SB.Draw(starShape, starPos, null, Color.Lerp(Color.Red, Color.White, i / starDrawTime).ToAddColor(150), argDir.ToRotation(), starShape.ToOrigin(), scale, 0, 0);
+                SB.Draw(starShape, starPos, null, Color.Lerp(Color.Red, Color.White, i / starDrawTime).ToAddColor(150), argDir.ToRotation(), starShape.Size() / 2f, scale, 0, 0);
             }
         }
 

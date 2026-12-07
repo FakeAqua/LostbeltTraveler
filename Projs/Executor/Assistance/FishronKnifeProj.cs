@@ -1,7 +1,6 @@
 ﻿using LostbeltTraveler.Core.ParticleECS;
 using LostbeltTraveler.Globals.Classes;
 using LostbeltTraveler.Globals.Database.Enums;
-using LostbeltTraveler.Globals.Graphics.Particles;
 using LostbeltTraveler.Items.Weapons.Executor.Assistance;
 using Terraria;
 
@@ -30,7 +29,7 @@ namespace LostbeltTraveler.Projs.Executor.Assistance
             if (Projectile.IsOutScreen())
                 return;
             if (Main.rand.NextBool(6))
-                new ShinyRing(Projectile.Center.ToRandCirclePosEdge(3), Projectile.SafeDir() + RandVelTwoPi(0.2f, .4f), RandLerpColor(Color.LightSkyBlue, Color.DeepSkyBlue), 60, Projectile.scale * Main.rand.NextFloat(.7f, 1.1f) * .023f, RandRotTwoPi, 0.1f, 0.9f).Spawn();
+                ECSParticle.Ring(Projectile.Center.ToRandCirclePosEdge(3), Projectile.SafeDir() + RandVelTwoPi(.2f, .4f), RandLerpColor(Color.LightSkyBlue, Color.DeepSkyBlue), 60, .9f, RandRotTwoPi, Projectile.scale * Main.rand.NextFloat(.7f, 1.1f) * .023f);
             if (Main.rand.NextBool(6))
                 ECSParticle.ShinyCrossStarSmall(Projectile.Center.ToRandCirclePosEdge(3), Projectile.SafeDir(), RandLerpColor(Color.SkyBlue, Color.RoyalBlue), 40, 1, 0.34f, .031f);
             if (Main.rand.NextBool(6))

@@ -1,9 +1,8 @@
 ﻿using ContinentOfJourney;
 using ContinentOfJourney.Items;
+using LostbeltTraveler.Core.NetCode;
 using LostbeltTraveler.Globals.Graphics.Particles;
-using LostbeltTraveler.Globals.Keybinds;
 using LostbeltTraveler.Items.Armor.ExecutorAlter;
-using LostbeltTraveler.Items.Armor.Shinobi;
 using LostbeltTraveler.Items.Weapons.Melee;
 using System.Collections.Generic;
 using System.Linq;
@@ -39,9 +38,6 @@ namespace LostbeltTraveler.Globals.Players
             { ItemType<TinRapierThrown>() , ItemType<TinRapier>() },
             { ItemType<LeadRapierThrown>() , ItemType<LeadRapier>() },
             { ItemType<IronRapierThrown>() , ItemType<IronRapier>() },
-            {ItemType<ShinobiHead>(), ItemID.MonkAltHead},
-            {ItemType<ShinobiBody>(), ItemID.MonkAltShirt},
-            {ItemType<ShinobiLegs>(), ItemID.MonkAltPants},
         };
         /// <summary>
         /// 用于外部调用
@@ -49,9 +45,6 @@ namespace LostbeltTraveler.Globals.Players
         public static readonly HashSet<int> AllWeaponSwapValue = new(WeaponSwapMaps.Values.Concat(WeaponSwapMaps.Keys));
         public static readonly List<int> ArmorMaps = new List<int>()
         {
-            ItemID.CowboyHat,
-            ItemID.CowboyJacket,
-            ItemID.CowboyPants,
             ItemID.FloretProtectorHelmet,
             ItemID.FloretProtectorChestplate,
             ItemID.FloretProtectorLegs,
@@ -71,11 +64,10 @@ namespace LostbeltTraveler.Globals.Players
             //不过背包判定，因为下面的搜字典的判定相对占用高
             int ownerItemType = Player.HeldItem.type;
             //按下鼠标中键进行切换
-            if (!CanSwitchWeaponType)
+            if (LostbeltNetInput.ActionJustPressed)
                 return;
-            if (!LostbeltKeybinds.GeneralActionKeybind.JustReleased)
+            if (!LostbeltNetInput.ActionJustReleased)
                 return;
-            CanSwitchWeaponType = false;
             //替换武器
             if (WeaponSwapMaps.TryGetValue(ownerItemType, out int targetWeapons))
             {

@@ -161,13 +161,13 @@ namespace LostbeltTraveler.Projs.Magic
             SB.Begin(SpriteSortMode.Immediate, BlendState.NonPremultiplied, SamplerState.PointClamp, DepthStencilState.None, RasterizerState.CullCounterClockwise, null, Main.GameViewMatrix.TransformationMatrix);
             float ringScale = Projectile.scale * .15f * globalTimeProgress * progress2;
             Texture2D ring = LostbeltModAssets.Particle_RingShiny.Value;
-            SB.Draw(ring, realDrawPos, null, Color.IndianRed * .5f * progress2, Projectile.rotation, ring.ToOrigin(), ringScale, 0, 0);
-            SB.Draw(ring, realDrawPos, null, Color.Red * .5f * progress2, Projectile.rotation + Pi, ring.ToOrigin(), ringScale, 0, 0);
+            SB.Draw(ring, realDrawPos, null, Color.IndianRed * .5f * progress2, Projectile.rotation, ring.Size() / 2f, ringScale, 0, 0);
+            SB.Draw(ring, realDrawPos, null, Color.Red * .5f * progress2, Projectile.rotation + Pi, ring.Size() / 2f, ringScale, 0, 0);
             SB.EnterShaderArea();
-            SB.Draw(ring, realDrawPos, null, Color.Crimson * .5f * progress2, Projectile.rotation, ring.ToOrigin(), ringScale, 0, 0);
+            SB.Draw(ring, realDrawPos, null, Color.Crimson * .5f * progress2, Projectile.rotation, ring.Size() / 2f, ringScale, 0, 0);
             ring = LostbeltModAssets.Particle_CrossGlow.Value;
-            SB.Draw(ring, realDrawPos, null, Color.DarkRed * .5f * progress2, Projectile.rotation, ring.ToOrigin(), ringScale * 2f, 0, 0);
-            SB.Draw(ring, realDrawPos, null, Color.White * .5f * progress2, Projectile.rotation, ring.ToOrigin(), ringScale * 1.8f, 0, 0);
+            SB.Draw(ring, realDrawPos, null, Color.DarkRed * .5f * progress2, Projectile.rotation, ring.Size() / 2f, ringScale * 2f, 0, 0);
+            SB.Draw(ring, realDrawPos, null, Color.White * .5f * progress2, Projectile.rotation, ring.Size() / 2f, ringScale * 1.8f, 0, 0);
             SB.EndShaderArea();
             return false;
         }

@@ -115,9 +115,9 @@ namespace LostbeltTraveler.Projs.Executor.Assistance
             Texture2D block = LostbeltModAssets.Texture_WhiteCube.Value;
             float scale = Projectile.scale * 0.195f;
             //用于填色
-            SB.Draw(block, Projectile.Center - Main.screenPosition, null, BackgroundColor * .65f, PiOver4, block.ToOrigin(), Projectile.scale * 2.1f, 0, 0);
+            SB.Draw(block, Projectile.Center - Main.screenPosition, null, BackgroundColor * .65f, PiOver4, block.Size() / 2f, Projectile.scale * 2.1f, 0, 0);
             for (int i = 0; i < 4; i++)
-                SB.Draw(ring, Projectile.Center - Main.screenPosition, null, BackgroundColor, PiOver2 * i, ring.ToOrigin(), scale, 0, 0);
+                SB.Draw(ring, Projectile.Center - Main.screenPosition, null, BackgroundColor, PiOver2 * i, ring.Size() / 2f, scale, 0, 0);
             LostbeltMethods.EndShaderAreaPixel();
         }
         public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
@@ -132,8 +132,8 @@ namespace LostbeltTraveler.Projs.Executor.Assistance
             SpriteEffects se = Owner.direction > 0 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
             float rot = Owner.direction > 0 ? Projectile.rotation + PiOver4 : Projectile.rotation - PiOver4;
             for (int i = 0; i < 8; i++)
-                SB.Draw(tex, drawPos + ToRadians(360f / 8 * i).ToRotationVector2() * 2f, null, Color.White.ToAddColor(50), rot, tex.ToOrigin(), Projectile.scale, se, 0);
-            SB.Draw(tex, drawPos, null, Color.White, rot, tex.ToOrigin(), Projectile.scale, se, 0);
+                SB.Draw(tex, drawPos + ToRadians(360f / 8 * i).ToRotationVector2() * 2f, null, Color.White.ToAddColor(50), rot, tex.Size() / 2f, Projectile.scale, se, 0);
+            SB.Draw(tex, drawPos, null, Color.White, rot, tex.Size() / 2f, Projectile.scale, se, 0);
             return false;
         }
     }

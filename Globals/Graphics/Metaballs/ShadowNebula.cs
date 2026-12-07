@@ -46,7 +46,7 @@ namespace LostbeltTraveler.Globals.Graphics.Metaballs
                 return;
             for (int i = 0; i < ParticleList.Count; i++)
             {
-                Main.spriteBatch.Draw(ParticleList[i].ShapeTex, ParticleList[i].Center - Main.screenPosition, null, Color.White, ParticleList[i].Rotation, ParticleList[i].ShapeTex.ToOrigin(), ParticleList[i].Scale, 0, 0);
+                Main.spriteBatch.Draw(ParticleList[i].ShapeTex, ParticleList[i].Center - Main.screenPosition, null, Color.White, ParticleList[i].Rotation, ParticleList[i].ShapeTex.Size() / 2f, ParticleList[i].Scale, 0, 0);
             }
         }
     }
@@ -88,7 +88,7 @@ namespace LostbeltTraveler.Globals.Graphics.Metaballs
                 return;
             for (int i = 0; i < ParticleList.Count; i++)
             {
-                Main.spriteBatch.Draw(ParticleList[i].ShapeTex, ParticleList[i].Center - Main.screenPosition, null, Color.White, ParticleList[i].Velocity.ToRotation(), ParticleList[i].ShapeTex.ToOrigin(), ParticleList[i].Scale, 0, 0);
+                Main.spriteBatch.Draw(ParticleList[i].ShapeTex, ParticleList[i].Center - Main.screenPosition, null, Color.White, ParticleList[i].Velocity.ToRotation(), ParticleList[i].ShapeTex.Size() / 2f, ParticleList[i].Scale, 0, 0);
             }
         }
     }

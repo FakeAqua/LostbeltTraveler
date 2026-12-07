@@ -441,7 +441,7 @@ namespace LostbeltTraveler.Projs.General
         {
             float ratios = i / (float)Projectile.oldPos.Length;
             Color drawColor = Color.Lerp(color, Color.Transparent, ratios) * Clamp(Projectile.velocity.Length(), 0, 1);
-            SB.Draw(plant, Projectile.oldPos[i] + Projectile.PosToCenter() + posOffset, null, drawColor * Projectile.Opacity, Projectile.oldRot[i], plant.ToOrigin(), Projectile.scale * (1 - ratios), 0, 0);
+            SB.Draw(plant, Projectile.oldPos[i] + Projectile.PosToCenter() + posOffset, null, drawColor * Projectile.Opacity, Projectile.oldRot[i], plant.Size() / 2f, Projectile.scale * (1 - ratios), 0, 0);
         }
         public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
         {
@@ -457,19 +457,19 @@ namespace LostbeltTraveler.Projs.General
                     Texture2D kiraStar = LostbeltModAssets.Particle_KiraStarGlow.Value;
                     Texture2D ring = LostbeltModAssets.Particle_RingHard.Value;
                     Texture2D orbs = LostbeltModAssets.Particle_HRShinyOrbSmall.Value;
-                    SB.Draw(ring, pos, null, GetTrailColor() * Projectile.Opacity, 0, ring.ToOrigin(), Projectile.scale * 0.45f, 0, 0);
-                    SB.Draw(orbs, pos, null, GetTrailColor() * Projectile.Opacity, 0, orbs.ToOrigin(), Projectile.scale * 0.45f, 0, 0);
-                    SB.Draw(kiraStar, pos, null, GetTrailColor() * Projectile.Opacity, 0, kiraStar.ToOrigin(), Projectile.scale * 0.15f * (1 - ratiosScale), 0, 0);
+                    SB.Draw(ring, pos, null, GetTrailColor() * Projectile.Opacity, 0, ring.Size() / 2f, Projectile.scale * 0.45f, 0, 0);
+                    SB.Draw(orbs, pos, null, GetTrailColor() * Projectile.Opacity, 0, orbs.Size() / 2f, Projectile.scale * 0.45f, 0, 0);
+                    SB.Draw(kiraStar, pos, null, GetTrailColor() * Projectile.Opacity, 0, kiraStar.Size() / 2f, Projectile.scale * 0.15f * (1 - ratiosScale), 0, 0);
                     break;
 
                 case 1:
                     kiraStar = LostbeltModAssets.Particle_KiraStarGlow.Value;
                     ring = LostbeltModAssets.Particle_RingHard.Value;
                     orbs = LostbeltModAssets.Particle_HRShinyOrbSmall.Value;
-                    SB.Draw(ring, pos, null, GetTrailColor() * Projectile.Opacity, 0, ring.ToOrigin(), Projectile.scale * 0.45f, 0, 0);
-                    SB.Draw(orbs, pos, null, GetTrailColor() * Projectile.Opacity, 0, orbs.ToOrigin(), Projectile.scale * 0.45f, 0, 0);
-                    SB.Draw(orbs, pos, null, GetTrailColor() * Projectile.Opacity, 0, orbs.ToOrigin(), Projectile.scale * 0.25f, 0, 0);
-                    SB.Draw(kiraStar, pos, null, GetTrailColor() * Projectile.Opacity, 0, kiraStar.ToOrigin(), Projectile.scale * 0.15f * (1 - ratiosScale), 0, 0);
+                    SB.Draw(ring, pos, null, GetTrailColor() * Projectile.Opacity, 0, ring.Size() / 2f, Projectile.scale * 0.45f, 0, 0);
+                    SB.Draw(orbs, pos, null, GetTrailColor() * Projectile.Opacity, 0, orbs.Size() / 2f, Projectile.scale * 0.45f, 0, 0);
+                    SB.Draw(orbs, pos, null, GetTrailColor() * Projectile.Opacity, 0, orbs.Size() / 2f, Projectile.scale * 0.25f, 0, 0);
+                    SB.Draw(kiraStar, pos, null, GetTrailColor() * Projectile.Opacity, 0, kiraStar.Size() / 2f, Projectile.scale * 0.15f * (1 - ratiosScale), 0, 0);
 
                     break;
 
@@ -477,10 +477,10 @@ namespace LostbeltTraveler.Projs.General
                     kiraStar = LostbeltModAssets.Particle_KiraStarGlow.Value;
                     ring = LostbeltModAssets.Particle_RingHard.Value;
                     orbs = LostbeltModAssets.Particle_HRShinyOrbSmall.Value;
-                    SB.Draw(ring, pos, null, GetTrailColor() * Projectile.Opacity, 0, ring.ToOrigin(), Projectile.scale * 0.45f, 0, 0);
-                    SB.Draw(orbs, pos, null, GetTrailColor() * Projectile.Opacity, 0, orbs.ToOrigin(), Projectile.scale * 0.45f, 0, 0);
-                    SB.Draw(orbs, pos, null, GetTrailColor() * Projectile.Opacity, 0, orbs.ToOrigin(), Projectile.scale * 0.25f, 0, 0);
-                    SB.Draw(kiraStar, pos, null, GetTrailColor() * Projectile.Opacity, 0, kiraStar.ToOrigin(), Projectile.scale * 0.15f * (1 - ratiosScale), 0, 0);
+                    SB.Draw(ring, pos, null, GetTrailColor() * Projectile.Opacity, 0, ring.Size() / 2f, Projectile.scale * 0.45f, 0, 0);
+                    SB.Draw(orbs, pos, null, GetTrailColor() * Projectile.Opacity, 0, orbs.Size() / 2f, Projectile.scale * 0.45f, 0, 0);
+                    SB.Draw(orbs, pos, null, GetTrailColor() * Projectile.Opacity, 0, orbs.Size() / 2f, Projectile.scale * 0.25f, 0, 0);
+                    SB.Draw(kiraStar, pos, null, GetTrailColor() * Projectile.Opacity, 0, kiraStar.Size() / 2f, Projectile.scale * 0.15f * (1 - ratiosScale), 0, 0);
 
                     break;
 
@@ -488,9 +488,9 @@ namespace LostbeltTraveler.Projs.General
                     kiraStar = LostbeltModAssets.Particle_KiraStarGlow.Value;
                     ring = LostbeltModAssets.Particle_RingHard.Value;
                     orbs = LostbeltModAssets.Particle_HRShinyOrbSmall.Value;
-                    SB.Draw(ring, pos, null, GetTrailColor() * Projectile.Opacity, 0, ring.ToOrigin(), Projectile.scale * 0.45f, 0, 0);
-                    SB.Draw(orbs, pos, null, GetTrailColor() * Projectile.Opacity, 0, orbs.ToOrigin(), Projectile.scale * 0.45f, 0, 0);
-                    SB.Draw(kiraStar, pos, null, GetTrailColor() * Projectile.Opacity, 0, kiraStar.ToOrigin(), Projectile.scale * 0.15f * (1 - ratiosScale), 0, 0);
+                    SB.Draw(ring, pos, null, GetTrailColor() * Projectile.Opacity, 0, ring.Size() / 2f, Projectile.scale * 0.45f, 0, 0);
+                    SB.Draw(orbs, pos, null, GetTrailColor() * Projectile.Opacity, 0, orbs.Size() / 2f, Projectile.scale * 0.45f, 0, 0);
+                    SB.Draw(kiraStar, pos, null, GetTrailColor() * Projectile.Opacity, 0, kiraStar.Size() / 2f, Projectile.scale * 0.15f * (1 - ratiosScale), 0, 0);
 
                     break;
 
@@ -498,10 +498,10 @@ namespace LostbeltTraveler.Projs.General
                     kiraStar = LostbeltModAssets.Particle_KiraStarGlow.Value;
                     ring = LostbeltModAssets.Particle_RingHard.Value;
                     orbs = LostbeltModAssets.Particle_HRShinyOrbSmall.Value;
-                    SB.Draw(ring, pos, null, Color.Violet * Projectile.Opacity, 0, ring.ToOrigin(), Projectile.scale * 0.45f, 0, 0);
-                    SB.Draw(orbs, pos, null, Color.Lerp(Color.DarkViolet, Color.Violet, 0.5f) * Projectile.Opacity, 0, orbs.ToOrigin(), Projectile.scale * 0.35f, 0, 0);
-                    SB.Draw(orbs, pos, null, Color.Lerp(Color.DarkViolet, Color.Violet, 0.5f) * Projectile.Opacity, 0, orbs.ToOrigin(), Projectile.scale * 0.25f, 0, 0);
-                    SB.Draw(kiraStar, pos, null, Color.Violet * Projectile.Opacity, 0, kiraStar.ToOrigin(), Projectile.scale * 0.15f * (1 - ratiosScale), 0, 0);
+                    SB.Draw(ring, pos, null, Color.Violet * Projectile.Opacity, 0, ring.Size() / 2f, Projectile.scale * 0.45f, 0, 0);
+                    SB.Draw(orbs, pos, null, Color.Lerp(Color.DarkViolet, Color.Violet, 0.5f) * Projectile.Opacity, 0, orbs.Size() / 2f, Projectile.scale * 0.35f, 0, 0);
+                    SB.Draw(orbs, pos, null, Color.Lerp(Color.DarkViolet, Color.Violet, 0.5f) * Projectile.Opacity, 0, orbs.Size() / 2f, Projectile.scale * 0.25f, 0, 0);
+                    SB.Draw(kiraStar, pos, null, Color.Violet * Projectile.Opacity, 0, kiraStar.Size() / 2f, Projectile.scale * 0.15f * (1 - ratiosScale), 0, 0);
 
                     break;
 
@@ -509,9 +509,9 @@ namespace LostbeltTraveler.Projs.General
                     kiraStar = LostbeltModAssets.Particle_KiraStarGlow.Value;
                     ring = LostbeltModAssets.Particle_RingHard.Value;
                     orbs = LostbeltModAssets.Particle_HRShinyOrbSmall.Value;
-                    SB.Draw(ring, pos, null, GetTrailColor() * Projectile.Opacity, 0, ring.ToOrigin(), Projectile.scale * 0.45f, 0, 0);
-                    SB.Draw(orbs, pos, null, GetTrailColor() * Projectile.Opacity, 0, orbs.ToOrigin(), Projectile.scale * 0.35f, 0, 0);
-                    SB.Draw(kiraStar, pos, null, GetTrailColor() * Projectile.Opacity, 0, kiraStar.ToOrigin(), Projectile.scale * 0.15f * (1 - ratiosScale), 0, 0);
+                    SB.Draw(ring, pos, null, GetTrailColor() * Projectile.Opacity, 0, ring.Size() / 2f, Projectile.scale * 0.45f, 0, 0);
+                    SB.Draw(orbs, pos, null, GetTrailColor() * Projectile.Opacity, 0, orbs.Size() / 2f, Projectile.scale * 0.35f, 0, 0);
+                    SB.Draw(kiraStar, pos, null, GetTrailColor() * Projectile.Opacity, 0, kiraStar.Size() / 2f, Projectile.scale * 0.15f * (1 - ratiosScale), 0, 0);
 
                     break;
 
@@ -519,9 +519,9 @@ namespace LostbeltTraveler.Projs.General
                     kiraStar = LostbeltModAssets.Particle_KiraStarGlow.Value;
                     ring = LostbeltModAssets.Particle_RingHard.Value;
                     orbs = LostbeltModAssets.Particle_HRShinyOrbSmall.Value;
-                    SB.Draw(ring, pos, null, GetTrailColor() * Projectile.Opacity, 0, ring.ToOrigin(), Projectile.scale * 0.45f, 0, 0);
-                    SB.Draw(orbs, pos, null, GetTrailColor() * Projectile.Opacity, 0, orbs.ToOrigin(), Projectile.scale * 0.45f, 0, 0);
-                    SB.Draw(kiraStar, pos, null, GetTrailColor() * Projectile.Opacity, 0, kiraStar.ToOrigin(), Projectile.scale * 0.15f * (1 - ratiosScale), 0, 0);
+                    SB.Draw(ring, pos, null, GetTrailColor() * Projectile.Opacity, 0, ring.Size() / 2f, Projectile.scale * 0.45f, 0, 0);
+                    SB.Draw(orbs, pos, null, GetTrailColor() * Projectile.Opacity, 0, orbs.Size() / 2f, Projectile.scale * 0.45f, 0, 0);
+                    SB.Draw(kiraStar, pos, null, GetTrailColor() * Projectile.Opacity, 0, kiraStar.Size() / 2f, Projectile.scale * 0.15f * (1 - ratiosScale), 0, 0);
 
                     break;
             }

@@ -7,7 +7,6 @@ using LostbeltTraveler.Globals.Database.Localization;
 using LostbeltTraveler.Globals.Executor;
 using LostbeltTraveler.Globals.Keybinds;
 using LostbeltTraveler.Globals.Players;
-using LostbeltTraveler.Items.Armor.Shinobi;
 using LostbeltTraveler.Rarity.RarityDrawHandler;
 using LostbeltTraveler.Rarity.RarityShinyMethod;
 using ReLogic.Graphics;
@@ -108,7 +107,6 @@ namespace LostbeltTraveler.Globals.Instances.Items
                         tooltips.CreateTooltipDirect((path + "NotEaten").ToLangValue(), Color.SkyBlue);
                 }
             }
-            ExecutorMonkShinobi(item, ref tooltips);
             ExecutorWeaponExecuteTypes(item, ref tooltips);
             //标记物品未完成
             if (item.Lostbelt().NotFinished)
@@ -149,27 +147,6 @@ namespace LostbeltTraveler.Globals.Instances.Items
                 tooltips.CreateTooltipDirect(value, color, LineName: item.Lostbelt().ItemBelongTo + "Name");
             }
 
-        }
-        public void ExecutorMonkShinobi(Item item, ref List<TooltipLine> tooltips)
-        {
-            //因为各种原因导致的史山
-            if (LocalPlayer.Lostbelt().monkExecutor)
-            {
-                if (item.type == ItemID.MonkStaffT1)
-                {
-                    string path = Mod.GetLocalizationKey($"Items.Armor.MonkHead.SleepyOctBuff").ToLangValue();
-                    string path2 = Mod.GetLocalizationKey($"Items.Armor.{nameof(ShinobiHead)}.WeaponBuff").ToLangValue();
-                    tooltips.CreateTooltipDirect(path2, Color.Bisque, null, "ShinobiBuffTitle");
-                    tooltips.CreateTooltipDirect(path, Color.GreenYellow, null, "ShinobiBuff", -1, "20%", "15%", "20%");
-                }
-                if (item.type == ItemID.MonkStaffT3)
-                {
-                    string path = Mod.GetLocalizationKey($"Items.Armor.MonkHead.DragonFuryBuff").ToLangValue();
-                    string path2 = Mod.GetLocalizationKey($"Items.Armor.{nameof(ShinobiHead)}.WeaponBuff").ToLangValue();
-                    tooltips.CreateTooltipDirect(path2, Color.Bisque, null, "ShinobiBuffTitle");
-                    tooltips.CreateTooltipDirect(path, Color.Thistle, null, "ShinobiBuff", -1, "35%", "15%", "200%");
-                }
-            }
         }
         public void ExecutorWeaponExecuteTypes(Item item, ref List<TooltipLine> tooltips)
         {
@@ -405,7 +382,10 @@ namespace LostbeltTraveler.Globals.Instances.Items
         {
             { ItemType<FinalBar>() , ShinyRarityType.Final }
         };
-
+        public override bool PreDrawTooltip(Item item, ReadOnlyCollection<TooltipLine> lines, ref int x, ref int y)
+        {
+            return base.PreDrawTooltip(item, lines, ref x, ref y);
+        }
         public override void PostDrawTooltipLine(Item item, DrawableTooltipLine line)
         {
             if (LocalPlayer.Lostbelt().cycleMadnessCrit > 0 && LocalPlayer.Lostbelt().cycleMadnessLevel > 0)
