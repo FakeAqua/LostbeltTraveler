@@ -80,6 +80,10 @@ Typeless: {
 	LostbeltStaffProj.DisplayName: Lostbelt Staff Proj
 	FragmentLight.DisplayName: Fragment Light
 	TomorrowTorch.DisplayName: Tomorrow Torch
+	GunwitchDust.DisplayName: Gunwitch Dust
+	HuntwitchTrial.DisplayName: Huntwitch Trial
+	MeteoriteHeavySwordMeteor.DisplayName: Meteorite Heavy Sword Meteor
+	TlipocaReapHeal.DisplayName: Tlipoca Reap Heal
 }
 
 Executor: {
@@ -338,6 +342,7 @@ Ranged: {
 	ReVisualRecoilProj.DisplayName: Re Visual Recoil Proj
 	BurningLifeProj.DisplayName: Burning Life Proj
 	BurningLifeVolcano.DisplayName: Burning Life Volcano
+	VineStoneProj.DisplayName: Vine Stone Proj
 }
 
 Magic: {
@@ -378,6 +383,9 @@ Magic: {
 	AbyssalWorldBolt.DisplayName: Abyssal World Bolt
 	AbyssalWorldHeldProj.DisplayName: Abyssal World Held Proj
 	BookofMattersProj.DisplayName: Bookof Matters Proj
+	KiraStarWeaponProj.DisplayName: Kira Star Weapon Proj
+	VineNecklaceBullet.DisplayName: Vine Necklace Bullet
+	VineNecklaceHeldProj.DisplayName: Vine Necklace Held Proj
 }
 
 Melee: {
@@ -491,6 +499,11 @@ Melee: {
 	GlacialAnthemSnowflake.DisplayName: Glacial Anthem Snowflake
 	EnchantedSawtoothSharkHeldProj.DisplayName: Enchanted Sawtooth Shark Held Proj
 	VineMonumentHeldProj.DisplayName: Vine Monument Held Proj
+	MeteoriteHeavySwordHeldProj.DisplayName: Meteorite Heavy Sword Held Proj
+	StardustHeavySwordHeldProj.DisplayName: Stardust Heavy Sword Held Proj
+	StardustHeavySwordStardust.DisplayName: Stardust Heavy Sword Stardust
+	TepeyollotBomb.DisplayName: Tepeyollot Bomb
+	TepeyollotlHeldProj.DisplayName: Tepeyollotl Held Proj
 }
 
 Pets: {
@@ -505,4 +518,9 @@ Pets: {
 	DiverProj.DisplayName: Diver Proj
 	CastoriaProj.DisplayName: Castoria Proj
 	LouhiProj.DisplayName: Louhi Proj
+}
+
+Summon: {
+	EmberstarLashProj.DisplayName: Emberstar Lash Proj
+	VineRodMinion.DisplayName: Vine Rod Minion
 }

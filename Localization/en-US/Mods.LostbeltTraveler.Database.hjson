@@ -8,26 +8,26 @@ PrefixData: {
 
 PocketMirrorModiflication:
 	'''
-	Lostbelt Journey: While equipped, press the Interact key to teleport back to the spawn point
-	You can enable or disable this function through accessory visibility
-	Takes effect by default when placed in vanity slot
+	Lostbelt Traveler:
+	Press the <SCARLETMOD:MODKEY> to teleport back to the spawn point while equipping
+	Can be toggle by accessory visibility, or placed in vanity slot
 	'''
 ParryTeacher: ""
 
 GenericText: {
 	BuffDetail: Hold Alt for details
 	// SwitchDetail: ""
-	HoldShiftAndRightClick: Hold Shift and right-click to switch
+	HoldShiftAndRightClick: Hold Shift and Right Click to switch
 	ApplyDoT: Allows applying {0}
 
 	SwitchWeapon: {
-		Tooltip: Hold and press the Interact key to switch forms
-		Visual: Hold and press the Interact key to change visual effects
+		Tooltip: Holding and press <SCARLETMOD:MODKET> to switch
+		Visual: Holding and press <SCARLETMOD:MODKEY> to change visual effects
 		AllFix: Also applies to: {0}
 		Condition: Switch prerequisite: Defeat <{0}>
 	}
 
-	LostbeltJourneyText: Lostbelt Journey:
+	LostbeltJourneyText: Lostbelt Traveler:
 }
 
 DownedContidionList: {
@@ -47,31 +47,31 @@ CustomDeathReason.Suicide: Someone's dead.
 
 ExecutorDamageClass: {
 	DisplayName: Executor Damage Class
-	Progress: ""
-	StrikeTitle: ""
-	ForceTacticleExecution: ""
-	ForceAutomaticExecution: ""
+	Progress: Execution Progress: {0} / {1}
+	StrikeTitle: Execution Strike
+	ForceTacticleExecution: Press <SCARLETMOD:MODKEY> to trigger execution strike
+	ForceAutomaticExecution: Execution strike triggers automatically
 	Companion: ""
 
 	WeaponType: {
-		Throw: ""
-		ColdSteel: ""
-		Firearm: ""
-		Caster: ""
-		Assistance: ""
-		Misc: ""
+		Throw: Throwable
+		ColdSteel: Cold Steel
+		Firearm: Firearm
+		Caster: Caster
+		Assistance: Assistance
+		Misc: Special
 	}
 
 	Prefix: {
 		Alterego.DisplayName: Alterego
 		Digital.DisplayName: Digital
-		Evolutional.DisplayName: Evolutional
+		Evolutional.DisplayName: Revolutional
 		Fake.DisplayName: Fake
 		Foreigner.DisplayName: Foreigner
 		Mysterious.DisplayName: Mysterious
 		Phantasmic.DisplayName: Phantasmic
 		ExecutionDamageLine: "{0}% Execution Damage"
-		CritDamageLine: "{0}Critical Strike Damage"
+		CritDamageLine: "{0} Critical Strike Damage"
 		DefenseReduceLine: "{0} Defense"
 	}
 }

@@ -9,17 +9,17 @@ namespace LostbeltTraveler.Items.Armor.Diver
     [AutoloadEquip(EquipType.Legs)]
     public class DiverLegs : LostbeltArmor
     {
-        public float CritChance = 5f;
+        public float CritChance = .15f;
         public override void ExSD()
         {
-            Item.defense = 4;
+            Item.defense = Item.FastSetArmorDefense(23, 2);
             Item.SetUpRarityPrice(ItemRarityID.Orange);
             Item.Lostbelt().drawBuffIconAndDetail = true;
         }
-        public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(CritChance + "%");
+        public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(CritChance.ToPercent());
         public override void UpdateEquip(Player player)
         {
-            player.GetCritChance<GenericDamageClass>() += CritChance;
+            player.moveSpeed += CritChance;
         }
     }
 }

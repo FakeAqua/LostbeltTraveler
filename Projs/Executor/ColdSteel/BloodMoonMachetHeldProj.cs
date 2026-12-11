@@ -250,6 +250,7 @@ namespace LostbeltTraveler.Projs.Executor.ColdSteel
             SB.Draw(tex, drawPosition, null, c, drawRotation, ori, Projectile.scale, flipSprite, 0);
             return false;
         }
+
         public void DrawThisSmear()
         {
             SB.EnterShaderArea();

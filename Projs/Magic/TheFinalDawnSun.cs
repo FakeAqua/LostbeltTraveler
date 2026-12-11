@@ -58,7 +58,8 @@ namespace LostbeltTraveler.Projs.Magic
                 {
 
                     ScarletSound(LostbeltSoundAssets.Misc_AirCharge, Projectile.Center);
-                    ScreenShakeSystem.AddScreenShakes(Projectile.Center, 10, 10, RandRotTwoPi, RandRotTwoPi);
+                    ScreenDarknessSystem.AddScreenDarkness(.8f, 2, 20, 30, Owner, EaseInCubic, EaseInOutQuad);
+                    ScreenShakeSystem.AddScreenShakes(Owner.Center, 10, 10, RandRotTwoPi, RandRotTwoPi);
                 }
                 Rectangle r = Utils.CenteredRectangle(Projectile.Center, new Vector2(600, Main.screenHeight * 10));
                 float opacProgress = EaseInOutQuad(Helper.GetAniProgress(1));

@@ -17,4 +17,18 @@ namespace LostbeltTraveler.Globals.Classes
         }
         public virtual void ExSD() { }
     }
+    public abstract class LostbeltItemClassAlt : ModItem, ILocalizedModType
+    {
+        public virtual string Matcher => string.Empty;
+        public new string LocalizationCategory => AssetsMatcher.Items.LocalizedHelper(Matcher);
+        public override string Texture => Matcher + Name;
+        public override void SetDefaults()
+        {
+            Item.width = Item.height = 16;
+            ExSD();
+            Item.Lostbelt().CanDrawIcon = true;
+        }
+        public virtual void ExSD() { }
+
+    }
 }

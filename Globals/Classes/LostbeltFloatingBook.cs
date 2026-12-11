@@ -56,19 +56,33 @@ namespace LostbeltTraveler.Globals.Classes
             //控制漂浮书本的位置。
             Vector2 targetMountedPosition = Owner.GetToMouseVector2(Projectile.Center) * 150f;
             Projectile.velocity = Vector2.Lerp(Projectile.velocity, targetMountedPosition.ToSafeNormalize(), .05f);
-            float tarRot = Projectile.velocity.ToRotation();
-            float beginRot = Projectile.rotation;
-            float value = WrapAngle(tarRot - beginRot);
-            Projectile.rotation = beginRot + value;
+            
             bool reverse = !Helper.IsDone[0] && !Owner.IsHolding(OriginalItemID) || Owner.controlUseTile;
             float ratios = Utils.GetLerpValue(0, 45, Owner.LocalMouseWorld().Distance(Owner.Center), true);
             Vector2 tarPos = Owner.MountedCenter + Owner.Center.GetNormalVector2(Main.MouseWorld).ToSafeNormalize() * 45 * ratios;
             if (reverse)
                 tarPos = Owner.MountedCenter + Owner.Center.GetNormalVector2(Main.MouseWorld).ToSafeNormalize() * 0;
-            Projectile.Center = Vector2.Lerp(Projectile.Center, tarPos, .05f);
-            Projectile.position.Y += (float)(Math.Sin(Main.GlobalTimeWrappedHourly * 1.1f) * 0.5f);
-            Projectile.spriteDirection = Projectile.direction = (Owner.LocalMouseWorld().X - Projectile.Center.X > 0).ToDirectionInt();
-
+            if(!IsLeftUsing)
+            {
+                tarPos = Owner.MountedCenter - Vector2.UnitX * Owner.direction * 40;
+                Projectile.Center = Vector2.Lerp(Projectile.Center, tarPos, .05f);
+                Projectile.position.Y += (float)(Math.Sin(Main.GlobalTimeWrappedHourly * 1.1f) * 0.5f);
+                Projectile.spriteDirection = Projectile.direction = (Projectile.Center.X - Owner.Center.X > 0).ToDirectionInt();
+            }
+            else
+            {
+                Projectile.Center = Vector2.Lerp(Projectile.Center, tarPos, .05f);
+                Projectile.spriteDirection = Projectile.direction = (Owner.LocalMouseWorld().X - Projectile.Center.X > 0).ToDirectionInt();
+            }
+            
+                float tarRot = Projectile.velocity.ToRotation();
+            if (!IsLeftUsing)
+            {
+                tarRot = Projectile.spriteDirection>0? 0:Pi;
+            }
+            float beginRot = Projectile.rotation;
+            float value = WrapAngle(tarRot - beginRot);
+            Projectile.rotation = beginRot + value;
             if (IsLeftUsing)
             {
                 Owner.ChangeDir(Projectile.direction);

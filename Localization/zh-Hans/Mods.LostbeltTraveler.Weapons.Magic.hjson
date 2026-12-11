@@ -159,3 +159,13 @@ BookofMatters: {
 	DisplayName: 物质法书
 	Tooltip: 物质神的力量与你同在
 }
+
+KiraStarWeapon: {
+	// DisplayName: Kira Star Weapon
+	// Tooltip: ""
+}
+
+VineNecklace: {
+	// DisplayName: Vine Necklace
+	// Tooltip: ""
+}

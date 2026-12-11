@@ -7,3 +7,13 @@ ShardSpitter: {
 	DisplayName: Shard Spitter
 	Tooltip: ""
 }
+
+EmberstarLash: {
+	DisplayName: Emberstar Lash
+	Tooltip: ""
+}
+
+VineRod: {
+	DisplayName: Vine Rod
+	Tooltip: ""
+}

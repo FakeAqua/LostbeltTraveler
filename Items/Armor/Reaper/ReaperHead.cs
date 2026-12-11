@@ -23,11 +23,14 @@ namespace LostbeltTraveler.Items.Armor.Reaper
         }
         public float DamageAdd = 0.15f;
         public int CritAdd = 15;
-        public static int MaidReaperMaxHealCooldown = 10;
+        public float CritDamage = 0.15f;
+        public static int MaidReaperMaxHealCooldown = 8;
         public static float TlipocaScytheDamage = .15f;
         public static int TlipocaScytheCrits = 15;
         public static float TlipocaCritDamage = .15f;
-        public static int TlipocaDefense = 30;
+        public static int TlipocaDefense = 25;
+        public static int ReaperHeal = 50;
+        public static float MininumHealPercent = .1f;
         public int LifeRegenSpeed = 4;
         public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(DamageAdd.ToPercent(), CritAdd + "%");
         public int Defense = 50;
@@ -49,7 +52,8 @@ namespace LostbeltTraveler.Items.Armor.Reaper
                 player.statDefense -= Defense;
                 return;
             }
-            player.setBonus += "\n" + this.GetLocalization("SetBonus").Value;
+            player.setBonus += "\n" + this.GetLocalization("SetBonus").WithFormatArgs(CritDamage.ToPercent(), LifeRegenSpeed.ToLifeRegenFormat(), ReaperHeal, MaidReaperMaxHealCooldown, MininumHealPercent.ToPercent()).Value;
+            player.Lostbelt().critDamageExecutor += CritDamage;
             player.Lostbelt().maidReaperArmor = true;
             player.Lostbelt().lifeRegenPool += LifeRegenSpeed;
         }

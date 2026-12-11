@@ -16,3 +16,13 @@ ShardSpitter: {
 		“我会礼貌地……把他们撕成碎片。”
 		'''
 }
+
+EmberstarLash: {
+	// DisplayName: Emberstar Lash
+	// Tooltip: ""
+}
+
+VineRod: {
+	// DisplayName: Vine Rod
+	// Tooltip: ""
+}

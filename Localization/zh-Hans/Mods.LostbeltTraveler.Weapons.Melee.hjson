@@ -385,9 +385,8 @@ PrismBlade: {
 	Tooltip:
 		'''
 		释放绚丽的水晶冲击
-		所有攻击对剩余{0}生命以上的敌人造成{2}伤害
+		真近战攻击对剩余{0}生命以上的敌人造成{2}伤害
 		真近战攻击剩余{1}生命以下的敌人时治疗你{3}生命
-		用于合成时可视作[i:Meowmere]喵刀
 		'''
 }
 
@@ -438,4 +437,19 @@ VineMonument: {
 LeafStorm: {
 	// DisplayName: Leaf Storm
 	// Tooltip: ""
+}
+
+MeteoriteHeavySword: {
+	DisplayName: 陨星大剑
+	Tooltip: 命中时召唤陨石
+}
+
+StardustGreatsword: {
+	DisplayName: 星尘大剑
+	Tooltip: 挥舞时链接星辰
+}
+
+Tepeyollotl: {
+	DisplayName: 山之心脏
+	Tooltip: 引爆被击中的敌人
 }

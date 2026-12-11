@@ -36,6 +36,7 @@ namespace LostbeltTraveler.Globals.Players
         public bool diverArmor = false;
         public bool petDraco = false;
         public bool dragonHunter = false;
+        public bool dragonHunterBan = false;
         public bool emblemColdSteel = false;
         public bool emblemFirearm = false;
         public bool emblemGalaxy = false;
@@ -71,6 +72,7 @@ namespace LostbeltTraveler.Globals.Players
         public bool LightofHorizon = false;
         public bool loveRing = false;
         public bool maidReaperArmor = false;
+        public bool maidReaperReap = false;
         public bool mayaPumper = false;
         public bool mayaPumperParty = false;
 
@@ -83,7 +85,6 @@ namespace LostbeltTraveler.Globals.Players
         public bool protectorMoonglow = false;
         public bool protectorShiver = false;
         public bool raincoatExecutor = false;
-        public bool redDragonKnight = false;
         public bool royalGel = false;
         public bool sacarbWings = false;
         public bool theDragonBallSwordMode = false;
@@ -117,6 +118,7 @@ namespace LostbeltTraveler.Globals.Players
         public int cycleMadnessCrit = 0;
         public int desterrannachtStack = 0;
         public int dotMultCount = -1;
+        public int dragonHunterIndex = 0;
         public int drawUseableItemIcon = -1;
         public int executorSwordMarkLevel = -1;
         public int flybackhandBuffTime = 0;
@@ -133,6 +135,7 @@ namespace LostbeltTraveler.Globals.Players
         public int LifeBalloonAccJumps;
         public int frostHealing = 0;
         public int maidReaperIndex = -1;
+        public int maidReaperHealTime = 0;
         public int manaSavingsJar = 0;
         public int mayaPumperDashType = -1;
         public int NoSlowFall = 0;

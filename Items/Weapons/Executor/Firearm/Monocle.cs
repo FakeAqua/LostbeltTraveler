@@ -66,7 +66,7 @@ namespace LostbeltTraveler.Items.Weapons.Executor.Firearm
             TooltipLine titleLine = new TooltipLine(Mod, "StrikeTitle", titleText);
             List<SideTextPanelData> list =
                 [
-                new SideTextPanelData(titleLine,1,SupportWeaponBuff),
+                new SideTextPanelData(titleLine,1),
                     ];
             string[] textBundle = detailText.Split('\n');
             for (int i = 0; i < textBundle.Length; i++)

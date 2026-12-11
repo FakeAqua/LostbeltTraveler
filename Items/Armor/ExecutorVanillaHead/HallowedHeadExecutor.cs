@@ -18,15 +18,16 @@ namespace LostbeltTraveler.Items.Armor.ExecutorVanillaHead
             Item.defense = 16;
             Item.SetUpRarityPrice(ItemRarityID.Pink);
         }
-        public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(Damage.ToPercent(), Crti + "%", CritDamage.ToPercent());
+        public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(Damage.ToPercent(), Crti + "%");
         public override bool IsArmorSet(Item head, Item body, Item legs)
         {
             return head.type == Type && body.type == ItemID.HallowedPlateMail && legs.type == ItemID.HallowedGreaves;
         }
         public override void UpdateArmorSet(Player player)
         {
-            player.setBonus += "\n" + this.GetLocalization("SetBonus").Value;
+            player.setBonus += "\n" + this.GetLocalization("SetBonus").WithFormatArgs(CritDamage.ToPercent()).Value;
             //神了瑞德
+            player.Lostbelt().critDamageExecutor += CritDamage;
             player.onHitDodge = true;
             player.armorEffectDrawShadow = true;
         }
@@ -34,7 +35,6 @@ namespace LostbeltTraveler.Items.Armor.ExecutorVanillaHead
         {
             player.GetDamage<ExecutorDamageClass>() += Damage;
             player.GetCritChance<ExecutorDamageClass>() += Crti;
-            player.Lostbelt().critDamageExecutor += CritDamage;
         }
         public override void AddRecipes()
         {

@@ -61,3 +61,8 @@ BurningLife: {
 	DisplayName: Burning Life
 	Tooltip: ""
 }
+
+VineStone: {
+	DisplayName: Vine Stone
+	Tooltip: ""
+}

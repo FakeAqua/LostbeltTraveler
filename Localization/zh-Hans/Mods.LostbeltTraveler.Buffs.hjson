@@ -340,3 +340,18 @@ TheFinalDawnBuff: {
 	DisplayName: 喷发
 	Description: 你感到你的身体如同火焰般沸腾
 }
+
+VineRodBuff: {
+	// DisplayName: Vine Rod Buff
+	// Description: Mods.LostbeltTraveler.Buffs.VineRodBuff.Description
+}
+
+EmberstarLashBuff: {
+	// DisplayName: Emberstar Lash Buff
+	// Description: Mods.LostbeltTraveler.Buffs.EmberstarLashBuff.Description
+}
+
+RockSpineWhipBuff: {
+	// DisplayName: Rock Spine Whip Buff
+	// Description: Mods.LostbeltTraveler.Buffs.RockSpineWhipBuff.Description
+}

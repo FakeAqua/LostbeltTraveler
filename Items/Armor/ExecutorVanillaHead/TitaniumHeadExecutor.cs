@@ -23,7 +23,7 @@ namespace LostbeltTraveler.Items.Armor.ExecutorVanillaHead
         {
             return head.type == Type && body.type == ItemID.TitaniumBreastplate && legs.type == ItemID.TitaniumLeggings;
         }
-        public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(Damage.ToPercent(), Crit + "%", CritDamage.ToPercent());
+        public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(Damage.ToPercent(), Crit + "%");
         public override void UpdateEquip(Player player)
         {
             player.GetDamage<ExecutorDamageClass>() += Damage;
@@ -32,9 +32,10 @@ namespace LostbeltTraveler.Items.Armor.ExecutorVanillaHead
         }
         public override void UpdateArmorSet(Player player)
         {
-            player.setBonus += "\n" + this.GetLocalization("SetBonus").WithFormatArgs(ShardDamage).Value;
+            player.setBonus += "\n" + this.GetLocalization("SetBonus").WithFormatArgs(CritDamage.ToPercent(), ShardDamage).Value;
             player.armorEffectDrawShadow = true;
             player.Lostbelt().titaniumHeadExecutor = true;
+            player.Lostbelt().critDamageExecutor += CritDamage;
         }
         public override void AddRecipes()
         {

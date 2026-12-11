@@ -19,7 +19,7 @@ namespace LostbeltTraveler.Globals.Graphics.Metaballs
             {
                 Time++;
                 Center += Velocity;
-                Velocity *= 0.9f;
+                Velocity *= 0.95f;
                 Scale = Lerp(BeginScale, 0f, EaseOutCubic(Time / (float)MaxTime));
             }
         }
@@ -56,7 +56,7 @@ namespace LostbeltTraveler.Globals.Graphics.Metaballs
             public void Update()
             {
                 Time++;
-                Scale = new Vector2(0.5f, 0.5f) * Lerp(0f, BeginScale, EaseOutBack(Time / (float)MaxTime));
+                Scale = new Vector2(0.5f, 0.5f) * Lerp(0f, BeginScale, EaseOutCubic(Time / (float)MaxTime));
             }
             public void SetUpStar()
             {
@@ -79,7 +79,7 @@ namespace LostbeltTraveler.Globals.Graphics.Metaballs
             }
 
         }
-        public override Color EdgeColor => Color.Lerp(Color.AliceBlue, Color.RoyalBlue, 0.65f);
+        public override Color EdgeColor => Color.Lerp(Color.LightSkyBlue, Color.CornflowerBlue, 0.45f);
         public override bool SetPority => false;
         public static List<SharpTearCleanParticle> SharpTearsList = [];
         public static List<SharpCrossStarParticle> SharpCrossStarList = [];
@@ -100,7 +100,7 @@ namespace LostbeltTraveler.Globals.Graphics.Metaballs
                 SharpCrossStarList[i].Update();
                 if (SharpCrossStarList[i].Time >= SharpCrossStarList[i].LifeTime)
                 {
-                    SharpCrossStarList[i].SetUpStar();
+                    //SharpCrossStarList[i].SetUpStar();
                     SharpCrossStarList.RemoveAt(i);
                 }
             }
@@ -141,8 +141,8 @@ namespace LostbeltTraveler.Globals.Graphics.Metaballs
 
                 for (int i = 0; i < CircleList.Count; i++)
                 {
-                    Texture2D tex = LostbeltModAssets.Particle_SmokeAlt.Value;
-                    Rectangle frame = tex.Frame(4, 4, 1, 2);
+                    Texture2D tex = LostbeltModAssets.Texture_WhiteCircle.Value;
+                    Rectangle frame = tex.Frame();
                     Main.spriteBatch.Draw(tex, CircleList[i].Center - Main.screenPosition, frame, Color.White, 0, frame.Size() / 2f, CircleList[i].Scale, SpriteEffects.None, 0f);
                 }
             }

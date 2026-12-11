@@ -2,6 +2,9 @@
 using LostbeltTraveler.Buffs.Debuffs;
 using LostbeltTraveler.Buffs.GoodBuffs;
 using LostbeltTraveler.Buffs.Status;
+using LostbeltTraveler.Cooldowns;
+using LostbeltTraveler.Core;
+using LostbeltTraveler.Core.Cooldowns;
 using LostbeltTraveler.Core.NetCode;
 using LostbeltTraveler.Core.ParticleECS;
 using LostbeltTraveler.Core.ScreenEffect;
@@ -14,7 +17,7 @@ using LostbeltTraveler.Globals.Graphics.Particles;
 using LostbeltTraveler.Globals.Keybinds;
 using LostbeltTraveler.Globals.Players.InnerCooldown.Methods;
 using LostbeltTraveler.Items.Accessories;
-using LostbeltTraveler.Items.Armor.RedDragonKnight;
+using LostbeltTraveler.Items.Armor.Reaper;
 using LostbeltTraveler.Items.Useables;
 using LostbeltTraveler.Items.Weapons.Executor.ColdSteel;
 using LostbeltTraveler.Items.Weapons.Executor.Misc;
@@ -26,7 +29,6 @@ using LostbeltTraveler.Projs.Ranged;
 using LostbeltTraveler.Rarity.RarityDrawHandler;
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -314,8 +316,10 @@ namespace LostbeltTraveler.Globals.Players
             ResetExecutorCheck();
             UpdateRedDragonKnight();
             UpdateSwordMark();
+            UpdateTlipocaReaper();
             UpdatePandorasBurgerCleanUp();
         }
+
 
         #region PostUpdate 辅助方法
         public void UpdatePandorasBurgerCleanUp()
@@ -550,31 +554,75 @@ namespace LostbeltTraveler.Globals.Players
         }
         public void UpdateRedDragonKnight()
         {
-            if (!redDragonKnight)
-                return;
-            if (Player.miscCounter % GetSeconds(RedDragonKnightHead.ProgressRegenTime) == 0 && Main.mouseLeft && !Player.IsInInventory() && Player.HeldItem.IsExecutorWeapon())
+        }
+        public int CurExecutionIndex = -1;
+        public void UpdateTlipocaReaper()
+        {
+            if (!maidReaperArmor)
             {
-                foreach (var keys in ExecutionListStored.Keys.ToList())
+                maidReaperReap = false;
+                return;
+            }
+            if (!Player.HeldItem.IsExecutorWeapon())
+            {
+                maidReaperReap = false;
+                return;
+            }
+            if (CanExecutionStrike && !maidReaperReap)
+            {
+                CurExecutionIndex = Player.HeldItem.type;
+                maidReaperReap = true;
+            }
+            if (maidReaperReap && !CanExecutionStrike && CurExecutionIndex == Player.HeldItem.type)
+            {
+                maidReaperReap = false;
+                CurExecutionIndex = -1;
+                if (maidReaperIndex != -1 && Main.npc[maidReaperIndex].IsLegal())
                 {
-                    if (LostbeltList.ExecuteRequests.TryGetValue(keys, out float value))
+                    NPC tar = Main.npc[maidReaperIndex];
+                    for (int i = 0; i < 36; i++)
                     {
-                        float add = value * RedDragonKnightHead.ProgressRegenCount;
-                        if (add == 0)
-                            add = 1f;
-                        LostbeltMethods.AddExecutionTimeDirectly(Player, keys, add);
-                        //Player.AddExecutionTimeDirectly(keys, add);
+                        Vector2 pos = tar.Center.ToRandCirclePos(3.6f);
+                        Vector2 vel = RandVelTwoPi(0.9f, 6.4f);
+                        BloodyMetaball.SpawnParticle(pos, vel, 0.35f, RandRotTwoPi, true);
+                    }
+                    for (int i = 0; i < 36; i++)
+                    {
+                        Vector2 pos = tar.Center.ToRandCirclePos(3.6f);
+                        Vector2 vel = RandVelTwoPi(0.9f, 9.4f);
+                        BloodyMetaball.SpawnParticle(pos, vel * 2.7f, 0.75f, vel.ToRotation(), false);
+                        BloodyMetaball.SpawnParticle(pos, vel * 2.7f, 0.15f, RandRotTwoPi, true);
+                    }
+
+                    if (!Player.HasCooldown<TlipocaReaperCooldown>())
+                    {
+                        ScarletSound(LostbeltSoundAssets.Gaia_Explosion, Player.Center, .5f, 1, 0, 0);
+                        int healAmt = ReaperHead.ReaperHeal;
+                        maidReaperHealTime += 1;
+                        for (int i = 0; i < 4; i++)
+                        {
+                            Projectile proj = Projectile.NewProjectileDirect(Player.GetSource_FromThis(), tar.Center, RandVelTwoPi(6, 9), ProjectileType<TlipocaReapHeal>(), 0, 0, Player.whoAmI);
+                            proj.ai[2] = healAmt / 4;
+                        }
+                        Player.AddCooldown(ScarletContent.CooldownType<TlipocaReaperCooldown>(), GetSeconds(ReaperHead.MaidReaperMaxHealCooldown));
+                    }
+                    else
+                    {
+                        ScarletSound(LostbeltSoundAssets.Gaia_Explosion, Player.Center, .5f, 1, 0, 0);
+                        float p = Utils.GetLerpValue(10, 0, maidReaperHealTime, true);
+                        if (p == 0)
+                            p = ReaperHead.MininumHealPercent;
+                        int healAmt = (int)Math.Round((ReaperHead.ReaperHeal * p / 4), MidpointRounding.AwayFromZero);
+                        maidReaperHealTime += 1;
+                        for (int i = 0; i < 4; i++)
+                        {
+                            Projectile proj = Projectile.NewProjectileDirect(Player.GetSource_FromThis(), tar.Center, RandVelTwoPi(6, 9), ProjectileType<TlipocaReapHeal>(), 0, 0, Player.whoAmI);
+                            proj.ai[2] = healAmt;
+                        }
                     }
                 }
-                ScarletSound(SoundID.DD2_BetsyFireballShot, Player.Center, 1, 0, pitch: .2f, .1f);
-                for (int i = 0; i < 16; i++)
-                {
-                    Vector2 pos = Player.ToRandRec();
-                    ECSParticle.SmokeParticle(pos, -Vector2.UnitY, RandLerpColor(Color.DarkRed, Color.Red), 40, RandRotTwoPi, 1, 0.15f, blendstate: BlendState.AlphaBlend);
-                }
             }
-
         }
-
         public void UpdateSwordMark()
         {
             //判断是否佩戴处刑者剑章

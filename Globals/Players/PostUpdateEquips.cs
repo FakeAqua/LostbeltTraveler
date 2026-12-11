@@ -5,7 +5,6 @@ using LostbeltTraveler.Core;
 using LostbeltTraveler.Core.NetCode;
 using LostbeltTraveler.Core.ParticleECS;
 using LostbeltTraveler.Core.ScreenEffect;
-using LostbeltTraveler.Globals.Database.List;
 using LostbeltTraveler.Globals.Executor;
 using LostbeltTraveler.Globals.Keybinds;
 using LostbeltTraveler.Globals.Players.Dashes;
@@ -415,25 +414,6 @@ namespace LostbeltTraveler.Globals.Players
                 Player.GetCritChance<ExecutorDamageClass>() += ReaperHead.TlipocaScytheCrits;
                 Player.statDefense += ReaperHead.TlipocaDefense;
                 critDamageExecutor += ReaperHead.TlipocaCritDamage;
-            }
-
-            bool checkExecution = Player.CheckCurWeaponExecution(Player.HeldItem.type);
-            if (checkExecution)
-                return;
-            if (LostbeltKeybinds.GeneralActionKeybind.JustPressed && maidReaperIndex != -1 &&
-                Player.HeldItem.DamageType.CountsAsClass<ExecutorDamageClass>() && !Player.HasInnerCooldown(InnerCooldownType.TlipocaHeal) && Player.IsOwnerSide())
-            {
-                NPC npc = Main.npc[maidReaperIndex];
-                if (npc.IsLegal())
-                {
-                    ScarletSound(LostbeltSoundAssets.Tlipoca_SoulAbsorb, Player.Center, 0.85f, 1, 0.3f);
-                    float ratios = Clamp((float)ExecutionListStored[Player.HeldItem.type] / (float)LostbeltList.ExecuteRequests[Player.HeldItem.type], 0, 1);
-                    Projectile proj = Projectile.NewProjectileDirect(Player.GetSource_FromThis(), npc.Center, RandVelTwoPi(6, 9), ProjectileType<MaidReaperHeal>(), 0, 0, Player.whoAmI);
-                    proj.ai[2] = ratios;
-                    ((MaidReaperHeal)proj.ModProjectile).CurTarget = npc;
-                    Player.RemoveExecutionProgress(Player.HeldItem.type);
-                    Player.AddInnerCooldown(InnerCooldownType.TlipocaHeal, GetSeconds((int)Lerp(0, ReaperHead.MaidReaperMaxHealCooldown, ratios)));
-                }
             }
         }
 

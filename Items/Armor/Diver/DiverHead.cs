@@ -12,9 +12,10 @@ namespace LostbeltTraveler.Items.Armor.Diver
     public class DiverHead : LostbeltArmor
     {
         public float DamageAdd = .05f;
+        public float CritDamage = .05f;
         public override void ExSD()
         {
-            Item.defense = 6;
+            Item.defense = Item.FastSetArmorDefense(23, 0);
             Item.SetUpRarityPrice(ItemRarityID.Orange);
             Item.Lostbelt().drawBuffIconAndDetail = true;
         }
@@ -25,8 +26,9 @@ namespace LostbeltTraveler.Items.Armor.Diver
         public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(DamageAdd.ToPercent());
         public override void UpdateArmorSet(Player player)
         {
-            player.setBonus += "\n" + this.GetLocalization("SetBonus").Value;
+            player.setBonus += "\n" + this.GetLocalization("SetBonus").WithFormatArgs(CritDamage.ToPercent()).Value;
             player.Lostbelt().diverArmor = true;
+            player.Lostbelt().critDamageExecutor += CritDamage;
         }
         public override void UpdateEquip(Player player)
         {

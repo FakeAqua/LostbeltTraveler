@@ -3,7 +3,7 @@ using LostbeltTraveler.Buffs.Status;
 using LostbeltTraveler.Globals.Executor;
 using LostbeltTraveler.Items.Accessories;
 using LostbeltTraveler.Items.Armor;
-using LostbeltTraveler.Items.Armor.DragonHunter;
+using LostbeltTraveler.Items.Weapons.Ranged;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
@@ -22,8 +22,6 @@ namespace LostbeltTraveler.Globals.Players
             if (dragonHunter && !item.DamageType.CountsAsClass<ExecutorDamageClass>())
             {
                 crit = Player.GetTotalCritChance<ExecutorDamageClass>();
-                if (item.DamageType.CountsAsClass<RangedDamageClass>())
-                    crit += DragonHunterHead.RangedCrit;
             }
             if (EnchantedBundle() && item.type == ItemID.EnchantedSword)
             {
@@ -118,6 +116,20 @@ namespace LostbeltTraveler.Globals.Players
         }
         public override void ModifyShootStats(Item item, ref Vector2 position, ref Vector2 velocity, ref int type, ref int damage, ref float knockback)
         {
+            if (item.DamageType.CountsAsClass<RangedDamageClass>() && item.consumable && Player.HasItem(ItemType<VineStone>())&&item.type != ItemType<VineStone>())
+            {
+                int i = Player.FindItem(ItemType<VineStone>(),Player.inventory);
+                if (i != -1)
+                {
+                    Item stone = Player.inventory[i];
+                    if (stone.stack > 0)
+                    {
+                        Player.inventory[i].stack--;
+                        int dmg = Player.GetWeaponDamage(stone);
+                        Projectile.NewProjectileDirect(Player.GetSource_FromThis(), position, velocity.ToSafeNormalize()*stone.shootSpeed, stone.shoot, dmg, stone.knockBack, Player.whoAmI);
+                    }
+                }
+            }
             base.ModifyShootStats(item, ref position, ref velocity, ref type, ref damage, ref knockback);
         }
         public override void GetHealLife(Item item, bool quickHeal, ref int healValue)

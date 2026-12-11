@@ -19,8 +19,8 @@ namespace LostbeltTraveler.Projs.Melee
         public override string Texture => GetInstance<PrismBlade>().Texture;
         public override EnumDamageClass Category => EnumDamageClass.Melee;
         public AnimationStruct Helper = new(3);
-        public float Width = 1.15f;
-        public float Height = 1;
+        public float Width = 1.25f;
+        public float Height = 1.05f;
         public float TargetRotation = 0;
         public bool Flip = false;
         public float ArmRotation = 9;
@@ -335,7 +335,7 @@ namespace LostbeltTraveler.Projs.Melee
             Projectile.GetProjDrawInfo_Melee(out Texture2D tex, out Vector2 drawPosition, out float drawRotation, out Vector2 rotationPoint, out SpriteEffects flipSprite);
             drawPosition = Owner.GetFrontHandPosition(Player.CompositeArmStretchAmount.Full, ArmRotation - PiOver2) - Main.screenPosition;
             float easedProgress = EaseOutCubic(Helper.GetAniProgress(0));
-            float endPro = easedProgress;
+            float endPro;
             float pro = 0;
             if (!Helper.IsDone[0])
                 pro = easedProgress;

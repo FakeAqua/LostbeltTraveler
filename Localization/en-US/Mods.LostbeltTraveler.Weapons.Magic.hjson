@@ -121,3 +121,13 @@ BookofMatters: {
 	DisplayName: Bookof Matters
 	Tooltip: ""
 }
+
+KiraStarWeapon: {
+	DisplayName: Kira Star Weapon
+	Tooltip: ""
+}
+
+VineNecklace: {
+	DisplayName: Vine Necklace
+	Tooltip: ""
+}

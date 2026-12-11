@@ -15,6 +15,7 @@
 	<ItemGroup>
 	  <Folder Include="Assets\Texture\Projs\NPCs\" />
 	  <Folder Include="Items\Armor\Rwby\" />
+	  <Folder Include="Items\Tiles\Furnitures\" />
 	  <Folder Include="NPCs\Bosses\DyradEye\Projs\" />
 	</ItemGroup>
 

@@ -18,7 +18,7 @@ namespace LostbeltTraveler.Items.Armor.ExecutorVanillaHead
             Item.defense = 14;
             Item.SetUpRarityPrice(ItemRarityID.LightRed);
         }
-        public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(Crit + "%", CritDamage.ToPercent());
+        public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(Crit + "%");
         public override bool IsArmorSet(Item head, Item body, Item legs)
         {
             return head.type == Type && body.type == ItemID.MythrilChainmail && legs.type == ItemID.MythrilGreaves;
@@ -26,11 +26,11 @@ namespace LostbeltTraveler.Items.Armor.ExecutorVanillaHead
         public override void UpdateEquip(Player player)
         {
             player.GetCritChance<ExecutorDamageClass>() += Crit;
-            player.Lostbelt().critDamageExecutor += CritDamage;
         }
         public override void UpdateArmorSet(Player player)
         {
-            player.setBonus += "\n" + this.GetLocalization("SetBonus").WithFormatArgs(ArmorSetCrit + "%").Value;
+            player.setBonus += "\n" + this.GetLocalization("SetBonus").WithFormatArgs(CritDamage.ToPercent(), ArmorSetCrit + "%").Value;
+            player.Lostbelt().critDamageExecutor += CritDamage;
             player.GetCritChance<ExecutorDamageClass>() += ArmorSetCrit;
         }
         public override void AddRecipes()

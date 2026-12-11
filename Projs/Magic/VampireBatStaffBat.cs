@@ -54,14 +54,6 @@ namespace LostbeltTraveler.Projs.Magic
                     DoHoming();
                     break;
             }
-            if (Main.rand.NextBool(19))
-            {
-                ECSParticle.HRShinyOrb(Projectile.Center.ToRandCirclePosEdge(8), Projectile.velocity / 7f, RandLerpColor(Color.DarkRed, Color.Lerp(Color.Crimson, Color.Black, 0.2f)), 30, 1, 0.121f * Main.rand.NextFloat(.9f, 1.1f) * Projectile.scale, 0f, BlendState.NonPremultiplied);
-            }
-            if (Main.rand.NextBool(21))
-                ECSParticle.LightntingGlow(Projectile.Center.ToRandCirclePosEdge(8), Projectile.velocity / 7f, RandLerpColor(Color.DarkRed, Color.Red), 30, RandRotTwoPi, 0.21f * Main.rand.NextFloat(0.9f, 1.1f) * Projectile.scale, 6, BlendState.AlphaBlend);
-            if (Main.rand.NextBool(12))
-                ECSParticle.SmokeParticle(Projectile.Center.ToRandCirclePosEdge(8), Projectile.velocity / 7f, RandLerpColor(Color.DarkRed, Color.Lerp(Color.Crimson, Color.Black, 0.2f)), 30, RandRotTwoPi, 1, 0.20f * Main.rand.NextFloat(.5f, 1.1f) * Projectile.scale, Main.rand.NextBool(), BlendState.NonPremultiplied);
         }
         public void DoNone()
         {
@@ -79,6 +71,14 @@ namespace LostbeltTraveler.Projs.Magic
             if (Projectile.GetTargetSafe(out NPC target, true, 1000, true))
             {
                 Projectile.HomingTarget(target.Center, -1, 7, 10);
+                if (Main.rand.NextBool(19))
+                {
+                    ECSParticle.HRShinyOrb(Projectile.Center.ToRandCirclePosEdge(8), Projectile.velocity / 7f, RandLerpColor(Color.DarkRed, Color.Lerp(Color.Crimson, Color.Black, 0.2f)), 30, 1, 0.121f * Main.rand.NextFloat(.9f, 1.1f) * Projectile.scale, 0f, BlendState.NonPremultiplied);
+                }
+                if (Main.rand.NextBool(21))
+                    ECSParticle.LightntingGlow(Projectile.Center.ToRandCirclePosEdge(8), Projectile.velocity / 7f, RandLerpColor(Color.DarkRed, Color.Red), 30, RandRotTwoPi, 0.21f * Main.rand.NextFloat(0.9f, 1.1f) * Projectile.scale, 6, BlendState.AlphaBlend);
+                if (Main.rand.NextBool(12))
+                    ECSParticle.SmokeParticle(Projectile.Center.ToRandCirclePosEdge(8), Projectile.velocity / 7f, RandLerpColor(Color.DarkRed, Color.Lerp(Color.Crimson, Color.Black, 0.2f)), 30, RandRotTwoPi, 1, 0.20f * Main.rand.NextFloat(.5f, 1.1f) * Projectile.scale, Main.rand.NextBool(), BlendState.NonPremultiplied);
             }
             else
             {

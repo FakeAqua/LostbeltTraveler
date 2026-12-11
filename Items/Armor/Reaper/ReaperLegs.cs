@@ -14,13 +14,14 @@ namespace LostbeltTraveler.Items.Armor.Reaper
     [AutoloadEquip(EquipType.Legs)]
     public class ReaperLegs : LostbeltArmor
     {
+        public int Crit = 10;
         public float MoveSpeed = .25f;
         public override void SetStaticDefaults()
         {
             LostbeltList.ShinyRarityItemDictionary.Add(Type, ShinyRarityType.ScarletRed);
         }
-        public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(MoveSpeed.ToPercent());
-        public int Defense = 45;
+        public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(Crit + "%", MoveSpeed.ToPercent());
+        public int Defense = 50;
         public override void ExSD()
         {
             Item.defense = Defense;
@@ -45,6 +46,7 @@ namespace LostbeltTraveler.Items.Armor.Reaper
                 return;
 
             }
+            player.GetCritChance<GenericDamageClass>() += Crit;
             player.moveSpeed += MoveSpeed;
             player.aggro += 500;
         }

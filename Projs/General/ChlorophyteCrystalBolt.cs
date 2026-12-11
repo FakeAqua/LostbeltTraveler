@@ -20,9 +20,6 @@ namespace LostbeltTraveler.Projs.General
             Projectile.penetrate = -1;
             Projectile.SetupImmnuity(-1);
         }
-        public override void OnFirstFrame()
-        {
-        }
         public override void ProjAI()
         {
             if (Projectile.IsOutScreen())

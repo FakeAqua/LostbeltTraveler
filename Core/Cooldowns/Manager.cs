@@ -22,7 +22,7 @@ namespace LostbeltTraveler.Core.Cooldowns
         public static float OverallAlpha = 0;
         public static int FadeInOut;
         public static int MaxFade = 30;
-        public static int CDXSpacing = 64;
+        public static int CDXSpacing = 40;
         public static int AllCDY = 264;
         public static ScarletCooldown HoverCooldown;
         /// <summary>
@@ -99,7 +99,7 @@ namespace LostbeltTraveler.Core.Cooldowns
             Vector2 targetPos = new Vector2(24, AllCDY);
             for (int i = 0; i < ActiveCooldown.Count; i++)
             {
-                targetPos.X = 56 + CDXSpacing * i;//每一个CD的目标位置
+                targetPos.X = 56 + (CDXSpacing + 16) * i;//每一个CD的目标位置
                 ActiveCooldown[i].DrawPosition = Vector2.Lerp(ActiveCooldown[i].DrawPosition, targetPos, 0.15f);
             }
         }
@@ -142,10 +142,9 @@ namespace LostbeltTraveler.Core.Cooldowns
                     Texture2D cdtOver = CooldownTextureOutLine[ActiveCooldown[i].Type].Value;
                     //先底图本身
                     Rectangle frame = bg.Frame(2, 1, 1);
-                    sb.Draw(bg, ActiveCooldown[i].DrawPosition, frame, Color.Lerp(Color.Black, Color.White, .10f), 0, frame.Size() / 2f, 1, 0, 0);
+                    sb.Draw(bg, ActiveCooldown[i].DrawPosition, frame, ActiveCooldown[i].BackgroundColor, 0, frame.Size() / 2f, 1, 0, 0);
                     frame = bg.Frame(2, 1);
                     sb.Draw(bg, ActiveCooldown[i].DrawPosition, frame, Color.White, 0, frame.Size() / 2f, 1, 0, 0);
-                    //sb.Draw(cdt, ActiveCooldown[i].DrawPosition, null, Color.White, 0, cdt.Size() / 2f, ActiveCooldown[i].Scale, 0, 0);
                     sb.Draw(cdtOver, ActiveCooldown[i].DrawPosition, null, Color.White, 0, cdtOver.Size() / 2f, 1f, 0, 0);
                 }
                 if (ActiveCooldown[i].PreDrawTime(font))

@@ -26,7 +26,7 @@ RedDragonKnightHead: {
 	SetBouns:
 		'''
 		{0} increased executor critical strike damage
-		While attacking with an executor weapon, adds {2} Execution Progress to all executor weapons every {1} seconds
+		{1} increased execution progress stacking rates
 		'''
 }
 
@@ -82,112 +82,48 @@ FloretProtectorExecutor: {
 		'''
 }
 
-ShinobiBody: {
-	DisplayName: Shinobi Infiltrator's Torso Executor
-	Tooltip: "{0} increased executor critcal strike chance"
-}
-
-ShinobiHead: {
-	DisplayName: Shinobi Infiltrator's Helmet Executor
-	Tooltip: "{0} increased executor damage"
-	SetBonus:
-		'''
-		+{0} max sentry
-		Enhances Sleepy Octopus and Sky Dragon's Fury, and greatly improves Lightning Aura's effectiveness
-		Causes Sleepy Octopus, Sky Dragon's Fury, and Lightning Aura to deal only executor damage, benefiting from executor damage bonuses
-		Increases damage of all Lightning Aura canes by 500%
-		'''
-	WeaponBuff: Enhanced by armor:
-}
-
-ShinobiLegs: {
-	DisplayName: Shinobi Infiltrator's Pants Executor
-	Tooltip:
-		'''
-		{0} executor armor penetration
-		{1} increased movement speed
-		'''
-}
-
-MonkBody: {
-	DisplayName: Monk's Shirt Executor
-	Tooltip: "{0} increased executor critcal strike chance"
-}
-
-MonkHead: {
-	DisplayName: Monk's Bushy Brow Bald Cap Executor
-	Tooltip: "{0} increased executor damage"
-	SetBonus:
-		'''
-		+{0} max sentry
-		Enhances Sleepy Octopus and Sky Dragon's Fury, and greatly improves Lightning Aura's effectiveness
-		Causes Sleepy Octopus, Sky Dragon's Fury, and Lightning Aura to deal only executor damage, benefiting from executor damage bonuses
-		Increases damage of all Lightning Aura canes by 200%
-		'''
-	SleepyOctBuff:
-		'''
-		Increases damage by {0}, critical strike chance by {1}
-		Increases weapon size by {2}, significantly raises attack frequency
-		Continuously releases seeking magic orbs while swinging
-		Press the Interact key to swing the weapon and provide Heal to you and your teammates
-		Upon completing the interaction, continuously Heal yourself until near full health
-		Taking damage interrupts all healing effects	
-		'''
-	DragonFuryBuff:
-		'''
-		Increases damage by {0}, critical strike chance by {1}
-		Increases weapon size by {2}, significantly raises attack frequency
-		Calls down lightning on multiple nearby enemies while swinging
-		Press the Interact key to swing the weapon and provide Heal to you and your teammates
-		Upon completing the interaction, continuously Heal yourself until near full health
-		Taking damage interrupts all healing effects
-		'''
-}
-
-MonkLegs: {
-	DisplayName: Monk's Pants Executor
-	Tooltip:
-		'''
-		{0} executor armor penetration
-		{1} increased movement speed
-		'''
-}
-
 DiverBody: {
-	DisplayName: Diver's Chestplate
-	Tooltip: Increases executor critical strike damage by {0}
+	DisplayName: Diver Chestplate
+	Tooltip: "{0} increased critical strike chance"
 }
 
 DiverHead: {
-	DisplayName: Diver's Mask
-	Tooltip: Increases executor damage by {0}
-	SetBonus: Generates jellyfish that linger in the air along your movement trail
+	DisplayName: Diver Mask
+	Tooltip: "{0} increased executor damage"
+	SetBonus:
+		'''
+		{0} increased executor critical strike damage
+		Summons jellyfish linger in sky while moving
+		Jellyfish apply [ScarletBuff/LostbeltTraveler/JellyfishGroupBuff] to contacted players or enemies
+		Players grant different effect base on the types of jellyfish
+		Enemies grant continously debuff damage over time
+		Every jellyfish only can apply [ScarletBuff/LostbeltTraveler/JellyfishGroupBuff] once
+		'''
 }
 
 DiverLegs: {
-	DisplayName: Diver's Leggings
-	Tooltip: Increases critical strike chance by {0}
+	DisplayName: Diver Leggings
+	Tooltip: "{0} increased move speed"
 }
 
 ReaperBody: {
 	DisplayName: Front Desk Reaper Dress
-	Tooltip: Increases executor critical strike damage by {0}
+	Tooltip: "{0} increased damage"
 }
 
 ReaperHead: {
 	DisplayName: Front Desk Reaper Headband
 	Tooltip:
 		'''
-		Increases executor damage by {0}, executor critical strike chance by {0}
+		{0} increased executor damage and critical strike chance
 		Enemies are more likely to target you
 		'''
 	SetBonus:
 		'''
-		+2 HP/s health regeneration
-		Press the Interact key to drain an enemy's health by consuming the current weapon's Execution Progress
-		The health drained is determined by the enemy's current HP and the ratio of current Execution Progress to the required Execution count
-		The more health drained, the longer the cooldown of this ability; maximum drain is 5% of the enemy's current HP
-		This ability takes lower priority than manual Execution Strike
+		{0} increased executor critical strike damage, {1} life regen speed
+		Reap your enemy you are attacking for healing {2} life on trigger execution strike
+		Reaptedly trigger exectuion strike in {3} seconds will reduce healing life, up to {4}
+		Reaptedly trigger execution strike won't refresh its cooldown
 		'''
 }
 
@@ -195,19 +131,24 @@ ReaperLegs: {
 	DisplayName: Front Desk Reaper Bottom
 	Tooltip:
 		'''
-		Increases movement speed by {0}
+		{0} increased critical strike chance
+		{1} increased move speed
 		Enemies are more likely to target you
 		'''
 }
 
 AdamantiteHeadExecutor: {
 	DisplayName: Adamantite Hood
-	Tooltip: Increases executor damage by {0}, executor critical strike chance by {1}
+	Tooltip:
+		'''
+		{0} increased executor damage
+		{1} increased executor critical strike chance
+		'''
 	SetBonus:
 		'''
-		Increases executor critical strike damage by {0}
-		Strikes up to {2} nearby enemies with Adamantite Lightning every {1} seconds
-		Each lightning deals {3} damage, benefits from executor damage bonuses, with a 1/{4} chance to critically strike
+		{0} increased executor critical strike damge
+		Strikes up to {2} nearby enemies with adamantite lightning every {1} seconds
+		Each lightning deals {3} damage, 1/{4} to rit, and benefits from [i:LostbeltTraveler/EmblemExecutor]Executor Class
 		'''
 }
 
@@ -215,59 +156,64 @@ ChlorophyteHeadExecutor: {
 	DisplayName: Chlorophyte Wing Helm
 	Tooltip:
 		'''
-		Increases executor damage by {0}, executor critical strike chance by {1}
-		Increases executor critical strike damage by {2}
+		{0} increased executor damage
+		{1} increased executor critical strike chance
 		'''
 	SetBonus:
 		'''
-		Summons powerful leaf crystals to shoot nearby enemies
-		Leaf crystals fire at a higher rate with unlimited piercing, dealing {0} damage, benefiting from executor damage bonuses
-		Crystal rays restore a certain amount of flight time on the first hit against an enemy
+		{0} increased executor critical strike damage
+		Summons powerful leaf crystal to shoot nearby enemies
+		Leaf crystal fires infinite piercing beam, dealing {0} damage, benefiting from [i:LostbeltTraveler/EmblemExecutor]Executor Class
+		Crystal rays restore flight time on the first hit
 		'''
 }
 
 CobaltHeadExecutor: {
 	DisplayName: Cobalt Skullcap
-	Tooltip: Increases executor damage by {0}
-	SetBonus: Increases executor critical strike damage by {0}
+	Tooltip: "{0} increased exectutor damage"
+	SetBonus: "{0} increased executor critical strike damage"
 }
 
 HallowedHeadExecutor: {
 	DisplayName: Hallowed War Visor
 	Tooltip:
 		'''
-		Increases executor damage by {0}, executor critical strike chance by {1}
-		Increases executor critical strike damage by {2}
+		{0} increased executor damage
+		{1} increased executor critical strike chance
 		'''
-	SetBonus: Become immune after striking an enemy
+	SetBonus:
+		'''
+		{0} increased executor critical strike damage
+		Become immune after striking an enemy
+		'''
 }
 
 MythrilHeadExecutor: {
 	DisplayName: Mythril Face Guard
-	Tooltip:
+	Tooltip: "{0} increased executor critical strike chance"
+	SetBonus:
 		'''
-		Increases executor critical strike chance by {0}
-		Increases executor critical strike damage by {1}
+		{0} increased executor critical strike damage
+		{1} increased executor critical strike chance
 		'''
-	SetBonus: Increases executor critical strike chance by {0}
 }
 
 OrichalcumHeadExecutor: {
 	DisplayName: Orichalcum War Helm
-	Tooltip:
+	Tooltip: "{0} increased move speed"
+	SetBonus:
 		'''
-		Increases executor critical strike damage by {0}
-		Increases movement speed by {1}
+		{0} increased executor critical strike damage
+		Flower petals will fall on your target for extra damage
 		'''
-	SetBonus: Petal petals will fall on targets, dealing extra damage
 }
 
 PalladiumHeadExecutor: {
 	DisplayName: Palladium Gorget
 	Tooltip:
 		'''
-		Increases damage by {0}
-		{1} health regeneration speed
+		{0} increased executor damage
+		{1} life regen speed
 		'''
 	SetBonus: Greatly increases health regeneration after striking an enemy
 }
@@ -276,53 +222,97 @@ TitaniumHeadExecutor: {
 	DisplayName: Titanium Crown Helm
 	Tooltip:
 		'''
-		Increases executor damage by {0}, executor critical strike chance by {1}
-		Increases executor critical strike damage by {2}
+		{0} increased executor damage
+		{1} increased executor critical strike chance
 		'''
 	SetBonus:
 		'''
-		On attack, rapidly fires multiple seeking titanium shards
-		Titanium shards have a base damage of {0}, benefiting from executor damage bonuses
+		{0} increased executor critical strike damage
+		Rapidly fires homing titanium shards while attacking
+		Shards deal {1} damage, benefiting from [i:LostbeltTraveler/EmblemExecutor]Executor Class
 		'''
 }
 
 DragonHunterBody: {
 	DisplayName: Dragon Hunter Heavy Armor
-	Tooltip: Increases executor critical strike chance by {0}
+	Tooltip: "{0} increased executor critical strike chance"
 }
 
 DragonHunterHead: {
 	DisplayName: Dragon Hunter Helmet
-	Tooltip: Increases executor damage by {0}
+	Tooltip: "{0} increased executor damage"
 	SetBonus:
 		'''
-		Increases melee attack speed by {0}, increases critical strike chance of ranged weapons by {1}
-		Increases maximum mana by {2}, reduces mana cost by {3}
-		Resets max minion cap and max sentry cap to {4}
-		Increases critical strike damage of all weapons by {5}
 		All non-executor class weapons will only deal executor damage
-		Damage and critical strike chance of non-executor class weapons only benefit from executor class bonuses
+		Damage and critical strike chance of non-executor class weapons only benefit from [i:LostbeltTraveler/EmblemExecutor][c/8B0000:Executor Class]
+		While not holding [i:SummonerEmblem][c/00BFFF:Summoner Weapon], reset max minion and sentry to {0}
+		Grants different bonus base on damage class of your holding weapon
+		These effect will be shown on tooltips while holding them
+		You can also hold Alt to check all the details
+		'''
+	MeleeBonus:
+		'''
+		{0}[c/FF8C00:Melee Class] Bonus:
+		Disables stats of each armor piece
+		+{1} defense
+		{2} increased damage, {3} critical strike chance
+		{4} increased melee attack speed
+		'''
+	RangedBonus:
+		'''
+		{0}[c/00FA9A:Ranged Class] Bonus:
+		Disables stats of each armor piece
+		+{1} defense
+		{2} increased damage, {3} critical strike chance
+		'''
+	MagicBonus:
+		'''
+		{0}[c/EE82EE:Magic Class] Bonus:
+		Disables stats of each armor piece
+		+{1} defense
+		{2} increased damage, {3} critical strike chance
+		+{5} max mana and {4} reduced mana cost
+		'''
+	SummonBonus:
+		'''
+		{0}[c/00BFFF:Summon Class] Bonus:
+		Disables stats of each armor piece
+		+{1} defense, {2} increased damage
+		{3} increased whip range, {4} increased whip speed
+		{5} max minion and {6} max sentry
+		'''
+	ExecutorBonus:
+		'''
+		{0}[c/8B0000:Executor Class] Bonus:
+		{1} increased executor critical strike damage
+		'''
+	BanningTooltip:
+		'''
+		Stats of current armor piece is disabled
+		Bonus for current class is shown
+		You can hold alt to show original armor set bonus
 		'''
 }
 
 DragonHunterLegs: {
 	DisplayName: Dragon Hunter Greaves
-	Tooltip: Increases movement speed by {0}
+	Tooltip: "{0} increased move speed"
 }
 
 SaintChurchHead: {
 	DisplayName: Saint Church Head
 	Tooltip:
 		'''
-		{0} increased executor damage, {1} increased executor critical strike chance
-		{2} increased executor critial strike damage
+		{0} increased executor damage
+		{1} increased executor critical strike chance
 		'''
 	SetBonus:
 		'''
-		On fatal damage, enter[ScarletBuff/LostbeltTraveler/SaintChurchBuff] and revive with {1} health
-		Healing potions and health regen disabled, +{0} aggro
-		On another fatal damage, chance to revive with {2} health, unlimited triggers
-		Each revive grants stackable {3} damage and {4} critical strike chance to your team
+		{0} increased executor critical strike damage
+		On fatal damage, enter[ScarletBuff/LostbeltTraveler/SaintChurchBuff] and revive with {2} health
+		Healing potions and health regen disabled, +{1} aggro
+		On another fatal damage, chance to revive with {3} health, unlimited triggers
+		Each revive grants stackable {4} damage and {5} critical strike chance to your team
 		'''
 }
 
@@ -330,9 +320,8 @@ SaintChurchLegs: {
 	DisplayName: Saint Church Legs
 	Tooltip:
 		'''
-		{0} increased executor damage
-		{1} increased movement speed
-		{2} run acceleration
+		{0} increased movement speed
+		{1} run acceleration
 		'''
 }
 
@@ -345,20 +334,29 @@ SaintChurchBody: {
 		'''
 }
 
-GunWitchBody: {
-	DisplayName: Gun Witch Body
-	Tooltip: ""
+GunwitchBody: {
+	DisplayName: Gunwitch Dress
+	Tooltip: "{0} increased executor damage"
 }
 
-GunWitchHead: {
-	DisplayName: Gun Witch Head
-	Tooltip: ""
-	SetBonus: ""
+GunwitchHead: {
+	DisplayName: Gunwitch Hat
+	Tooltip: "{0} increased executor damage"
+	SetBonus:
+		'''
+		{0} increased executor critical strike damage
+		+{1} max sentry
+		[i:LostbeltTraveler/EmblemExecutor][c/8B0000:Firearm] weapons release magic dust while flying
+		'''
 }
 
-GunWitchLegs: {
-	DisplayName: Gun Witch Legs
-	Tooltip: ""
+GunwitchLegs: {
+	DisplayName: Gunwitch Pants
+	Tooltip:
+		'''
+		{0} increased executor critical strike chance 
+		{1} increased move speed
+		'''
 }
 
 GlowMushroomBody: {
@@ -374,7 +372,7 @@ GlowMushroomHead: {
 	DisplayName: Glowing Mushroom Hat
 	Tooltip:
 		'''
-		{0} increased executor critical strike chance
+		{0} increased critical strike chance
 		Grants[ScarletBuff/Terraria/NightOwl]
 		'''
 	SetBonus:
@@ -386,7 +384,7 @@ GlowMushroomHead: {
 
 GlowMushroomLegs: {
 	DisplayName: Glowing Mushroom Pants
-	Tooltip: "{0} increased movement speed"
+	Tooltip: "{0} increased move speed"
 }
 
 WesternBoyBody: {
@@ -399,12 +397,41 @@ WesternBoyHead: {
 	Tooltip: "{0} increased executor damage"
 	SetBonus:
 		'''
-		On hit, adds a revolver attack
-		Revolver deals 40 damage, affected by executor class
+		Summons a revolver attack on executor hit
+		Revolver deals 40 damage, benefiting from [i:LostbeltTraveler/EmblemExecutor][c/8B0000:Executor Class]
 		'''
 }
 
 WesternBoyLegs: {
 	DisplayName: Wild Cowboy Legs
 	Tooltip: "{0} increased movement speed"
+}
+
+HuntwitchHead: {
+	DisplayName: Huntwitch Hat
+	Tooltip:
+		'''
+		{0} increased executor damage
+		+{1} max sentry
+		'''
+	SetBonus:
+		'''
+		{0} increased executor critical strike damage
+		+{1} max sentry
+		[i:LostbeltTraveler/EmblemExecutor][c/8B0000:Firearm] ignite your enemy on hit
+		'''
+}
+
+HuntwitchBody: {
+	DisplayName: Huntwitch Dress
+	Tooltip: "{0} increased executor damage"
+}
+
+HuntwitchLegs: {
+	DisplayName: Huntwitch Pants
+	Tooltip:
+		'''
+		{0} increased executor critical strike chance
+		{1} increased move speed
+		'''
 }

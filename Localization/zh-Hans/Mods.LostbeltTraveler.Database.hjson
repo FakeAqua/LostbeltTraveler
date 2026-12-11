@@ -9,7 +9,7 @@ PrefixData: {
 PocketMirrorModiflication:
 	'''
 	异闻旅者：
-	佩戴时，按下 <SCARLETMOD:MODKEY> 以传送回出生点
+	佩戴时，按下<SCARLETMOD:MODKEY>以传送回出生点
 	你可以通过饰品可见性以启用或关闭这个功能
 	置于时装栏内默认生效
 	'''

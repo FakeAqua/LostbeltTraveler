@@ -181,7 +181,5 @@ namespace LostbeltTraveler.Projs.Executor.Firearm
             SB.FastDraw(projTex, drawPos, Color.White, Projectile.rotation, ori, Projectile.scale);
             return false;
         }
-
-
     }
 }

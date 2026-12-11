@@ -2,7 +2,6 @@
 using LostbeltTraveler.Globals.Classes;
 using LostbeltTraveler.Globals.Database.Enums;
 using LostbeltTraveler.Globals.Database.List;
-using LostbeltTraveler.Globals.Executor;
 using Terraria;
 using Terraria.ID;
 using Terraria.Localization;
@@ -13,23 +12,21 @@ namespace LostbeltTraveler.Items.Armor.SaintChurch
     [AutoloadEquip(EquipType.Legs)]
     public class SaintChurchLegs : LostbeltArmor
     {
-        public float Damage = .02f;
         public float MoveSpeed = .3f;
         public float RunSpeedAcceleration = 1.25f;
         public override void SetStaticDefaults()
         {
             LostbeltList.ShinyRarityItemDictionary.Add(Type, ShinyRarityType.FateGolden);
         }
-        public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(Damage.ToPercent(), MoveSpeed.ToPercent(), RunSpeedAcceleration + "x");
+        public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(MoveSpeed.ToPercent(), RunSpeedAcceleration + "x");
         public override void ExSD()
         {
-            Item.defense = 10;
+            Item.defense = Item.FastSetArmorDefense(50, 2);
             Item.SetUpRarityPrice(ItemRarityID.Yellow);
             Item.Lostbelt().drawBuffIconAndDetail = true;
         }
         public override void UpdateEquip(Player player)
         {
-            player.GetDamage<ExecutorDamageClass>() += Damage;
             player.moveSpeed += MoveSpeed;
             player.runAcceleration *= RunSpeedAcceleration;
         }

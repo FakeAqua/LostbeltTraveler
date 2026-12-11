@@ -1,14 +1,8 @@
-﻿using LostbeltTraveler.Globals.Handlers;
-
-namespace LostbeltTraveler.Globals.Classes
+﻿namespace LostbeltTraveler.Globals.Classes
 {
-    public abstract class LostbeltArmorAlt : LostbeltItemClass
+    public abstract class LostbeltArmor : LostbeltItemClassAlt
     {
-        public override string AssetPath => AssetHandler.Armors;
-    }
-    public abstract class LostbeltArmor : LostbeltItemClass
-    {
-        public override string AssetPath => AssetHandler.Armors;
+        public override string Matcher => AssetsMatcher.Items.Armors;
     }
 
 }

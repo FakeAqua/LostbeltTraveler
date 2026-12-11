@@ -18,15 +18,17 @@ namespace LostbeltTraveler.Items.Armor.RedDragonKnight
         {
             LostbeltList.ShinyRarityItemDictionary.Add(Type, ShinyRarityType.ScarletRed);
         }
+        public int Crit = 5;
         public override void ExSD()
         {
             Item.defense = 30;
             Item.SetUpRarityPrice(ItemRarityID.Purple);
         }
         public float MoveSpeed = .20f;
-        public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(MoveSpeed.ToPercent());
+        public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(Crit + "%", MoveSpeed.ToPercent());
         public override void UpdateEquip(Player player)
         {
+            player.GetCritChance<GenericDamageClass>() += Crit;
             player.moveSpeed += MoveSpeed;
         }
         public override void AddRecipes()

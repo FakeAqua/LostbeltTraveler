@@ -642,7 +642,6 @@ namespace LostbeltTraveler.Projs.Executor.ColdSteel
             }
             else
             {
-                ScreenDarknessSystem.AddScreenDarkness(.85f, 2, 1, 12, Owner, EaseInCubic, EaseInCubic);
                 if (Projectile.numHits < 12)
                     HitSparkleHeavy(target, hit, damageDone);
             }

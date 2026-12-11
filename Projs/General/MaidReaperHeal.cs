@@ -106,11 +106,12 @@ namespace LostbeltTraveler.Projs.General
                 Projectile.Kill();
             if (!SpawnDamage)
             {
-                int damageValue = (int)Clamp(Lerp(5, CurTarget.life * 0.05f, HealRatios), 0, CurTarget.life * 0.05f);
+                //int damageValue = (int)Clamp(Lerp(5, CurTarget.life * 0.05f, HealRatios), 0, CurTarget.life * 0.05f);
+                int damageValue = 0;
                 if (damageValue == 0)
                     damageValue = 1;
-                if (damageValue > (int)(CurTarget.lifeMax * .01f))
-                    damageValue = (int)(CurTarget.lifeMax * .01f);
+                //if (damageValue > (int)(CurTarget.lifeMax * .01f))
+                //    damageValue = (int)(CurTarget.lifeMax * .01f);
                 CurHeal = (int)(HealRatios * Owner.statLifeMax2);
                 if (Projectile.IsMe())
                     Projectile.NewProjectileDirect(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ProjectileType<InvisBoom>(), damageValue, 0, Owner.whoAmI);

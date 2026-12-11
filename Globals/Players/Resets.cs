@@ -8,6 +8,7 @@ namespace LostbeltTraveler.Globals.Players
     {
         private void ResetAcc()
         {
+            ExecutionSpeed = 1;
             pocketMirror = false;
             wingmill = false;
             wingsType = -1;
@@ -74,12 +75,12 @@ namespace LostbeltTraveler.Globals.Players
             cowboyExecutor = false;
             floretProtectorExecutor = false;
             raincoatExecutor = false;
-            redDragonKnight = false;
             protectorShiver = false;
             protectorMoonglow = false;
             diverArmor = false;
             maidReaperArmor = false;
             dragonHunter = false;
+            dragonHunterBan = false;
             saintChurch = false;
 
             adamantiteHeadExecutor = false;
@@ -116,6 +117,8 @@ namespace LostbeltTraveler.Globals.Players
         public override void UpdateDead()
         {
             flybackhandBuffTime = 0;
+            maidReaperHealTime = 0;
+            maidReaperReap = false;
             flybackhandBuffTimeCurrent = 0;
             cycleMadnessCrit = 0;
             monkStaffHeal = false;

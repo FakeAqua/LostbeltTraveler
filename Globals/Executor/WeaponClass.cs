@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using Terraria;
 using Terraria.DataStructures;
+using Terraria.GameContent;
 using Terraria.Localization;
 using Terraria.ModLoader;
 
@@ -127,15 +128,17 @@ namespace LostbeltTraveler.Globals.Executor
             string progressText = ExecutorDamageClass.Instance.GetLocalizationKey("Progress").ToLangValue().ToFormatValue(curRequirement, requirements);
             string titleText = ExecutorDamageClass.Instance.GetLocalizationKey("StrikeTitle").ToLangValue();
             Color c = Color.DarkRed;
+            Texture2D supportTex = null;
             if (SupportWeaponBuff != -1 && ExecutorWeaponType == ExecutorWeaponType.Assistance)
             {
                 titleText = Mod.GetLocalizationKey("Buffs." + Name + "Buff.DisplayName").ToLangValue();
                 c = Color.DarkSlateBlue;
+                supportTex = TextureAssets.Buff[SupportWeaponBuff].Value;
             }
             TooltipLine titleLine = new TooltipLine(Mod, "StrikeTitle", titleText);
             List<SideTextPanelData> list =
                 [
-                new SideTextPanelData(titleLine,1,SupportWeaponBuff),
+                new SideTextPanelData(titleLine,1,supportTex),
                     ];
             string[] textBundle = detailText.Split('\n');
             for (int i = 0; i < textBundle.Length; i++)

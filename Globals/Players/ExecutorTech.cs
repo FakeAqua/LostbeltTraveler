@@ -37,6 +37,7 @@ namespace LostbeltTraveler.Globals.Players
         public Dictionary<int, int> ExecutionBuffTimeStored = new Dictionary<int, int>();
         public bool hasSendExecutionTint = false;
         public bool CanExecutionStrike = false;
+        public bool OnExecution = false;
         /// <summary>
         /// 支援道具-投刀类的支援效果标记
         /// <br>这个标记主要直接存储的是Projectile.type，即射弹类型</br>
@@ -50,6 +51,11 @@ namespace LostbeltTraveler.Globals.Players
         /// <br>因此，你可以通过这个东西来多地操作一些需要特殊增强的武器。</br>
         /// </summary>
         public int GeneralWeaponBuffTimer = 0;
+        /// <summary>
+        /// 处决进程叠加速率
+        /// <br>>0的值为增加百分之多少的速率</br>
+        /// </summary>
+        public float ExecutionSpeed = 1f;
         public void OnEnterWorldReset()
         {
             //每次进入世界的时候初始化这个列表

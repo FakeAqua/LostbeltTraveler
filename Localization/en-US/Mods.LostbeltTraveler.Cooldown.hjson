@@ -1,0 +1,24 @@
+ParryShieldCooldown: {
+	Description: Mods.LostbeltTraveler.Cooldown.ParryShieldCooldown.Description
+	DisplayName: Mods.LostbeltTraveler.Cooldown.ParryShieldCooldown.DisplayName
+}
+
+StardustBlessingCooldown: {
+	Description:
+		'''
+		During blessing, +8 defense, makes you fire more
+		stardust bolt, and all [i:SummonerEmblem][c/00BFFF:Summoner Weapon]
+		will deal [i:WarriorEmblem][c/FF8C00:Melee Damage]
+		'''
+	DisplayName: Stardust Blessing
+}
+
+TlipocaReaperCooldown: {
+	Description: Mods.LostbeltTraveler.Cooldown.TlipocaReaperCooldown.Description
+	DisplayName: Mods.LostbeltTraveler.Cooldown.TlipocaReaperCooldown.DisplayName
+}
+
+VanguardEmblemCooldown: {
+	Description: Mods.LostbeltTraveler.Cooldown.VanguardEmblemCooldown.Description
+	DisplayName: Mods.LostbeltTraveler.Cooldown.VanguardEmblemCooldown.DisplayName
+}

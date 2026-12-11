@@ -13,12 +13,12 @@ namespace LostbeltTraveler.Items.Armor.SaintChurch
     [AutoloadEquip(EquipType.Head)]
     public class SaintChurchHead : LostbeltArmor
     {
-        public float Damage = .08f;
+        public float Damage = .1f;
         public int Crit = 10;
-        public float CritDamage = .15f;
+        public float CritDamage = .10f;
 
-        public static float RespawnLifePercentFirst = .20f;
-        public static float RespawnLifePercent = .10f;
+        public static float RespawnLifePercentFirst = .5f;
+        public static float RespawnLifePercent = .05f;
         public static float DamageBonus = .05f;
         public static int CritBonus = 5;
         public static int Aggro = 1000;
@@ -28,18 +28,17 @@ namespace LostbeltTraveler.Items.Armor.SaintChurch
             LostbeltList.ShinyRarityItemDictionary.Add(Type, ShinyRarityType.FateGolden);
             ArmorIDs.Head.Sets.DrawFullHair[Item.headSlot] = true;
         }
-        public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(Damage.ToPercent(), Crit + "%", CritDamage.ToPercent());
+        public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(Damage.ToPercent(), Crit + "%");
         public override void ExSD()
         {
-            Item.defense = 12;
             Item.SetUpRarityPrice(ItemRarityID.Yellow);
+            Item.defense = Item.FastSetArmorDefense(50);
             Item.Lostbelt().drawBuffIconAndDetail = true;
         }
         public override void UpdateEquip(Player player)
         {
             player.GetDamage<ExecutorDamageClass>() += Damage;
             player.GetCritChance<ExecutorDamageClass>() += Crit;
-            player.Lostbelt().critDamageExecutor += CritDamage;
         }
         public override bool IsArmorSet(Item head, Item body, Item legs)
         {
@@ -47,8 +46,9 @@ namespace LostbeltTraveler.Items.Armor.SaintChurch
         }
         public override void UpdateArmorSet(Player player)
         {
-            player.setBonus += '\n' + this.GetLocalization("SetBonus").WithFormatArgs(Aggro, RespawnLifePercentFirst.ToPercent(), RespawnLifePercent.ToPercent(), DamageBonus.ToPercent(), CritBonus + "%").Value;
+            player.setBonus += '\n' + this.GetLocalization("SetBonus").WithFormatArgs(CritDamage.ToPercent(), Aggro, RespawnLifePercentFirst.ToPercent(), RespawnLifePercent.ToPercent(), DamageBonus.ToPercent(), CritBonus + "%").Value;
             player.Lostbelt().saintChurch = true;
+            player.Lostbelt().critDamageExecutor += CritDamage;
         }
         public override void AddRecipes()
         {

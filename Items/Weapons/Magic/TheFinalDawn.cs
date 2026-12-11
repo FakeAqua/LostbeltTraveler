@@ -8,6 +8,7 @@ using LostbeltTraveler.Projs.Magic;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using Terraria;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
@@ -39,6 +40,7 @@ namespace LostbeltTraveler.Items.Weapons.Magic
             Item.useStyle = ItemUseStyleID.Shoot;
             Item.knockBack = .5f;
             Item.shootSpeed = 16f;
+            Item.mana = 60;
             Item.shoot = ProjectileType<TheFinalDawnHeldProj>();
         }
         public override bool PreDrawTooltip(ReadOnlyCollection<TooltipLine> lines, ref int x, ref int y)
@@ -46,7 +48,7 @@ namespace LostbeltTraveler.Items.Weapons.Magic
             string title = GetInstance<TheFinalDawnBuff>().GetLocalizedValue("DisplayName");
             List<SideTextPanelData> list =
                 [
-                new SideTextPanelData(new TooltipLine(Mod, "PanelTitle",title) {OverrideColor = Color.White},1,BuffType<TheFinalDawnBuff>()),
+                new SideTextPanelData(new TooltipLine(Mod, "PanelTitle",title) {OverrideColor = Color.White},1,TextureAssets.Buff[BuffType <TheFinalDawnBuff>()].Value)
                 ];
             string detailText = this.GetLocalizedValue("PanelTooltip");
             string[] textbundle = detailText.Split('\n');

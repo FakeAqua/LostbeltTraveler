@@ -20,6 +20,16 @@ namespace LostbeltTraveler.Globals.Methods
             item.rare = rarityID;
             item.value = LostbeltShopPrice.ConvertedToValue(rarityID);
         }
+        public static void SetUpDamageItem(this Item item, int damage, float kb=0.5f,int useTime = 30, int useAnimation = -1)
+        {
+            if (useAnimation == -1)
+                item.useAnimation = useTime;
+            else
+                item.useAnimation = useAnimation;
+            item.knockBack = kb;
+            item.useTime = useTime;
+            item.damage = damage;
+        }
         public static void SetUpItemUseTime(this Item item, int useStyle, int itemUseTime, int? itemUseAnimation = null)
         {
             item.useStyle = useStyle;
@@ -96,6 +106,43 @@ namespace LostbeltTraveler.Globals.Methods
                 return isGoodPrefix.Contains(item.prefix) || item.Lostbelt().ItemBelongTo != Database.Enums.EnumItemOwner.None || item.consumable == true;
             }
             return true;
+        }
+        /// <summary>
+        /// 根据你输入的总防御直接分配三套护甲的防御值
+        /// <br>默认的计算方法为，将totalDefense/3后，再按照规律分配</br>
+        /// <br>分配规律为，头部部件总会比胸甲部件少totalDefense/3*.6f的防御，而护腿部件比胸甲部件少TotalDefense/3*.3f的防御</br>
+        /// <br>最后这几个相加起来，便是总的totalDefense防御力</br>
+        /// <br>其返回至为你根据type的输入后分配给单个部件的护甲值，其中type = 0时为头盔，type = 1时为胸甲, type =2时为护腿</br>
+        /// <br>这个方法在护甲部件防御值足够大（至少大于15点）的时候使用才比较合适，小防御不需要经过这个也不用大惊小怪</br>
+        /// </summary>
+        /// <param name="item"></param>
+        /// <param name="totalDefense"></param>
+        /// <param name="type"></param>
+        /// <returns></returns>
+        public static int FastSetArmorDefense(this Item item, int totalDefense, int type = 0)
+        {
+            float baseValue = totalDefense / 3f;
+            float chestFloat = baseValue * 1.3f;
+            int chest = (int)Math.Round(chestFloat, MidpointRounding.AwayFromZero);
+            int head = (int)Math.Round(chestFloat - baseValue * .6f, MidpointRounding.AwayFromZero);
+            int legs = (int)Math.Round(chestFloat - baseValue * .3f, MidpointRounding.AwayFromZero);
+            chest += totalDefense - (head + chest + legs);
+            if (head < 0)
+            {
+                chest += head;
+                head = 0;
+            }
+            if (legs < 0)
+            {
+                chest += legs;
+                legs = 0;
+            }
+            return type switch
+            {
+                1 => chest,
+                2 => legs,
+                _ => head,
+            };
         }
         public static int ScarletSpawnItem(IEntitySource source, Vector2 pos, Rectangle rec, int item, int stack = 1)
         {

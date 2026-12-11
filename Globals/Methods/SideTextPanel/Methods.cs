@@ -1,8 +1,11 @@
-﻿using System;
+﻿using LostbeltTraveler.Core.Cooldowns;
+using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using Terraria;
 using Terraria.GameContent;
+using Terraria.ID;
+using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.UI.Chat;
 
@@ -148,13 +151,14 @@ namespace LostbeltTraveler.Globals.Methods.SideTextPanel
                         //我滴个码
                         for (int j = 0; j < 8; j++)
                             ChatManager.DrawColorCodedString(Main.spriteBatch, font, lineText, new Vector2(x * Lerp(1.025f, 1f, lerpV), y) + (TwoPi / 8f * j).ToRotationVector2() * 1.1f, titleEdgeColor, 0, Vector2.Zero, Vector2.One * globalScale * line.Size * 1.13f);
-                        ChatManager.DrawColorCodedString(Main.spriteBatch, font, lineText, new Vector2(x * Lerp(1.025f, 1f, lerpV), y), titleMainColor, 0, Vector2.Zero, Vector2.One * globalScale * line.Size * 1.13f);
-                        if (line.buffIcon != -1)
+                        ChatManager.DrawColorCodedString(Main.spriteBatch, font, lineText, new Vector2(x * Lerp(1.025f, 1f, lerpV), y), titleMainColor, 0, Vector2.Zero, Vector2.One * globalScale * line.Size * 1.10f);
+
+                        if (line.buffIcon != null)
                         {
-                            Texture2D tex = TextureAssets.Buff[line.buffIcon].Value;
+                            Texture2D tex = line.buffIcon;
                             Main.spriteBatch.Draw(tex, new Vector2(x * Lerp(1.025f, 1f, lerpV) + lengthX - 10 - 10 / 2, y + 10 + 10 / 2), null, Color.White * lerpV, 0, tex.Size() / 2f, globalScale, 0, 0);
                         }
-                        y += (int)(ChatManager.GetStringSize(font, lineText, Vector2.One * globalScale * line.Size * 1.13f).Y * line.Size * globalScale * 1.13f * 1.21f);
+                        y += (int)(ChatManager.GetStringSize(font, lineText, Vector2.One * globalScale * line.Size * 1.10f).Y * line.Size * globalScale * 1.10f * 1.1f);
                     }
                     else
                     {
@@ -299,14 +303,14 @@ namespace LostbeltTraveler.Globals.Methods.SideTextPanel
                     {
                         Color c = line.Line.OverrideColor ?? Color.White;
                         string lineText = new("「" + line.Line.Text + "」");
-                        ChatManager.DrawColorCodedStringWithShadow(Main.spriteBatch, font, lineText, new Vector2(x * Lerp(1.025f, 1f, lerpV), y), c, 0, Vector2.Zero, Vector2.One * globalScale * line.Size * 1.13f);
-                        if (line.buffIcon != -1)
+                        ChatManager.DrawColorCodedStringWithShadow(Main.spriteBatch, font, lineText, new Vector2(x * Lerp(1.025f, 1f, lerpV), y), c, 0, Vector2.Zero, Vector2.One * globalScale * line.Size * 1.10f);
+                        if (line.buffIcon != null)
                         {
-                            Texture2D tex = TextureAssets.Buff[line.buffIcon].Value;
+                            Texture2D tex = line.buffIcon;
                             Main.spriteBatch.Draw(tex, new Vector2(x * Lerp(1.025f, 1f, lerpV) + lengthX - widthOffset - widthOffset / 2, y + heightOffset + heightOffset / 2), null, Color.White * lerpV, 0, tex.Size() / 2f, globalScale, 0, 0);
                         }
 
-                        y += (int)(ChatManager.GetStringSize(font, lineText, Vector2.One * globalScale * line.Size * 1.13f).Y * globalScale * line.Size * 1.13f * 1.1f);
+                        y += (int)(ChatManager.GetStringSize(font, lineText, Vector2.One * globalScale * line.Size * 1.10f).Y * globalScale * line.Size * 1.10f * 1.1f);
                     }
                     else
                     {
@@ -390,9 +394,10 @@ namespace LostbeltTraveler.Globals.Methods.SideTextPanel
                     ChatManager.DrawColorCodedStringWithShadow(Main.spriteBatch, font, line.Line.Text, new Vector2(x * Lerp(1.025f, 1f, lerpV), y), c, 0, Vector2.Zero, Vector2.One * globalScale * line.Size);
                     if (i == 0)
                     {
-                        if (line.buffIcon != -1)
+
+                        if (line.buffIcon != null)
                         {
-                            Texture2D tex = TextureAssets.Buff[line.buffIcon].Value;
+                            Texture2D tex = line.buffIcon;
                             Main.spriteBatch.Draw(tex, new Vector2(x * Lerp(1.025f, 1f, lerpV) + lengthX - 10 - 10 / 2, y + 10 + 10 / 2), null, Color.White * lerpV, 0, tex.Size() / 2f, globalScale, 0, 0);
                         }
                     }
@@ -472,9 +477,9 @@ namespace LostbeltTraveler.Globals.Methods.SideTextPanel
                 {
                     if (i == 0)
                     {
-                        if (line.buffIcon != -1)
+                        if (line.buffIcon != null)
                         {
-                            Texture2D tex = TextureAssets.Buff[line.buffIcon].Value;
+                            Texture2D tex = line.buffIcon;
                             Main.spriteBatch.Draw(tex, new Vector2(x * Lerp(1.025f, 1f, lerpV) + lengthX - 10 - 10 / 2, y + 10 + 10 / 2), null, Color.White * lerpV, 0, tex.Size() / 2f, globalScale, 0, 0);
                         }
                     }
@@ -494,6 +499,112 @@ namespace LostbeltTraveler.Globals.Methods.SideTextPanel
         {
             DrawPanelBackground(sb, panelTex, rec.X, rec.Y, rec.Width, rec.Height, c);
         }
+        /// <summary>
+        /// 快捷注册方案，用于适合需要侧边栏来展示效果的物品
+        /// <br>这个注册方案只支持buff描述</br>
+        /// </summary>
+        /// <param name="item"></param>
+        /// <param name="lines"></param>
+        /// <param name="x"></param>
+        /// <param name="y"></param>
+        /// <param name="titleTextColor"></param>
+        /// <param name="titleEdgeColor"></param>
+        /// <param name="backgroundColor"></param>
+        /// <param name="backgroundBorderColor"></param>
+        /// <param name="buffID"></param>
+        /// <param name="modName"></param>
+        /// <param name="drawShinyTextbox"></param>
+        public static void FastSetUpBuff(this Item item, ReadOnlyCollection<TooltipLine> lines, int x, int y, string buffName, Color titleTextColor = default, Color titleEdgeColor = default, Color backgroundColor = default, Color backgroundBorderColor = default, string modName = "LostbeltTraveler", bool drawShinyTextbox = false, params object[] args)
+        {
+            string descrip = string.Empty;
+            string name = string.Empty;
+            Texture2D tex = null;
+            if (modName != "Terraria")
+            {
+                if (ModLoader.TryGetMod(modName, out Mod m))
+                {
+                    if (m.TryFind(buffName, out ModBuff mb))
+                    {
+                        name = mb.DisplayName.Value;
+                        descrip = mb.Description.WithFormatArgs(args).Value;
+                        tex = TextureAssets.Buff[mb.Type].Value;
+                    }
+                }
+            }
+            else
+            {
+                if (BuffID.Search.TryGetId(buffName, out int id))
+                {
+                    name = Lang.GetBuffName(id);
+                    descrip = Lang.GetBuffDescription(id);
+                    tex = TextureAssets.Buff[id].Value;
+                }
+            }
+            List<SideTextPanelData> list = [];
+            if (titleTextColor == default)
+            {
+                TooltipLine titleTooltip = new TooltipLine(LostbeltTraveler.Instance, "PanelTitle", name);
+                list.Add(new SideTextPanelData(titleTooltip, 1f, tex));
+            }
+            else
+            {
+                TooltipLine titleTooltip = new TooltipLine(LostbeltTraveler.Instance, "PanelTitle", name) { OverrideColor = titleTextColor };
+                list.Add(new SideTextPanelData(titleTooltip, 1f, tex));
+            }
+            string detailText = descrip;
+            string[] textbundle = detailText.Split('\n');
+            for (int i = 0; i < textbundle.Length; i++)
+            {
+                list.Add(new SideTextPanelData(new TooltipLine(LostbeltTraveler.Instance, "PanelDescription" + i, textbundle[i]), 1));
+            }
+            if (item.IsBestPrefix())
+                DrawSideTextPanelWithTitleEdge(lines, list, x, y, titleEdgeColor, bgC: backgroundColor, edgeC: backgroundBorderColor, useShinyBorder: true);
+            else
+                DrawSideTextPanelWithTitleEdge(lines, list, x, y, titleEdgeColor);
+        }
+        /// <summary>
+        /// 快捷注册方案，专门用于模组的Cooldown
+        /// </summary>
+        /// <param name="item"></param>
+        /// <param name="lines"></param>
+        /// <param name="x"></param>
+        /// <param name="y"></param>
+        /// <param name="titleTextColor"></param>
+        /// <param name="titleEdgeColor"></param>
+        /// <param name="backgroundColor"></param>
+        /// <param name="backgroundBorderColor"></param>
+        /// <param name="modName"></param>
+        /// <param name="drawShinyTextbox"></param>
+        public static void FastSetUp(this Item item, ReadOnlyCollection<TooltipLine> lines, int x, int y, ScarletCooldown content, Color titleTextColor = default, Color titleEdgeColor = default, Color backgroundColor = default, Color backgroundBorderColor = default, string modName = "LostbeltTraveler", bool drawShinyTextbox = false, params object[] args)
+        {
+
+            string name = Language.GetTextValue("Mods.LostbeltTraveler.Cooldown." + content.Name + ".DisplayName");
+            string descrip = Language.GetTextValue("Mods.LostbeltTraveler.Cooldown." + content.Name + ".Description").ToFormatValue(args);
+            Texture2D tex = Request<Texture2D>(content.Texture).Value;
+            List<SideTextPanelData> list = [];
+            if (titleTextColor == default)
+            {
+                TooltipLine titleTooltip = new TooltipLine(LostbeltTraveler.Instance, "PanelTitle", name);
+                list.Add(new SideTextPanelData(titleTooltip, 1f, tex));
+            }
+            else
+            {
+                TooltipLine titleTooltip = new TooltipLine(LostbeltTraveler.Instance, "PanelTitle", name) { OverrideColor = titleTextColor };
+                list.Add(new SideTextPanelData(titleTooltip, 1f, tex));
+            }
+            string detailText = descrip;
+            string[] textbundle = detailText.Split('\n');
+            for (int i = 0; i < textbundle.Length; i++)
+            {
+                list.Add(new SideTextPanelData(new TooltipLine(LostbeltTraveler.Instance, "PanelDescription" + i, textbundle[i]), 1));
+            }
+            if (drawShinyTextbox)
+                DrawSideTextPanelWithTitleEdge(lines, list, x, y, titleEdgeColor, bgC: backgroundColor, edgeC: backgroundBorderColor, useShinyBorder: true);
+            else
+                DrawSideTextPanelWithTitleEdge(lines, list, x, y, titleEdgeColor);
+
+        }
+
         /// <summary>
         /// 绘制侧边栏的背景
         /// <br>这里的码是固定死的，用的是52x52的图，操作起来也是这样</br>

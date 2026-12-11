@@ -74,7 +74,7 @@ namespace LostbeltTraveler.Globals.Methods
         {
             if (owner.Lostbelt().ExecutionListStored.ContainsKey(itemID))
             {
-                owner.Lostbelt().ExecutionListStored[itemID] += times;
+                owner.Lostbelt().ExecutionListStored[itemID] += times * (owner.Lostbelt().ExecutionSpeed);
                 if (owner.Lostbelt().ExecutionListStored[itemID] > LostbeltList.ExecuteRequests[itemID])
                     owner.Lostbelt().ExecutionListStored[itemID] = LostbeltList.ExecuteRequests[itemID];
             }

@@ -8,6 +8,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using Terraria;
 using Terraria.Audio;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -48,7 +49,7 @@ namespace LostbeltTraveler.Items.Weapons.Melee
             Mod Mod = LostbeltTraveler.Instance;
             List<SideTextPanelData> list =
                 [
-                new SideTextPanelData(new TooltipLine(Mod, "PanelTitle",title) {OverrideColor = Color.MidnightBlue},1,BuffType<EnchantOrderBuff>()),
+                new SideTextPanelData(new TooltipLine(Mod, "PanelTitle",title) {OverrideColor = Color.MidnightBlue},1,TextureAssets.Buff[ BuffType<EnchantOrderBuff>()].Value),
                 ];
             string combine = "[i:EnchantedSword]" + $"[i:{Mod.Name}/{GetInstance<EnchantedSwordfish>().Name}]" + $"[i:{Mod.Name}/{nameof(EnchantedSawtoothShark)}]" + $"[i:{Mod.Name}/{nameof(EnchantedReaverShark)}]" + $"[i:{Mod.Name}/{nameof(EnchantedRockfish)}]";
             string detailText = GetInstance<EnchantedSwordfish>().GetLocalizationKey("BuffDescription").ToLangValue().ToFormatValue(combine, MiningSpeed.ToPercent(), "+" + Defense, "[i:EnchantedSword]");

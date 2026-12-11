@@ -14,11 +14,11 @@ namespace LostbeltTraveler.Items.Armor.Reaper
     [AutoloadEquip(EquipType.Body)]
     public class ReaperBody : LostbeltArmor
     {
-        public float CritDamage = 0.15f;
         public override void SetStaticDefaults()
         {
             LostbeltList.ShinyRarityItemDictionary.Add(Type, ShinyRarityType.ScarletRed);
         }
+        public float CritDamage = .15f;
         public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(CritDamage.ToPercent());
         public int Defense = 50;
         public override void ExSD()
@@ -44,7 +44,7 @@ namespace LostbeltTraveler.Items.Armor.Reaper
                 player.statDefense -= Defense;
                 return;
             }
-            player.Lostbelt().critDamageExecutor += CritDamage;
+            player.GetDamage<GenericDamageClass>() += CritDamage;
             player.aggro += 500;
         }
         public override void AddRecipes()

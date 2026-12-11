@@ -840,7 +840,7 @@ GunWitchNecklace: {
 	Tooltip:
 		'''
 		增加{0}伤害
-		佩戴[i:LostbeltTraveler/GunWitchHead][i:LostbeltTraveler/GunWitchBody][i:LostbeltTraveler/GunWitchLegs]时
+		佩戴[i:LostbeltTraveler/GunwitchHead][i:LostbeltTraveler/GunwitchBody][i:LostbeltTraveler/GunwitchLegs]时
 		手持代行者热武器下，增加{1}代行者的攻击速度
 		“融合了一些巫术、火药，以及一点点好奇心。”
 		'''

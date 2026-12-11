@@ -1,1 +1,81 @@
-// .PaladinsParryShield.DisplayName: Paladins Parry Shield
+"": {
+	PaladinsParryShield: {
+		DisplayName: {
+			$parentVal: {
+				// $parentVal: Paladins Parry Shield
+			}
+		}
+	}
+
+	AnkhParryShield: {
+		DisplayName: {
+			$parentVal: {
+				// $parentVal: Ankh Parry Shield
+			}
+		}
+	}
+
+	CobaltParryShield: {
+		DisplayName: {
+			$parentVal: {
+				// $parentVal: Cobalt Parry Shield
+			}
+		}
+	}
+
+	EoCParryShield: {
+		DisplayName: {
+			$parentVal: {
+				// $parentVal: Eo C Parry Shield
+			}
+		}
+	}
+
+	FrozenParryShield: {
+		DisplayName: {
+			$parentVal: {
+				// $parentVal: Frozen Parry Shield
+			}
+		}
+	}
+
+	HeroParryShield: {
+		DisplayName: {
+			$parentVal: {
+				// $parentVal: Hero Parry Shield
+			}
+		}
+	}
+
+	HuntresssBucklerParryShield: {
+		DisplayName: {
+			$parentVal: {
+				// $parentVal: Huntresss Buckler Parry Shield
+			}
+		}
+	}
+
+	ObsidianParryShield: {
+		DisplayName: {
+			$parentVal: {
+				// $parentVal: Obsidian Parry Shield
+			}
+		}
+	}
+
+	SergeantUnitedParryShield: {
+		DisplayName: {
+			$parentVal: {
+				// $parentVal: Sergeant United Parry Shield
+			}
+		}
+	}
+
+	SquiresParryShield: {
+		DisplayName: {
+			$parentVal: {
+				// $parentVal: Squires Parry Shield
+			}
+		}
+	}
+}

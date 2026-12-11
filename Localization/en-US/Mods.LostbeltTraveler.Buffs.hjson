@@ -273,18 +273,18 @@ CursedHeavyUpgrade: {
 }
 
 HeartoftheCrystalBuff: {
-	DisplayName: Heartofthe Crystal Buff
-	Description: Mods.LostbeltTraveler.Buffs.HeartoftheCrystalBuff.Description
+	DisplayName: Bless of the Crystal
+	Description: The crystal has its own power
 }
 
 GlacialAnthemBuff: {
-	DisplayName: Glacial Anthem Buff
-	Description: Mods.LostbeltTraveler.Buffs.GlacialAnthemBuff.Description
+	DisplayName: Glacial Gift
+	Description: A gift from forever froze
 }
 
 EnchantOrderBuff: {
-	DisplayName: Enchant Order Buff
-	Description: Mods.LostbeltTraveler.Buffs.EnchantOrderBuff.Description
+	DisplayName: Order of Enchants
+	Description: Power of enchants is guilding you
 }
 
 CastoriaBuff: {
@@ -298,8 +298,8 @@ LouhiBuff: {
 }
 
 HeartoftheMountainBuff: {
-	DisplayName: Heartofthe Mountain Buff
-	Description: Mods.LostbeltTraveler.Buffs.HeartoftheMountainBuff.Description
+	DisplayName: Bless of the Mountain
+	Description: The mountain has its own power, and mind
 }
 
 TechMinionBuff: {
@@ -308,6 +308,21 @@ TechMinionBuff: {
 }
 
 TheFinalDawnBuff: {
-	DisplayName: The Final Dawn Buff
-	Description: Mods.LostbeltTraveler.Buffs.TheFinalDawnBuff.Description
+	DisplayName: Eruption
+	Description: You blood is boiling like a fire
+}
+
+VineRodBuff: {
+	DisplayName: Vine Rod Buff
+	Description: Mods.LostbeltTraveler.Buffs.VineRodBuff.Description
+}
+
+EmberstarLashBuff: {
+	DisplayName: Emberstar Lash Buff
+	Description: Mods.LostbeltTraveler.Buffs.EmberstarLashBuff.Description
+}
+
+RockSpineWhipBuff: {
+	DisplayName: Rock Spine Whip Buff
+	Description: Mods.LostbeltTraveler.Buffs.RockSpineWhipBuff.Description
 }

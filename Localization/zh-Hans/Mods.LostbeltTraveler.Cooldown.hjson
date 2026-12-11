@@ -1,0 +1,24 @@
+ParryShieldCooldown: {
+	// Description: Mods.LostbeltTraveler.Cooldown.ParryShieldCooldown.Description
+	// DisplayName: Mods.LostbeltTraveler.Cooldown.ParryShieldCooldown.DisplayName
+}
+
+StardustBlessingCooldown: {
+	Description:
+		'''
+		攻击时获取，祝福期间，+8防御力，
+		链接更多的星辰，且使[i:SummonerEmblem][c/00BFFF:召唤武器]
+		造成[i:WarriorEmblem][c/FF8C00:近战伤害]
+		'''
+	DisplayName: 星尘祝福
+}
+
+TlipocaReaperCooldown: {
+	// Description: Mods.LostbeltTraveler.Cooldown.TlipocaReaperCooldown.Description
+	// DisplayName: Mods.LostbeltTraveler.Cooldown.TlipocaReaperCooldown.DisplayName
+}
+
+VanguardEmblemCooldown: {
+	// Description: Mods.LostbeltTraveler.Cooldown.VanguardEmblemCooldown.Description
+	// DisplayName: Mods.LostbeltTraveler.Cooldown.VanguardEmblemCooldown.DisplayName
+}

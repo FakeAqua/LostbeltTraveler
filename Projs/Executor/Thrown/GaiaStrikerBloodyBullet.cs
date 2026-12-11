@@ -37,7 +37,7 @@ namespace LostbeltTraveler.Projs.Executor.Thrown
             Projectile.timeLeft = 300;
         }
         private Color GaiaStrikerBulletDataColor => Color.Lerp(Color.Red, Color.White, .21f) with { A = 255 };
-        Vector2 RandVectorX = Vector2.Zero;
+        public Vector2 RandVectorX = Vector2.Zero;
         public override void OnFirstFrame()
         {
             if (Projectile.ai[2] == 1)

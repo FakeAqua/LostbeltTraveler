@@ -10,6 +10,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using Terraria;
 using Terraria.DataStructures;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -41,7 +42,7 @@ namespace LostbeltTraveler.Items.Weapons.Ranged
             string title = GetInstance<TerraFlamethrowerBuff>().GetLocalizedValue("DisplayName");
             List<SideTextPanelData> list =
                 [
-                new SideTextPanelData(new TooltipLine(Mod, "PanelTitle",title) {OverrideColor = Color.GreenYellow}, 1, BuffType<TerraFlamethrowerBuff>()),
+                new SideTextPanelData(new TooltipLine(Mod, "PanelTitle",title) {OverrideColor = Color.GreenYellow}, 1, TextureAssets.Buff[ BuffType<TerraFlamethrowerBuff>()].Value),
                 new SideTextPanelData(new TooltipLine(Mod, "PanelDescription",description)),
                 ];
             SideTextPanelMethods.DrawSideTextPanelWithTitle(lines, list, x, y, bgC: Color.DarkGreen, edgeC: Color.Lime * .85f, useShinyBorder: true);

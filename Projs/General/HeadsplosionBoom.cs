@@ -15,10 +15,10 @@ namespace LostbeltTraveler.Projs.General
         }
         public override void ExSD()
         {
+            Projectile.width = Projectile.height = 80;
             Projectile.penetrate = -1;
             Projectile.timeLeft = 40;
             Projectile.SetupImmnuity(40);
-            Projectile.width = Projectile.height = 80;
         }
         public override void ProjAI()
         {

@@ -9,6 +9,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using Terraria;
 using Terraria.DataStructures;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -45,7 +46,7 @@ namespace LostbeltTraveler.Items.Weapons.Melee
             string title = GetInstance<GlacialAnthemBuff>().GetLocalizedValue("DisplayName");
             List<SideTextPanelData> list =
                 [
-                new SideTextPanelData(new TooltipLine(Mod, "PanelTitle",title) {OverrideColor = Color.White},1,BuffType<GlacialAnthemBuff>()),
+                new SideTextPanelData(new TooltipLine(Mod, "PanelTitle",title) {OverrideColor = Color.White},1,TextureAssets.Buff[ BuffType<GlacialAnthemBuff>()].Value),
                 ];
             string detailText = this.GetLocalizationKey("BuffDescription").ToLangValue();
             string[] textbundle = detailText.Split('\n');

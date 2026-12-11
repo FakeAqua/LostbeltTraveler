@@ -408,3 +408,22 @@ LeafStorm: {
 	DisplayName: Leaf Storm
 	Tooltip: ""
 }
+
+MeteoriteHeavySword: {
+	DisplayName: Meteorite Greatsword
+	Tooltip: Rains down meteor on hit
+}
+
+StardustGreatsword: {
+	DisplayName: Stardust Greatsword
+	Tooltip:
+		'''
+		Release stardust bolt on attacking
+		Grants Stardust Blessing on blade hit
+		'''
+}
+
+Tepeyollotl: {
+	DisplayName: Tepeyollotl
+	Tooltip: ""
+}

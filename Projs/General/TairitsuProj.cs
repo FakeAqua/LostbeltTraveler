@@ -281,12 +281,12 @@ namespace LostbeltTraveler.Projs.General
             //确保对立与伞的位置不会离得太远
             Vector2 pos = Projectile.Center - Main.screenPosition - new Vector2(2, 2).RotatedBy(Projectile.rotation);
             Texture2D tex = Projectile.GetTexture();
+            Rectangle frame = tex.Frame(2, 1);
             if (Helper.IsDone[1] && Helper.IsDone[0])
             {
-                tex = Request<Texture2D>(Texture + "Alt").Value;
+                frame = tex.Frame(2, 1, 1);
             }
-            Rectangle texFrame = tex.Frame();
-            Vector2 ori = texFrame.BottomLeft() + new Vector2(offset, -(offset + 4));
+            Vector2 ori = frame.BottomLeft() + new Vector2(offset, -(offset + 4));
 
             float rotOffset = 30;
             float rot = Projectile.rotation + ToRadians(rotOffset);
@@ -294,7 +294,7 @@ namespace LostbeltTraveler.Projs.General
             if (Projectile.spriteDirection > 0)
             {
                 //确保对立能拿到这把伞的把柄
-                ori = texFrame.BottomRight() - new Vector2(offset, 4);
+                ori = frame.BottomRight() - new Vector2(offset, 4);
                 //确保对立的伞拿的角度是对的
                 rot = Projectile.rotation - ToRadians(rotOffset) - Pi;
                 //确保对立的伞翻转是对的
@@ -312,8 +312,7 @@ namespace LostbeltTraveler.Projs.General
             }
             LostbeltMethods.ApplyMeltShader(tex, Color.SkyBlue, meltPro);
             //最后画出来
-            SB.Draw(tex, pos, null, Color.White, rot, ori, Projectile.scale, se, 0);
-            SB.EndShaderArea();
+            SB.Draw(tex, pos, frame, Color.White, rot, ori, Projectile.scale, se, 0);
             return false;
         }
     }

@@ -23,6 +23,10 @@ namespace LostbeltTraveler.Items.Weapons.Melee
         {
             ScarletItemIDSets.IsHeldProjItem[Type] = true;
         }
+        public override bool MeleePrefix()
+        {
+            return true;
+        }
         public override void ExSD()
         {
             Item.SetUpNoUseGraphicItem(true);
@@ -53,7 +57,7 @@ namespace LostbeltTraveler.Items.Weapons.Melee
         public override void AddRecipes()
         {
             CreateRecipe().
-                AddIngredient(ItemID.Meowmere).
+                AddIngredient<StardustGreatsword>().
                 AddIngredient<DestroyerBlade>().
                 AddTile(FinalAnvilTile).
                 Register();

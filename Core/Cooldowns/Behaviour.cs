@@ -21,10 +21,13 @@ namespace LostbeltTraveler.Core.Cooldowns
         public bool Buff = true;
         public bool Debuff = false;
         public bool StatusBuff = false;
+        public virtual Color BackgroundColor => Color.Lerp(Color.Black, Color.White, .1f);
         public virtual string Texture => (GetType().Namespace + "." + GetType().Name).Replace('.', '/');
         public virtual LocalizedText DisplayName()
         {
-            return LocalizedText.Empty;
+            Language.GetOrRegister("Mods.LostbeltTraveler.Cooldown." + Name + ".Description");
+            LocalizedText v = Language.GetOrRegister("Mods.LostbeltTraveler.Cooldown." + Name + ".DisplayName");
+            return v;
         }
         public virtual void OnRegister()
         {
@@ -68,6 +71,7 @@ namespace LostbeltTraveler.Core.Cooldowns
             OnRegister();
             if (!ScarletCooldownManager.CooldownCollection.Contains(this))
                 ScarletCooldownManager.CooldownCollection.Add(this);
+            DisplayName();
             ScarletCooldownManager.CooldownTexture.Add(Request<Texture2D>(Texture));
             ScarletCooldownManager.CooldownTextureOutLine.Add(Request<Texture2D>(Texture_OutLine));
         }

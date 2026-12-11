@@ -12,6 +12,7 @@
         public static readonly string Vanity = $"{ItemPath}/{nameof(Vanity)}/";
         public static readonly string NPCs = $"{AssetPath}{nameof(NPCs)}/";
         public static readonly string Bosses = $"{NPCs}{nameof(Bosses)}/";
+        public static readonly string Tiles = $"{ItemPath}{nameof(Tiles)}/";
         public static class DyradEye
         {
             public static readonly string DyradEyePrefix = $"{Bosses}DyradEye/";
@@ -31,6 +32,8 @@
                 return nameof(Weapons);
             if (assetPath.Equals(Vanity))
                 return nameof(Vanity);
+            if (assetPath.Equals(Tiles))
+                return nameof(Tiles);
             return string.Empty;
         }
     }

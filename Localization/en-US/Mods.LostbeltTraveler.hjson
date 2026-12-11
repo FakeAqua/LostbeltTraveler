@@ -1,69 +1,13 @@
-NotFinished: -Not Finished-
-
 Keybinds: {
-	GeneralActionKeybind.DisplayName: Interact Key
-	GenerialSkillKeybind.DisplayName: Skill Key
-	ParryActionKeybind.DisplayName: Parry Key (Currently no effect)
+	GeneralActionKeybind.DisplayName: General Action Keybind
+	GenerialSkillKeybind.DisplayName: Generial Skill Keybind
+	ParryActionKeybind.DisplayName: Parry Action Keybind
 	DashKeybind.DisplayName: Dash Keybind
-}
-
-ExecutorDamageClass: {
-	ExecutionProgress: Strike your enemy for {0} times to Execute. Press Left Alt for details
-	ExecutionDescriptionName: Execution Strike
-	ExecutionProgressRevampedMode: Execution Progress: {0} / {1}
-	ForceTacticalExecution: Press Interact key to trigger Execution Strike
-	ForceAutomaticExecution: Execution Strike is always automatic
-	CompanionWeapon: Companion
-	DisplayName: Executor Damage
-
-	WeaponType: {
-		Throw: Thrownable
-		ColdSteel: Cold Steel
-		Firearm: Firearm
-		Caster: Cast
-		Assistance: Assistance
-		Misc: Misc
-	}
-
-	Prefixs: {
-		Alterego.DisplayName: Alterego
-		Digital.DisplayName: Digital
-		Evolutional.DisplayName: Evolutional
-		Fake.DisplayName: Fake
-		Foreigner.DisplayName: Foreigner
-		Mysterious.DisplayName: Mysterious
-		Phantasmic.DisplayName: Phantasmic
-		ExecutionDamageLine: "{0}% Execution Damage"
-		CritDamageLine: "{0}Critical Strike Damage"
-		DefenseReduceValue: "{0} Defense"
-	}
-}
-
-Projs: {
-	Enemy.SuicideKnifeInvisProj.DisplayName: Suicide Knife Invis Proj
-
-	ParryShields: {
-		AnkhParryShield.DisplayName: Ankh Parry Shield
-		CobaltParryShield.DisplayName: Cobalt Parry Shield
-		EoCParryShield.DisplayName: Eo C Parry Shield
-		FrozenParryShield.DisplayName: Frozen Parry Shield
-		HeroParryShield.DisplayName: Hero Parry Shield
-		HuntresssBucklerParryShield.DisplayName: Huntresss Buckler Parry Shield
-		ObsidianParryShield.DisplayName: Obsidian Parry Shield
-		SergeantUnitedParryShield.DisplayName: Sergeant United Parry Shield
-		SquiresParryShield.DisplayName: Squires Parry Shield
-		PaladinsParryShield.DisplayName: Paladins Parry Shield
-	}
 }
 
 Items: {
 	TechBlade: {
 		DisplayName: Tech Blade
-		Tooltip: ""
-	}
-
-	TechSniper: {
-		DisplayName: Tech Sniper
 		Tooltip: ""
 	}
 
@@ -76,15 +20,21 @@ Items: {
 		DisplayName: Tech Minion
 		Tooltip: ""
 	}
-}
 
-Projectiles: {
-	TechBladeHeldProj.DisplayName: Tech Blade Held Proj
-	TechBladeLaser.DisplayName: Tech Blade Laser
-	TechMinionProj.DisplayName: Tech Minion Proj
+	TechSniper: {
+		DisplayName: Tech Sniper
+		Tooltip: ""
+	}
 }
 
 NPCs: {
 	DyradEyeBoss.DisplayName: Dyrad Eye Boss
 	ExecutorCelestialTower.DisplayName: Executor Celestial Tower
 }
+
+Projectiles: {
+	TechBladeHeldProj.DisplayName: Tech Blade Held Proj
+	TechBladeLaser.DisplayName: Tech Blade Laser
+}
+
+Projs.Enemy.SuicideKnifeInvisProj.DisplayName: Suicide Knife Invis Proj

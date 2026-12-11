@@ -14,7 +14,7 @@ namespace LostbeltTraveler.Items.Armor.ExecutorVanillaHead
         public float CritDamage = 0.10f;
         public int Crit = 5;
         public static int BoltDamage = 75;
-        public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(Damage.ToPercent(), Crit + "%", CritDamage.ToPercent());
+        public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(Damage.ToPercent(), Crit + "%");
         public override void ExSD()
         {
             Item.defense = 17;
@@ -28,12 +28,12 @@ namespace LostbeltTraveler.Items.Armor.ExecutorVanillaHead
         {
             player.GetDamage<ExecutorDamageClass>() += Damage;
             player.GetCritChance<ExecutorDamageClass>() += Crit;
-            player.Lostbelt().critDamageExecutor += CritDamage;
         }
         public override void UpdateArmorSet(Player player)
         {
-            player.setBonus += "\n" + this.GetLocalization("SetBonus").WithFormatArgs(BoltDamage).Value;
+            player.setBonus += "\n" + this.GetLocalization("SetBonus").WithFormatArgs(CritDamage.ToPercent(), BoltDamage).Value;
             player.Lostbelt().chlorophyteHeadExecutor = true;
+            player.Lostbelt().critDamageExecutor += CritDamage;
             player.armorEffectDrawShadow = true;
         }
         public override void AddRecipes()

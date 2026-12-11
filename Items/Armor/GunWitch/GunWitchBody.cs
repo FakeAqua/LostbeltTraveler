@@ -6,11 +6,12 @@ using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 
-namespace LostbeltTraveler.Items.Armor.GunWitch
+namespace LostbeltTraveler.Items.Armor.Gunwitch
 {
     [AutoloadEquip(EquipType.Body)]
-    public class GunWitchBody : LostbeltArmor
+    public class GunwitchBody : LostbeltArmor
     {
+        public float Damage = .1f;
         public override void SetStaticDefaults()
         {
             LostbeltList.ShinyRarityItemDictionary.Add(Type, Globals.Database.Enums.ShinyRarityType.Gunwitch);
@@ -19,13 +20,12 @@ namespace LostbeltTraveler.Items.Armor.GunWitch
         public override void ExSD()
         {
             Item.SetUpRarityPrice(ItemRarityID.Yellow);
-            Item.defense = 22;
+            Item.defense = Item.FastSetArmorDefense(34, 1);
         }
-        public int Crit = 25;
-        public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(Crit + "%");
+        public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(Damage.ToPercent());
         public override void UpdateEquip(Player player)
         {
-            player.GetCritChance<ExecutorDamageClass>() += Crit;
+            player.GetDamage<ExecutorDamageClass>() += Damage;
         }
         public override void AddRecipes()
         {

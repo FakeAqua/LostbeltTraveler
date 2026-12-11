@@ -74,7 +74,6 @@ namespace LostbeltTraveler.Projs.Magic
             for (int i = 0; i < 16; i++)
                 SB.Draw(tex, realDrawPos + (TwoPi / 16f * i).ToRotationVector2() * 1.2f * progress2, null, Color.LimeGreen.ToAddColor() * progress2, rotation, origin, Projectile.scale * progress2, se, 0);
             SB.Draw(tex, realDrawPos, null, Color.Lerp(Color.Transparent, Color.White, progress1), rotation, origin, Projectile.scale * progress1, se, 0);
-            //return base.PreDraw(ref lightColor);
             SB.EnterShaderArea();
             tex = LostbeltModAssets.Particle_OpticalLineGlow.Value;
             Vector2 pos = Projectile.Center - Main.screenPosition;

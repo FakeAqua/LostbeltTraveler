@@ -25,6 +25,7 @@ namespace LostbeltTraveler.Assets.Registers
         internal static string ItemPath = "LostbeltTraveler/Assets/Texture/Items";
         internal static string ProjPath = "LostbeltTraveler/Assets/Texture/Projs";
         internal static string Path_Pets = $"LostbeltTraveler/Assets/Texture/Pets";
+        internal static string Path_Tiles = $"LostbeltTraveler/Assets/Texture/Tiles";
         internal static string WeaponPath = $"{ItemPath}/Weapons";
         internal static string AccessoriesPath = $"{ItemPath}/Equips";
         internal static string MaterialsPath = $"{ItemPath}/Materials";
@@ -51,5 +52,7 @@ namespace LostbeltTraveler.Assets.Registers
             DualWraithStaff = null;
             Cursor_Target = null;
         }
+
+
     }
 }

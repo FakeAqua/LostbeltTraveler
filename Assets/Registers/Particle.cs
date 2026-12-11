@@ -59,6 +59,7 @@ namespace LostbeltTraveler.Assets.Registers
         public static Tex2DWithPath Particle_LiquidDrip { get; set; }
         public static Tex2DWithPath Particle_LifeHeartDust { get; set; }
         public static Tex2DWithPath Particle_PixelBigStar { get; set; }
+        public static Tex2DWithPath Particle_StarLine { get; set; }
         public static Texture2D Particle_SharpTear => TextureAssets.Extra[ExtrasID.SharpTears].Value;
 
 
@@ -117,6 +118,7 @@ namespace LostbeltTraveler.Assets.Registers
             Particle_LiquidDrip = new Tex2DWithPath($"{Path_Particle}{nameof(Particle_LiquidDrip)}");
             Particle_LifeHeartDust = new Tex2DWithPath($"{Path_Particle}{nameof(Particle_LifeHeartDust)}");
             Particle_PixelBigStar = new Tex2DWithPath($"{Path_Particle}{nameof(Particle_PixelBigStar)}");
+            Particle_StarLine = new Tex2DWithPath($"{Path_Particle}{nameof(Particle_StarLine)}");
         }
 
         public static void UnLoadParticle()
@@ -174,6 +176,7 @@ namespace LostbeltTraveler.Assets.Registers
             Particle_LiquidDrip = null;
             Particle_LifeHeartDust = null;
             Particle_PixelBigStar = null;
+            Particle_StarLine = null;
         }
     }
 }

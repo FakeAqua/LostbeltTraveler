@@ -35,6 +35,7 @@ namespace LostbeltTraveler.Projs.Magic
         public override void OnFirstFrame()
         {
             Helper.MaxProgress[0] = (int)(AttackSpeed * 1f);
+            Timer = (int)(AttackSpeed * .9f);
             ScarletSound(LostbeltSoundAssets.Gaia_Toss, Projectile.Center, .5f, 1, -.2f, 0, 1);
             base.OnFirstFrame();
         }
