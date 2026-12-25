@@ -1,15 +1,8 @@
-﻿using ContinentOfJourney.Items.Hooks;
-using LostbeltTraveler.Core.NetCode;
+﻿using LostbeltTraveler.Core.NetCode;
 using LostbeltTraveler.Core.ParticleECS;
 using LostbeltTraveler.Globals.Classes;
 using LostbeltTraveler.Globals.Database.Enums;
 using LostbeltTraveler.Globals.Graphics.Particles;
-using rail;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.GameContent;
 using Terraria.ID;
@@ -40,46 +33,44 @@ namespace LostbeltTraveler.Projs.Magic
         }
         public override void OnFirstFrame()
         {
-            TargetVelRotation = Main.rand.NextFloat(-PiOver4, PiOver4)*.5f;
+            TargetVelRotation = Main.rand.NextFloat(-PiOver4, PiOver4) * .5f;
             base.OnFirstFrame();
         }
         public override void ProjAI()
         {
             Projectile.rotation = Projectile.velocity.ToRotation();
 
-            if (Projectile.ai[1]==1)
+            if (Projectile.ai[1] == 1)
             {
                 Timer++;
                 if (Projectile.Center.DistanceSQ(Owner.LocalMouseWorld()) < (LostbeltMethods.TilePixel(8) * LostbeltMethods.TilePixel(8)) && !IsCloseEnough)
                     IsCloseEnough = true;
-                if(!IsCloseEnough)
+                if (!IsCloseEnough)
                     TargetVelocity = Projectile.Center.GetNormalVector2(Owner.LocalMouseWorld());
-                float p=Utils.GetLerpValue(0, Projectile.MaxUpdates * 15, Timer, true);
-                float rotLerping = Utils.AngleTowards(Projectile.rotation, TargetVelocity.ToRotation(), p);
-                Projectile.velocity = Vector2.Lerp(Projectile.velocity, TargetVelocity.ToSafeNormalize()* 12f, .05f);
+                float p = Utils.GetLerpValue(0, Projectile.MaxUpdates * 15, Timer, true);
+                Projectile.velocity = Vector2.Lerp(Projectile.velocity, TargetVelocity.ToSafeNormalize() * 12f, .05f);
 
             }
             else
             {
                 Timer++;
                 Projectile.velocity = Vector2.Lerp(Projectile.velocity, Projectile.velocity * .9f, .12f);
-                if(Timer>Projectile.MaxUpdates*5)
+                if (Timer > Projectile.MaxUpdates * 5)
                 {
                     Projectile.ai[1] = 1;
                     TargetVelocity = Projectile.Center.GetNormalVector2(Owner.LocalMouseWorld());
                     Timer = 0;
                 }
-
             }
             if (Projectile.IsOutScreen())
                 return;
-            if(Main.rand.NextBool(4))
-            ECSParticle.HRShinyOrb(Projectile.Center.ToRandCirclePos(4), Projectile.velocity, RandLerpColor(Color.DarkGreen, Color.DarkOliveGreen), 20, 1, 0.1f, .1f);
+            if (Main.rand.NextBool(4))
+                ECSParticle.HRShinyOrb(Projectile.Center.ToRandCirclePos(4), Projectile.velocity, RandLerpColor(Color.DarkGreen, Color.DarkOliveGreen), 20, 1, 0.1f, .1f);
             base.ProjAI();
         }
         public override bool OnTileCollide(Vector2 oldVelocity)
         {
-            if (Projectile.ai[1]==0)
+            if (Projectile.ai[1] == 0)
             {
                 Projectile.BounceOnTile(oldVelocity, .5f, 1);
                 return false;
@@ -91,35 +82,35 @@ namespace LostbeltTraveler.Projs.Magic
             for (int i = 0; i < 8; i++)
             {
                 Vector2 pos = Projectile.Center;
-                Vector2 dVel = RandDirTwoPi* Main.rand.NextFloat(4.4f, 8.8f)*.72f;
+                Vector2 dVel = RandDirTwoPi * Main.rand.NextFloat(4.4f, 8.8f) * .72f;
                 new SmokeParticle(pos, dVel, RandLerpColor(Color.Olive, Color.LimeGreen), 40, RandRotTwoPi, 1f, 0.20f * Main.rand.NextFloat(0.50f, 1.1f), RandBoolen()).Spawn();
             }
             for (int i = 0; i < 8; i++)
             {
 
                 Vector2 pos = Projectile.Center;
-                Vector2 dVel = RandDirTwoPi* Main.rand.NextFloat(4.4f, 4.8f)*.72f;
+                Vector2 dVel = RandDirTwoPi * Main.rand.NextFloat(4.4f, 4.8f) * .72f;
                 new ShinyOrbHard(pos, dVel, RandLerpColor(Color.LimeGreen, Color.Olive), 40, Main.rand.NextFloat(0.4f, 0.8f)).Spawn();
             }
             base.OnKill(timeLeft);
         }
         public override bool PreKill(int timeLeft)
         {
-            return Projectile.penetrate>0;
+            return Projectile.penetrate > 0;
         }
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
             for (int i = 0; i < 8; i++)
             {
                 Vector2 pos = Projectile.Center;
-                Vector2 dVel = RandDirTwoPi* Main.rand.NextFloat(4.4f, 8.8f)*.72f;
+                Vector2 dVel = RandDirTwoPi * Main.rand.NextFloat(4.4f, 8.8f) * .72f;
                 new SmokeParticle(pos, dVel, RandLerpColor(Color.Olive, Color.LimeGreen), 40, RandRotTwoPi, 1f, 0.20f * Main.rand.NextFloat(0.50f, 1.1f), RandBoolen()).Spawn();
             }
             for (int i = 0; i < 8; i++)
             {
 
                 Vector2 pos = Projectile.Center;
-                Vector2 dVel = RandDirTwoPi* Main.rand.NextFloat(4.4f, 4.8f)*.72f;
+                Vector2 dVel = RandDirTwoPi * Main.rand.NextFloat(4.4f, 4.8f) * .72f;
                 new ShinyOrbHard(pos, dVel, RandLerpColor(Color.LimeGreen, Color.Olive), 40, Main.rand.NextFloat(0.4f, 0.8f)).Spawn();
             }
 
@@ -141,14 +132,14 @@ namespace LostbeltTraveler.Projs.Magic
                 float scale = Lerp(1f, .13f, EaseOutCubic(p)) * Projectile.scale;
 
                 float oldRotSharpTear = Projectile.oldRot[i] + PiOver2;
-                Vector2 sharpScale = new Vector2(.6f, 1f) * Lerp(1,.6f,EaseOutCubic(p))*Projectile.scale;
+                Vector2 sharpScale = new Vector2(.6f, 1f) * Lerp(1, .6f, EaseOutCubic(p)) * Projectile.scale;
                 float opacSharp = Lerp(1, 0, p);
                 Color c2 = Color.Lerp(Color.LightGreen, Color.Green, p);
                 SB.FastDraw(starShape, oldPos, c2 * opacSharp, oldRotSharpTear, starOri, sharpScale);
-                opacSharp = Lerp(1, 0, EaseOutCubic( p));
+                opacSharp = Lerp(1, 0, EaseOutCubic(p));
                 c2 = Color.Lerp(Color.LightGreen, Color.Green, p);
-                sharpScale = new Vector2(.4f, 1f) * Lerp(1,.8f,EaseOutCubic(p))*Projectile.scale;
-                SB.FastDraw(starShape, oldPos, c2.ToAddColor(150) * opacSharp, oldRotSharpTear, starOri, sharpScale*.90f);
+                sharpScale = new Vector2(.4f, 1f) * Lerp(1, .8f, EaseOutCubic(p)) * Projectile.scale;
+                SB.FastDraw(starShape, oldPos, c2.ToAddColor(150) * opacSharp, oldRotSharpTear, starOri, sharpScale * .90f);
 
                 float oldRot = Projectile.oldRot[i] + rotFix;
                 if (i == 0)

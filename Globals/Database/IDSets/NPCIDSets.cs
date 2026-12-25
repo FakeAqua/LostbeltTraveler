@@ -73,5 +73,6 @@ namespace LostbeltTraveler.Globals.Database.IDSets
                 NPCID.Princess,
                 NPCID.Stylist
             );
+        public static bool[] DaytimeBoss = ItemID.Sets.Factory.CreateBoolSet(NPCID.HallowBoss);
     }
 }

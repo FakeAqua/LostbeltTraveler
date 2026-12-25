@@ -1,5 +1,6 @@
 ﻿using LostbeltTraveler.Globals.Executor;
 using LostbeltTraveler.Globals.Graphics.Particles;
+using LostbeltTraveler.Items.Armor.FloretProtectorExecutor;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -21,37 +22,39 @@ namespace LostbeltTraveler.Buffs.GoodBuffs
             switch (player.Lostbelt().protectorPlantID)
             {
                 case ItemID.Daybloom:
-                    player.Lostbelt().lifeRegenPool += 8;
-                    player.statDefense += 30;
+                    player.Lostbelt().lifeRegenPool += FloretData.DaybloomLifeRegen;
+                    player.statDefense += FloretData.DaybloomDefense;
                     Lighting.AddLight(player.Center, TorchID.White);
                     UpdateDaybloomParticle(player);
                     break;
                 case ItemID.Moonglow:
-                    player.endurance += 0.12f;
+                    player.endurance += FloretData.MoonglowDR;
                     player.aggro -= 1000;
                     player.Lostbelt().protectorMoonglow = true;
                     UpdateMoonglowParticle(player);
                     break;
                 case ItemID.Deathweed:
-                    player.GetDamage<ExecutorDamageClass>() += 0.20f;
-                    player.GetCritChance<ExecutorDamageClass>() += 20f;
-                    player.aggro += 500;
+                    player.GetDamage<ExecutorDamageClass>() += FloretData.DeathWeedDamage;
+                    player.GetCritChance<ExecutorDamageClass>() += FloretData.DeathWeedCrit;
+                    player.aggro += 1000;
                     UpdateDeathWeedParticle(player);
                     break;
                 case ItemID.Fireblossom:
                     if (Collision.LavaCollision(player.Center, player.width, player.height))
                     {
-                        player.GetDamage<ExecutorDamageClass>() += 0.35f;
-                        player.GetCritChance<ExecutorDamageClass>() += 35f;
+                        if (player.miscCounter % FloretData.FireblossomRegenFrame == 0)
+                        {
+                            player.ScarletHeal(2);
+                        }
                     }
                     UpdateFireblossomParticle(player);
                     break;
                 case ItemID.Waterleaf:
-                    player.luck += 50;
+                    player.Lostbelt().protectorWaterLeaf = true;
                     UpdateWaterleafParticle(player);
                     break;
                 case ItemID.Blinkroot:
-                    player.pickSpeed -= 0.50f;
+                    player.pickSpeed -= FloretData.BlinkrootMiningSpeed;
                     player.lavaImmune = true;
                     player.dangerSense = true;
                     player.detectCreature = true;

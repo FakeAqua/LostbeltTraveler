@@ -1,5 +1,5 @@
 ﻿using LostbeltTraveler.Globals.Executor;
-using LostbeltTraveler.Items.Weapons.Executor.Assistance;
+using LostbeltTraveler.Items.Weapons.Executor.ColdSteel;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.GameContent;

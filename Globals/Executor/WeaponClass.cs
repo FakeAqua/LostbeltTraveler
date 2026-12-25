@@ -42,6 +42,7 @@ namespace LostbeltTraveler.Globals.Executor
         public virtual float ExecutionStrikeDamageMult => 1.0f;
         public virtual int SupportWeaponBuff => -1;
         protected virtual ColorStructe ShinyColorStruct => new ColorStructe();
+        protected virtual SideTextColorData ShinyColorData => new SideTextColorData();
         /// <summary>
         /// 在SSD里注册
         /// <br>如果需要插补字符串，再手动操作</br>
@@ -59,8 +60,6 @@ namespace LostbeltTraveler.Globals.Executor
             LostbeltList.ExecutorTypes.Add(Type, ExecutorWeaponType);
             if (ExecutorWeaponType == ExecutorWeaponType.Caster)
                 ScarletItemIDSets.ForceToTacticalExecute[Type] = true;
-            if (ExecutorWeaponType == ExecutorWeaponType.Assistance)
-                ScarletItemIDSets.ForceToAutomaticExecute[Type] = true;
 
         }
         public virtual void ExSSD()
@@ -129,7 +128,7 @@ namespace LostbeltTraveler.Globals.Executor
             string titleText = ExecutorDamageClass.Instance.GetLocalizationKey("StrikeTitle").ToLangValue();
             Color c = Color.DarkRed;
             Texture2D supportTex = null;
-            if (SupportWeaponBuff != -1 && ExecutorWeaponType == ExecutorWeaponType.Assistance)
+            if (SupportWeaponBuff != -1)
             {
                 titleText = Mod.GetLocalizationKey("Buffs." + Name + "Buff.DisplayName").ToLangValue();
                 c = Color.DarkSlateBlue;

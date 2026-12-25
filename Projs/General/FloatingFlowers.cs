@@ -341,9 +341,9 @@ namespace LostbeltTraveler.Projs.General
                     if (list[i] > 0)
                         pitch += 0.05f;
                 }
-                SoundEngine.PlaySound(SoundID.Item35 with { MaxInstances = 0, Pitch = pitch }, Projectile.Center);
+                //SoundEngine.PlaySound(SoundID.Item35 with { MaxInstances = 0, Pitch = pitch }, Projectile.Center);
                 Owner.Lostbelt().protectorHerbTimerList[PlantType] = GetSeconds(4);
-                Owner.Heal(Main.rand.Next(1, 5));
+                Owner.Heal(Main.rand.Next(1, 3));
             }
         }
 

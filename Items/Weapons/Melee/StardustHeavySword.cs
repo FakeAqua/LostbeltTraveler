@@ -34,7 +34,8 @@ namespace LostbeltTraveler.Items.Weapons.Melee
         }
         public override bool PreDrawTooltip(ReadOnlyCollection<TooltipLine> lines, ref int x, ref int y)
         {
-            Item.FastSetUp(lines, x, y, GetInstance<StardustBlessingCooldown>(), Color.White, Color.Lerp( Color.RoyalBlue,Color.DarkBlue,.5f), Color.DodgerBlue, Color.White,drawShinyTextbox:true);
+            Item.FastSetUp(lines, x, y, GetInstance<StardustBlessingCooldown>(),
+                Color.White, Color.Lerp(Color.RoyalBlue, Color.DarkBlue, .5f), Color.DodgerBlue, Color.White, drawShinyTextbox: true);
             return base.PreDrawTooltip(lines, ref x, ref y);
         }
         public override bool CanShoot(Player player)

@@ -82,11 +82,8 @@ namespace LostbeltTraveler.Projs.Melee
             for (int i = 0; i < 3; i++)
             {
                 float args = rot + (TwoPi / 3f * i);
-                Projectile proj = Projectile.NewProjectileDirect(Projectile.GetSource_FromThis(), Projectile.Center, args.ToRotationVector2() * 18,
+                Projectile.NewProjectileDirect(Projectile.GetSource_FromThis(), Projectile.Center, args.ToRotationVector2() * 18,
                     ProjectileType<GlacialAnthemSnowflake>(), Projectile.originalDamage, Projectile.knockBack, Projectile.owner);
-                //proj.ai[1] = 1;
-                //proj.tileCollide = false;
-                //proj.penetrate = 1;
                 for (int j = 0; j < 16; j++)
                 {
                     ECSParticle.LightntingGlow(Projectile.Center.ToRandCirclePos(15), args.ToRotationVector2() * Main.rand.NextFloat() * 8f, Color.LightSkyBlue, 40, 1, 0.4f);

@@ -40,6 +40,7 @@ namespace LostbeltTraveler.Items.Armor.Gunwitch
         {
             player.setBonus += "\n" + this.GetLocalization("SetBonus").WithFormatArgs(CritDamage.ToPercent(), Slot);
             player.Lostbelt().critDamageExecutor += CritDamage;
+            player.Lostbelt().gunwitch= true;
             player.maxTurrets += Slot;
         }
         public override void AddRecipes()

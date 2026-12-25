@@ -22,6 +22,8 @@
         TerraFlamethrowerReuse,
         FlybackHandTimeBuff,
         HeartoftheCrystal,
-        BinaryStarCharing
+        BinaryStarCharing,
+        BattleContinue,
+        PlagurebringerDoT
     }
 }

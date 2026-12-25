@@ -1,7 +1,7 @@
 ﻿using LostbeltTraveler.Core.ParticleECS;
 using LostbeltTraveler.Globals.Classes;
 using LostbeltTraveler.Globals.Database.Enums;
-using LostbeltTraveler.Items.Weapons.Executor.Assistance;
+using LostbeltTraveler.Items.Weapons.Executor.Thrown;
 using Terraria;
 using Terraria.ID;
 
@@ -30,10 +30,10 @@ namespace LostbeltTraveler.Projs.Executor.Assistance
             Projectile.rotation = Projectile.velocity.ToRotation();
             if (Projectile.IsOutScreen())
                 return;
-            if (Main.rand.NextBool(6))
-                ECSParticle.ShinyCrossStarSmall(Projectile.Center.ToRandCirclePosEdge(3), Projectile.SafeDir(), RandLerpColor(Color.LightGray, Color.White), 40, 1, 0.34f, .031f);
-            if (Main.rand.NextBool(6))
-                ECSParticle.LightntingGlow(Projectile.Center.ToRandCirclePosEdge(4), Projectile.velocity / 8, RandLerpColor(Color.LightGray, Color.White), 40, 1, 0.42f);
+            if (Main.rand.NextBool(10))
+                ECSParticle.ShinyCrossStarSmall(Projectile.Center.ToRandCirclePosEdge(3), Projectile.velocity / 7, RandLerpColor(Color.LightGray, Color.White), 40, 1, 0.34f, .031f);
+            if (Main.rand.NextBool(10))
+                ECSParticle.LightntingGlow(Projectile.Center.ToRandCirclePosEdge(4), Projectile.velocity / 7, RandLerpColor(Color.LightGray, Color.White), 40, 1, 0.42f);
         }
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
@@ -44,11 +44,11 @@ namespace LostbeltTraveler.Projs.Executor.Assistance
         {
             float centerGlowScale = .2f;
             Vector2 center = Projectile.oldPosition + Projectile.Size / 2f;
-            ECSParticle.CrossGlow(center, Color.White, 45, 1, centerGlowScale);
-            ECSParticle.CrossGlow(center, Color.White, 45, 1, centerGlowScale * .98f);
-            ECSParticle.CrossGlow(center, Color.White, 45, 1, centerGlowScale * .96f);
+            ECSParticle.CrossGlow(center, Color.White, 45, .85f, centerGlowScale);
+            ECSParticle.CrossGlow(center, Color.White, 45, .85f, centerGlowScale * .98f);
+            ECSParticle.CrossGlow(center, Color.White, 45, .85f, centerGlowScale * .96f);
             for (int i = 0; i < 16; i++)
-                ECSParticle.TurbulenceShinyOrb(center.ToRandCirclePosEdge(16), Main.rand.NextFloat(1.2f, 2.4f) * .24f, RandLerpColor(Color.LightGray, Color.White), 120, 1, Main.rand.NextFloat(.9f, 1.15f) * .043f);
+                ECSParticle.TurbulenceShinyOrb(center.ToRandCirclePosEdge(16), Main.rand.NextFloat(1.2f, 2.4f) * 1f, RandLerpColor(Color.LightGray, Color.White), 120, 1, Main.rand.NextFloat(.9f, 1.15f) * .043f);
             ScarletSound(SoundID.Dig, center);
 
             if (BounceTime > 1)

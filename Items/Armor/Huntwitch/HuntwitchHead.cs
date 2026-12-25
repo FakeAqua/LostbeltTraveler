@@ -2,6 +2,7 @@
 using LostbeltTraveler.Globals.Database.List;
 using LostbeltTraveler.Globals.Executor;
 using LostbeltTraveler.Items.Armor.Gunwitch;
+using LostbeltTraveler.Items.Materials;
 using Terraria;
 using Terraria.ID;
 using Terraria.Localization;
@@ -39,6 +40,7 @@ namespace LostbeltTraveler.Items.Armor.Huntwitch
         {
             player.setBonus += '\n' + this.GetLocalization("SetBonus").WithFormatArgs(CritDamage.ToPercent(), Slot).Value;
             player.Lostbelt().critDamageExecutor += CritDamage;
+            player.Lostbelt().huntwitch = true;
             player.maxTurrets += Slot;
         }
         public override bool IsArmorSet(Item head, Item body, Item legs)
@@ -49,6 +51,7 @@ namespace LostbeltTraveler.Items.Armor.Huntwitch
         {
             CreateRecipe().
                 AddIngredient<GunwitchHead>().
+                AddIngredient<DisasterEssence>(10).
                 AddIngredient(ItemID.DefenderMedal, 50).
                 AddTile(TileID.WorkBenches).
                 DisableDecraft().

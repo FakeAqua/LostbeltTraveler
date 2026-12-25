@@ -1,7 +1,5 @@
-﻿using ContinentOfJourney;
-using LostbeltTraveler.Buffs.GoodBuffs;
+﻿using LostbeltTraveler.Buffs.GoodBuffs;
 using LostbeltTraveler.Globals.Database.List;
-using LostbeltTraveler.Items.Armor.ExecutorAlter;
 using LostbeltTraveler.Items.Useables;
 using System;
 using System.Collections.Generic;
@@ -15,19 +13,19 @@ namespace LostbeltTraveler.Globals.Players
 {
     public partial class LostbeltPlayer : ModPlayer
     {
-        /// 排序要求：相同类型的字段并一块，按字母表排序
-        // bool 字段
         public bool adamantiteHeadExecutor = false;
         public bool ankhShieldImmnue = false;
         public bool artificalManaStar = false;
+        public bool arcBowTrigger = false;
         public bool bitingClaw = false;
         public bool blackKeyDefenseTrigger = false;
-        public bool blackKeyDoT = false;
         public bool bloodThronCrown = false;
         public bool brimstoneHeartKilling = false;
         public bool butterFlyInfiniteFlight = false;
         public bool celesitalShellEffect = false;
         public bool chlorophyteHeadExecutor = false;
+        public bool cielImmnuity = false;
+        public bool cielSet = false;
         public bool combatSlot = false;
         public bool cowboyExecutor = false;
         public bool creationHat = false;
@@ -57,6 +55,7 @@ namespace LostbeltTraveler.Globals.Players
         public bool firstTimeCraftGaia = false;
         public bool floretProtectorExecutor = false;
         public bool fruitofEthernity = false;
+        public bool gunwitch=false;
         public bool giveMagicStorage = false;
         public bool givePaper = true;
         public bool giveMollyScythe = false;
@@ -66,6 +65,9 @@ namespace LostbeltTraveler.Globals.Players
         public bool handOfGods = false;
         public bool heartoftheCrystal = false;
         public bool heartoftheMountain = false;
+        public bool huntwitch = false;
+        public bool ignoreDefense = false;
+        public bool cielInstantKill = false;
         public bool infiniteBreath = false;
         public bool infiniteFlightTime = false;
         public bool isBeingLove = false;
@@ -82,7 +84,9 @@ namespace LostbeltTraveler.Globals.Players
         public bool pocketMirror = false;
         public bool powerLily = false;
         public bool powerLilyVanity = false;
+        public bool plagurbringerRanger = false;
         public bool protectorMoonglow = false;
+        public bool protectorWaterLeaf = false;
         public bool protectorShiver = false;
         public bool raincoatExecutor = false;
         public bool royalGel = false;
@@ -94,18 +98,24 @@ namespace LostbeltTraveler.Globals.Players
         public bool terraSparkBoostImmnue = false;
         public bool theGreatDipperBuff = false;
         public bool titaniumHeadExecutor = false;
+        public bool timelessTravelerMagic = false;
+        public bool wanderingMelee = false;
         public bool weaponUpgradePostSon = false;
         public bool wormScarf = false;
         public bool wingmill = false;
 
-        // int 字段
         public int antiKnockbackTime = 0;
         public int arcBowLevel = -1;
+        public int arcBowAdding = -1;
         public int rocketCharmLevel = -1;
         public int ASMDBuffTime = 0;
         public int blackKeyHeal = 0;
         public int blackKeyReduceDefense = 0;
         public int bloodThornCrownHit = 0;
+        /// <summary>
+        /// 1:仆从 2：哨兵
+        /// </summary>
+        public int capriconSummoner = -1;
         public int climaticHawstringLaserCounter = 0;
         public int conferenceCallBuffTime = 0;
         public int crimsonCharmReduceTime = 0;
@@ -154,8 +164,6 @@ namespace LostbeltTraveler.Globals.Players
         public int terrariaRecipeEatenFoodCounts = 0;
         public int wingsType = -1;
         public int wingsChargeType = -1;
-
-        // float 字段
         public float blackKeyDefenseBuff = 0;
         public float chargeWingsRestore = -1;
         public float containedBlastBoomCount = 0;
@@ -163,10 +171,7 @@ namespace LostbeltTraveler.Globals.Players
         public float dotMultExtra = 0;
         public float healingPotionMult = 1f;
         public float maxFallspeedModify = 0;
-
         public string gemYoyoStrings = "None";
-
-        // List<string> 字段
         public List<string> ruShiWoWenBanMinionNameList = new List<string>();
         public List<string> ruShiWoWenBanMinionNameTrashList = new List<string>();
 
@@ -174,9 +179,12 @@ namespace LostbeltTraveler.Globals.Players
         public List<string> terrariaRecipeNotEatenList = new List<string>();
         public List<string> terrariaRecipeEatenListTrash = new List<string>();
         public List<string> terrariaRecipeNotEatenListTrash = new List<string>();
-
-        // int[] 字段
         public int[] protectorHerbTimerList = [0, 0, 0, 0, 0, 0, 0];
+
+        //buff的bool
+        public bool daylightDisabledBuff = false;
+        public bool giantKillerBuff = false;
+        public bool divineKillerBuff = false;
         public override void DrawEffects(PlayerDrawSet drawInfo, ref float r, ref float g, ref float b, ref float a, ref bool fullBright)
         {
             if (Player.HasBuff<HoneyRegenAlt>())
@@ -266,53 +274,6 @@ namespace LostbeltTraveler.Globals.Players
                 terrariaRecipeNotEatenList.Remove(name);
             }
 
-
-            for (int i = 0; i < Player.inventory.Length; i++)
-            {
-                Item item = Player.inventory[i];
-                if (item.IsAir || item is null)
-                    continue;
-                if (item.Lostbelt().EnableExecutorVersion)
-                {
-                    if (!ArmorMaps.Contains(item.type))
-                        continue;
-                    //这里实际上没什么办法，只能这样打表
-                    SwitchArmorType2(item, i);
-                }
-            }
-            for (int i = 0; i < Player.armor.Length; i++)
-            {
-                Item item = Player.armor[i];
-                if (item.IsAir || item is null)
-                    continue;
-                if (item.Lostbelt().EnableExecutorVersion)
-                {
-                    if (!ArmorMaps.Contains(item.type))
-                        continue;
-                    //这里实际上没什么办法，只能这样打表
-                    SwitchArmorType2(item, i, true);
-                }
-            }
-        }
-
-        private void SwitchArmorType2(Item item, int i, bool armorSlot = false)
-        {
-
-            if (DownedBossSystem.downedLifeGod)
-            {
-                switch (item.type)
-                {
-                    case ItemID.FloretProtectorHelmet:
-                        AlterArmorType2(item.type, i, FloretProtectorHelmetAlter.Defense, false, ItemRarityID.Red, armorSlot);
-                        break;
-                    case ItemID.FloretProtectorChestplate:
-                        AlterArmorType2(item.type, i, FlorectProtectorChestplateAlter.Defense, false, ItemRarityID.Red, armorSlot);
-                        break;
-                    case ItemID.FloretProtectorLegs:
-                        AlterArmorType2(item.type, i, FlorectProtectorLegsAlter.Defense, false, ItemRarityID.Red, armorSlot);
-                        break;
-                }
-            }
         }
 
         private void AlterArmorType2(int targetArmor, int targetindex, int defense = 0, bool vanity = true, int rarityID = -1, bool armorSlot = false)

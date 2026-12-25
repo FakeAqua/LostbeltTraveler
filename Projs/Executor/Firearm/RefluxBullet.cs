@@ -36,17 +36,11 @@ namespace LostbeltTraveler.Projs.Executor.Firearm
             Lighting.AddLight(Projectile.Center, Color.Green.ToVector3() * 2);
             if (Projectile.IsOutScreen())
                 return;
-            if (Main.rand.NextBool(3))
-            {
-                float scale = Projectile.scale * Main.rand.NextFloat(.9f, 1.1f) * 1f;
-                Vector2 pos = Projectile.Center.ToRandCirclePos(8);
-                ECSParticle.SmokeParticle(pos, Projectile.velocity / 6, RandLerpColor(Color.DarkGreen, Color.LimeGreen), Main.rand.Next(16, 32), RandRotTwoPi, .75f, Main.rand.NextFloat(.9f, 1.1f) * .116f, false, BlendState.AlphaBlend);
-            }
-            if (Main.rand.NextBool(3))
+            if (Main.rand.NextBool(7))
             {
                 float scale = Projectile.scale * Main.rand.NextFloat(.9f, 1.1f) * .3f;
                 Vector2 pos = Projectile.Center.ToRandCirclePos(8);
-                ECSParticle.ShinyCrossStarECS(pos, Projectile.velocity / 6f, RandLerpColor(Color.LightGreen, Color.LimeGreen), 40, 1, scale, 0.2f);
+                ECSParticle.ShinyCrossStarECS(pos, Projectile.velocity, RandLerpColor(Color.LightGreen, Color.LimeGreen), 20, 1, scale, 0.2f);
             }
 
         }
@@ -54,20 +48,19 @@ namespace LostbeltTraveler.Projs.Executor.Firearm
         {
             if (Projectile.penetrate == 0)
                 return;
-            //ScarletSound(LostbeltSoundAssets.Lightning_Quick, Projectile.Center, .75f, 1, .3f, pitchVariance: .1f);
             ScarletSound(LostbeltSoundAssets.SodomsDisaster_BoomHit, Projectile.Center, .55f, 1, -.3f, pitchVariance: .1f);
             Vector2 pos = Projectile.Center;
-            for (int i = 0; i < 16; i++)
+            for (int i = 0; i < 8; i++)
             {
-                ECSParticle.SmokeParticle(pos, RandVelTwoPi(.2f, 12f), RandLerpColor(Color.LimeGreen, Color.Lime), Main.rand.Next(35, 45), RandRotTwoPi, 1, Main.rand.NextFloat(.9f, 1.1f) * .135f, Main.rand.NextBool(), BlendState.AlphaBlend);
+                ECSParticle.LiliesFire(pos, RandVelTwoPi(.2f, 12f), RandLerpColor(Color.LimeGreen, Color.Lime), Main.rand.Next(35, 45), RandRotTwoPi, 1, Main.rand.NextFloat(.9f, 1.1f) * .135f, true, BlendState.Additive);
             }
-            for (int i = 0; i < 16; i++)
+            for (int i = 0; i < 8; i++)
             {
-                ECSParticle.ShinyCrossStarECS(pos.ToRandCirclePos(5), RandVelTwoPi(.2f, 8f), RandLerpColor(Color.LimeGreen, Color.Lime), Main.rand.Next(30, 50), 1, Main.rand.NextFloat(.9f, 1.1f) * .88f, .2f);
+                ECSParticle.ShinyCrossStarECS(pos.ToRandCirclePos(5), RandVelTwoPi(.2f, 2.8f), RandLerpColor(Color.LimeGreen, Color.Lime), Main.rand.Next(30, 50), 1, Main.rand.NextFloat(.9f, 1.1f) * .68f, .2f);
             }
             float glowScale = .13f;
-            ECSParticle.CrossGlow(pos, Color.DarkGreen, 45, 1, glowScale, .3f);
-            ECSParticle.CrossGlow(pos, Color.White, 45, 1, glowScale * .90f, .3f);
+            ECSParticle.CrossGlow(pos, Color.DarkGreen*1f, 45, 1, glowScale, .3f);
+            ECSParticle.CrossGlow(pos, Color.White*.5f, 45, 1, glowScale * .90f, .3f);
         }
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
@@ -79,17 +72,17 @@ namespace LostbeltTraveler.Projs.Executor.Firearm
             }
             Projectile.AddExecutionTimeImmediate<Reflux>();
             Vector2 pos = Projectile.Center;
-            for (int i = 0; i < 16; i++)
+            for (int i = 0; i < 8; i++)
             {
-                ECSParticle.SmokeParticle(pos, RandVelTwoPi(.2f, 12f), RandLerpColor(Color.LimeGreen, Color.Lime), Main.rand.Next(35, 45), RandRotTwoPi, 1, Main.rand.NextFloat(.9f, 1.1f) * .135f, Main.rand.NextBool(), BlendState.AlphaBlend);
+                ECSParticle.LiliesFire(pos, RandVelTwoPi(.2f, 12f), RandLerpColor(Color.LimeGreen, Color.Lime), Main.rand.Next(35, 45), RandRotTwoPi, 1, Main.rand.NextFloat(.9f, 1.1f) * .135f, true, BlendState.Additive);
             }
-            for (int i = 0; i < 16; i++)
+            for (int i = 0; i < 8; i++)
             {
-                ECSParticle.ShinyCrossStarECS(pos.ToRandCirclePos(5), RandVelTwoPi(.2f, 8f), RandLerpColor(Color.LimeGreen, Color.Lime), Main.rand.Next(30, 50), 1, Main.rand.NextFloat(.9f, 1.1f) * .88f, .2f);
+                ECSParticle.ShinyCrossStarECS(pos.ToRandCirclePos(5), RandVelTwoPi(.2f, 2.8f), RandLerpColor(Color.LimeGreen, Color.Lime), Main.rand.Next(30, 50), 1, Main.rand.NextFloat(.9f, 1.1f) * .68f, .2f);
             }
             float glowScale = .13f;
             ECSParticle.CrossGlow(pos, Color.DarkGreen, 45, 1, glowScale, .3f);
-            ECSParticle.CrossGlow(pos, Color.LimeGreen, 45, 1, glowScale * .95f, .3f);
+            ECSParticle.CrossGlow(pos, Color.LimeGreen*.5f, 45, 1, glowScale * .95f, .3f);
             ECSParticle.CrossGlow(pos, Color.White, 45, 1, glowScale * .90f, .3f);
 
         }

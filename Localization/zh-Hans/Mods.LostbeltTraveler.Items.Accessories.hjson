@@ -207,12 +207,15 @@ ConceptualBlackKey: {
 	DisplayName: 概念黑键
 	Tooltip:
 		'''
-		增加{0}代行者伤害，暴击概率，{1}暴击伤害
-		增加{2}点代行者护甲穿透
-		处决攻击时提供[ScarletBuff/LostbeltTraveler/BlackKeyExecutionBuff]{3}秒
-		重复触发处决攻击不会刷新持续时间
-		延长受伤后的无敌帧时间
-		自身被伤害时，回复{4}点生命值
+		增加{0}代行者伤害，{1}代行者暴击概率
+		增加{2}代行者暴击伤害
+		[i:CrossNecklace]延长受伤后的无敌帧时间
+		代行者攻击将会恢复魔力
+		执行处决攻击后清空当前的魔力值，并提供[ScarletBuff/LostbeltTraveler/ArcBowBuff]
+		重复触发处决攻击会刷新[ScarletBuff/LostbeltTraveler/ArcBowBuff]的效果
+		生命值低于30%并执行处决攻击时，提供[ScarletBuff/LostbeltTraveler/RocketCharmBuff]
+		触发[ScarletBuff/LostbeltTraveler/RocketCharmBuff]后进入45秒的冷却时间
+		冷却期间+4HP/s生命恢复速度
 		“代行赞美主”
 		'''
 }
@@ -221,9 +224,12 @@ ArcBow: {
 	DisplayName: 拱形弓弩
 	Tooltip:
 		'''
-		自身被伤害时，回复{0}点生命值
-		处决攻击时提供[ScarletBuff/LostbeltTraveler/ArcBowBuff]{1}秒
-		重复触发处决攻击不会刷新持续时间
+		代行者攻击将会恢复魔力
+		执行处决攻击后清空当前的魔力值，并提供[ScarletBuff/LostbeltTraveler/ArcBowBuff]
+		[ScarletBuff/LostbeltTraveler/ArcBowBuff]存在期间提供防御力加成
+		消耗的魔力值越多，防御力加成与效果的持续时间越长
+		拥有[ScarletDebuff/Terraria/ManaSickness]时，防御力加成效果减少75%
+		重复触发处决攻击会刷新[ScarletBuff/LostbeltTraveler/ArcBowBuff]的效果
 		'''
 }
 
@@ -231,9 +237,12 @@ MachineGunTalisman: {
 	DisplayName: 机枪护身符
 	Tooltip:
 		'''
-		自身被伤害时，回复{0}点生命值
-		处决攻击时提供[ScarletBuff/LostbeltTraveler/ArcBowBuff]{1}秒
-		重复触发处决攻击不会刷新持续时间
+		代行者攻击将会恢复魔力
+		执行处决攻击后清空当前的魔力值，并提供[ScarletBuff/LostbeltTraveler/ArcBowBuff]
+		[ScarletBuff/LostbeltTraveler/ArcBowBuff]存在期间提供防御力加成
+		消耗的魔力值越多，防御力加成与效果的持续时间越长
+		拥有[ScarletDebuff/Terraria/ManaSickness]时，防御力加成效果减少50%
+		重复触发处决攻击会刷新[ScarletBuff/LostbeltTraveler/ArcBowBuff]的效果
 		'''
 }
 
@@ -241,9 +250,9 @@ RocketCharm: {
 	DisplayName: 火箭挂饰
 	Tooltip:
 		'''
-		增加{0}点代行者护甲穿透
-		处决攻击时提供[ScarletBuff/LostbeltTraveler/RocketCharmBuff]{1}秒
-		重复触发处决攻击不会刷新持续时间
+		生命值低于15%并执行处决攻击时，提供[ScarletBuff/LostbeltTraveler/RocketCharmBuff]
+		触发上述效果后进入60秒的冷却时间
+		冷却期间+2HP/s生命恢复速度
 		'''
 }
 

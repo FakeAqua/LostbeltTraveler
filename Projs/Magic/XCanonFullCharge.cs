@@ -43,7 +43,6 @@ namespace LostbeltTraveler.Projs.Magic
             if (Main.rand.NextBool(3))
             {
                 ECSParticle.ShinyCrossStarECS(startedPos, Projectile.velocity, Color.RoyalBlue, 20, 1, 0.3f);
-
             }
         }
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)

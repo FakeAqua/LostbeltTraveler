@@ -82,10 +82,7 @@ namespace LostbeltTraveler.Items.Weapons.Executor.Thrown
                 list.Add(new(new(Mod, "StrikeTooltip" + i, textBundle[i]), 1));
             }
             list.Add(new SideTextPanelData(new TooltipLine(Mod, "ExecutionNumberName", "\n" + progressText)));
-            if (Item.IsBestPrefix())
-                SideTextPanelMethods.DrawSideTextPanelWithTitleEdge(lines, list, x, y, c, true, .85f, Color.Lerp(Color.DarkRed, Color.Black, .6f), Color.Lerp(Color.DarkRed, Color.Crimson, 5f), default, 0, true);
-            else
-                SideTextPanelMethods.DrawSideTextPanelWithTitleEdge(lines, list, x, y, c);
+            SideTextPanelMethods.DrawSideTextPanelWithTitleEdge(SideTextPresets.ScarletSideText, lines, list, x, y);
             return false;
         }
         public override void ModifyTooltips(List<TooltipLine> tooltips)

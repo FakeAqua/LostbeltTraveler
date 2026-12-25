@@ -209,6 +209,9 @@ namespace LostbeltTraveler.Projs.Executor.Thrown
             {
                 float rotArgs = ToRadians(360f / count * i);
                 Vector2 vel = (Projectile.rotation + ToRadians(30) + rotArgs).ToRotationVector2() * 5f;
+            if (!Owner.IsHolding<DreamlessNight>())
+                vel = (Projectile.rotation + ToRadians(30) + rotArgs).ToRotationVector2() * 3f;
+
                 Projectile proj2 = Projectile.NewProjectileDirect(Projectile.GetSource_FromThis(), spawnPos, vel, ProjectileType<DreamlessNightBeam>(), 0, 1f, Owner.whoAmI);
                 proj2.extraUpdates = 2;
                 proj2.timeLeft = 30;

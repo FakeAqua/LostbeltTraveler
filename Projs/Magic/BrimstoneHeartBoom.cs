@@ -37,7 +37,6 @@ namespace LostbeltTraveler.Projs.Magic
             ECSParticle.CrossGlow(Projectile.Center, Color.Purple, 40, 1, glowScale, 0.5f);
             ECSParticle.CrossGlow(Projectile.Center, Color.DarkRed, 40, 1, glowScale * .98f, 0.5f);
             ECSParticle.CrossGlow(Projectile.Center, Color.White, 40, 1, glowScale * .96f, 0.5f);
-            //ECSParticle.Ring(Projectile.Center, Vector2.Zero, Color.Red*.68f, 45, 1, 0, glowScale*1, 0.1f,9,blendState:BlendState.NonPremultiplied);
             for (int i = 0; i < 30; i++)
                 ECSParticle.TurbulenceShinyOrb(Projectile.Center.ToRandCirclePos(100), Main.rand.NextFloat(1.2f, 2.4f) * 2.5f, RandLerpColor(Color.Red, Color.Crimson), 60, 1, Main.rand.NextFloat(.9f, 1.15f) * .20f, glowMult: .35f);
             for (int i = 0; i < 16; i++)

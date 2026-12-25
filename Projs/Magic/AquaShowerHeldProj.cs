@@ -34,17 +34,10 @@ namespace LostbeltTraveler.Projs.Magic
                 Vector2 dir = Owner.GetToMouseVector2(Projectile.Center);
                 for (int i = 0; i < (2); i++)
                 {
-                    //Vector2 randomVelocity = dir.ToSafeNormalize().RotatedByRandom(ToRadians(12.5f)) * Main.rand.NextFloat(0.88f, 1.12f);
                     if (i == 0)
-                    {
-                        Projectile proj = Projectile.NewProjectileDirect(Owner.GetSource_ItemUse(Owner.HeldItem),
-                            Projectile.Center, dir.ToRandVelocity(ToRadians(5f)).ToSafeNormalize() * 18, ProjectileType<AquaShowerLiquid>(), Projectile.originalDamage, Projectile.knockBack, Owner.whoAmI);
-                    }
+                        Projectile.NewProjectileDirect(Owner.GetSource_ItemUse(Owner.HeldItem), Projectile.Center, dir.ToRandVelocity(ToRadians(5f)).ToSafeNormalize() * 18, ProjectileType<AquaShowerLiquid>(), Projectile.originalDamage, Projectile.knockBack, Owner.whoAmI);
                     else
-                    {
-                        Projectile proj = Projectile.NewProjectileDirect(Owner.GetSource_ItemUse(Owner.HeldItem),
-                                               Projectile.Center, dir.ToRandVelocity(ToRadians(15), 1, 1.1f).ToSafeNormalize() * 18, ProjectileType<AquaShowerLiquid>(), Projectile.originalDamage, Projectile.knockBack, Owner.whoAmI);
-                    }
+                        Projectile.NewProjectileDirect(Owner.GetSource_ItemUse(Owner.HeldItem), Projectile.Center, dir.ToRandVelocity(ToRadians(15), 1, 1.1f).ToSafeNormalize() * 18, ProjectileType<AquaShowerLiquid>(), Projectile.originalDamage, Projectile.knockBack, Owner.whoAmI);
                 }
                 ScarletSound(LostbeltSoundAssets.Gaia_Staff, Projectile.Center, 0.6f, 1, 0.4f);
                 for (int i = 0; i < 4; i++)

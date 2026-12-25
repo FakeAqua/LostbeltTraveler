@@ -1,6 +1,5 @@
 ﻿using ContinentOfJourney.Items.Material;
 using LostbeltTraveler.Globals.Classes;
-using LostbeltTraveler.Globals.Executor;
 using LostbeltTraveler.Globals.Handlers;
 using Terraria;
 using Terraria.ID;
@@ -11,20 +10,18 @@ namespace LostbeltTraveler.Items.Accessories
     public class RocketCharm : LostbeltItemClass
     {
         public override string AssetPath => AssetHandler.Equips;
-        public int AP = 30;
-        public static int ExtraAP = 20;
+        public static int HealingCooldown = 30;
         public override void ExSD()
         {
             Item.SetUpRarityPrice(ItemRarityID.Lime);
             Item.Lostbelt().drawBuffIconAndDetail = true;
             Item.accessory = true;
         }
-        public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(AP, ConceptualBlackKey.BuffTime);
+        public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(HealingCooldown);
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
-            player.GetArmorPenetration<ExecutorDamageClass>() += AP;
             player.Lostbelt().rocketCharmLevel = 1;
-            player.Lostbelt().blackKeyReduceDefense = ExtraAP;
+            //承受伤害时的治疗
         }
         public override void AddRecipes()
         {

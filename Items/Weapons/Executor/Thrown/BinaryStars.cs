@@ -1,9 +1,10 @@
+using ContinentOfJourney.Items.Material;
 using LostbeltTraveler.Globals.Database.Enums;
 using LostbeltTraveler.Globals.Database.IDSets;
 using LostbeltTraveler.Globals.Database.List;
 using LostbeltTraveler.Globals.Executor;
+using LostbeltTraveler.Globals.Methods.SideTextPanel;
 using LostbeltTraveler.Globals.Players.InnerCooldown.Methods;
-using LostbeltTraveler.Items.Materials;
 using LostbeltTraveler.Projs.Executor.Thrown;
 using Terraria;
 using Terraria.ID;
@@ -21,10 +22,11 @@ namespace LostbeltTraveler.Items.Weapons.Executor.Thrown
             ScarletItemIDSets.GrantsBoosterAfterSon[Type] = true;
         }
         protected override ColorStructe ShinyColorStruct => new(true, Color.Lerp(Color.Purple, Color.Black, .575f), Color.Lerp(Color.MediumPurple, Color.HotPink, 0.2f), Color.Lerp(Color.Purple, Color.White, .5f));
+        protected override SideTextColorData ShinyColorData => SideTextPresets.NebulaSideText;
         public override void ExSD()
         {
             Item.DamageType = ExecutorDamageClass.Instance;
-            Item.damage = 380;
+            Item.damage = 290;
             Item.useTime = Item.useAnimation = 10;
             Item.shootSpeed = 20f;
             Item.SetUpRarityPrice(ItemRarityID.Red);
@@ -60,8 +62,8 @@ namespace LostbeltTraveler.Items.Weapons.Executor.Thrown
         {
             CreateRecipe().
                 AddIngredient<AetherfireSmasher>().
-                AddIngredient<DeathTolls>().
-                AddIngredient<CrownofSilveryLight>(15).
+                AddIngredient<LunarHammer>().
+                AddIngredient<SunlightGel>(10).
                 AddTile<ContinentOfJourney.Tiles.FinalAnvil>().
                 Register();
 

@@ -87,3 +87,8 @@ LouhiItem: {
 	Tooltip: ""
 	FlavorTooltip: ""
 }
+
+MaterItem: {
+	DisplayName: Mater Item
+	Tooltip: ""
+}

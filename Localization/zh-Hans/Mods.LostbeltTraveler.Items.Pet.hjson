@@ -98,3 +98,8 @@ LouhiItem: {
 		为统治传说中的北国“波赫约拉”的女主人
 		'''
 }
+
+MaterItem: {
+	// DisplayName: Mater Item
+	// Tooltip: ""
+}

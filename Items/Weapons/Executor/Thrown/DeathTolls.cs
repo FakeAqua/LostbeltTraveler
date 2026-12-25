@@ -1,3 +1,5 @@
+using ContinentOfJourney.Items;
+using ContinentOfJourney.Items.Whips;
 using LostbeltTraveler.Globals.Database.Enums;
 using LostbeltTraveler.Globals.Database.List;
 using LostbeltTraveler.Globals.Executor;
@@ -18,6 +20,8 @@ namespace LostbeltTraveler.Items.Weapons.Executor.Thrown
         public override void ExSSD()
         {
             LostbeltList.ShinyRarityItemDictionary.Add(Type, ShinyRarityType.ForeverNight);
+            LostbeltMethods.ShimmerTo(Type, ItemType<DestroyerBlade>());
+            LostbeltMethods.ShimmerTo(ItemType<Neptune>(), Type);
         }
         public override void ExSD()
         {

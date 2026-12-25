@@ -30,6 +30,7 @@ Items: {
 NPCs: {
 	// DyradEyeBoss.DisplayName: Dyrad Eye Boss
 	// ExecutorCelestialTower.DisplayName: Executor Celestial Tower
+	// Gazer.DisplayName: Gazer
 }
 
 Projectiles: {

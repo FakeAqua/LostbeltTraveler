@@ -40,8 +40,12 @@ namespace LostbeltTraveler.Projs.Executor.Firearm
             if (Projectile.IsOutScreen())
                 return;
             if (Main.rand.NextBool(3))
-                for (int i = 0; i < 3; i++)
-                    ECSParticle.TurbulenceShinyOrb(Projectile.Center.ToRandCirclePos(6) + Projectile.velocity / i, 0.62f, RandLerpColor(Color.LightGoldenrodYellow, Color.DarkGoldenrod), Main.rand.Next(35, 45), 1, Main.rand.NextFloat(.9f, 1.1f) * .1f, glowMult: .25f);
+            {
+Dust d=                Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.GoldCoin);
+                d.velocity = Projectile.velocity;
+                d.noGravity = true;
+
+                    }
         }
         public override void OnKill(int timeLeft)
         {

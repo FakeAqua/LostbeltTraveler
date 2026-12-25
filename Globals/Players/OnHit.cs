@@ -1,4 +1,5 @@
 ﻿using ContinentOfJourney.Buffs;
+using ContinentOfJourney.Projectiles;
 using LostbeltTraveler.Buffs.Debuffs;
 using LostbeltTraveler.Core.ParticleECS;
 using LostbeltTraveler.Globals.Database.List;
@@ -6,6 +7,7 @@ using LostbeltTraveler.Globals.Executor;
 using LostbeltTraveler.Globals.Handlers;
 using LostbeltTraveler.Globals.Players.InnerCooldown.Methods;
 using LostbeltTraveler.Items.Accessories;
+using LostbeltTraveler.Items.Armor.FloretProtectorExecutor;
 using LostbeltTraveler.Projs.General;
 using System;
 using Terraria;
@@ -20,15 +22,67 @@ namespace LostbeltTraveler.Globals.Players
         public float critDamageExecutor = 0;
         public override void OnHitNPCWithProj(Projectile proj, NPC target, NPC.HitInfo hit, int damageDone)
         {
-            if (dragonHunter)
+            if (dragonHunter || cielSet)
             {
                 hit.DamageType = ExecutorDamageClass.Instance;
             }
             GlobalOnHitNPCWithSomething(target, hit, damageDone);
+            if (proj.DamageType.CountsAsClass<RangedDamageClass>())
+            {
+                PlaguebringerOnHit(proj, target, hit);
+            }
             if (proj.DamageType.CountsAsClass<ExecutorDamageClass>())
             {
+                HuntwitchIgnite(proj, target, hit);
                 GlobalExecutorOnHit(target, hit, damageDone);
             }
+        }
+        public void HuntwitchIgnite(Projectile proj, NPC target, NPC.HitInfo hit)
+        {
+            if (target.Lostbelt().igniteHuntwitch == 0 && target.IsLegal()&&huntwitch)
+            {
+                Projectile ignite = Projectile.NewProjectileDirect(proj.GetSource_FromThis(), target.Center, Vector2.Zero, ProjectileType<HuntwitchTrial>(), proj.originalDamage / 2, 0, proj.owner);
+                ((HuntwitchTrial)ignite.ModProjectile).CurTarget = target;
+                ((HuntwitchTrial)ignite.ModProjectile).PosOffset= (target.height/2f)*Vector2.UnitY;
+            }
+        }
+        public void PlaguebringerOnHit(Projectile proj, NPC target, NPC.HitInfo hit)
+        {
+            if (plagurbringerRanger && !Player.HasInnerCooldown(InnerCooldownType.PlagurebringerDoT))
+            {
+                Player.AddInnerCooldown(InnerCooldownType.PlagurebringerDoT, GetSeconds(1) + 30);
+                int[] totalBuffCounts = [BuffID.Poisoned, BuffID.Venom, BuffType<PlagueBuff>()];
+                int c = (proj.CritChance >= 50).ToInt() + (proj.CritChance >= 100).ToInt() + 1;
+                for (int i = 0; i < c; i++)
+                {
+                    target.AddBuff(totalBuffCounts[i], GetSeconds(3));
+                }
+                if (hit.Crit)
+                {
+                    foreach (var tar in Main.ActiveNPCs)
+                    {
+                        if (!tar.IsLegal())
+                            continue;
+                        if (tar.Center.DistanceSQ(target.Center) >= LostbeltMethods.TilePixel(16))
+                            continue;
+                        if (tar == target)
+                        {
+                            target.Lostbelt().plaguebringerMult = GetSeconds(3);
+                        }
+                        else
+                        {
+                            for (int i = 0; i < c; i++)
+                            {
+                                target.AddBuff(totalBuffCounts[i], GetSeconds(3));
+                            }
+                        }
+                    }
+                }
+            }
+
+        }
+        public void RangdedOnHit(NPC target, NPC.HitInfo hit, int damageDone)
+        {
         }
         public override void OnHitNPCWithItem(Item item, NPC target, NPC.HitInfo hit, int damageDone)
         {
@@ -40,6 +94,8 @@ namespace LostbeltTraveler.Globals.Players
         }
         public void ModifyHitGlobal(NPC target, ref NPC.HitModifiers modifiers)
         {
+            if (ignoreDefense)
+                modifiers.DefenseEffectiveness *= 0;
             float finalDamageMult = 1f;
             float srcDamageMult = 1f;
             srcDamageMult *= FloretProtectorModify(target, ref modifiers);
@@ -56,13 +112,13 @@ namespace LostbeltTraveler.Globals.Players
             {
                 if (protectorShiver)
                 {
-                    if (Main.rand.NextBool(4))
-                        sourceDamageModify += 0.15f;
+                    if (Main.rand.NextBool(FloretData.ShiverthornChance))
+                        sourceDamageModify += FloretData.ShiverthornDamage;
                 }
                 if (protectorHerbTimerList[5] > 0)
                 {
-                    if (Main.rand.NextBool(4))
-                        sourceDamageModify += 0.1f;
+                    if (Main.rand.NextBool(FloretData.ShiverthornChance))
+                        sourceDamageModify += FloretData.ShiverthornExDamage;
                 }
             }
             return sourceDamageModify;
@@ -193,6 +249,27 @@ namespace LostbeltTraveler.Globals.Players
             {
                 maidReaperIndex = target.whoAmI;
             }
+            if (arcBowLevel < 1)
+            {
+                if (Player.statMana < (int)(Player.statManaMax2 * .95f))
+                {
+                    switch (arcBowLevel)
+                    {
+                        case 1:
+                            Player.statMana += 2;
+                            Player.ManaEffect(2);
+                            break;
+                        case 2:
+                            Player.statMana += 3;
+                            Player.ManaEffect(3);
+                            break;
+                        case 3:
+                            Player.statMana += 5;
+                            Player.ManaEffect(5);
+                            break;
+                    }
+                }
+            }
         }
         public void GlobalOnHitNPCWithSomething(NPC target, NPC.HitInfo hit, int damageDone)
         {
@@ -221,6 +298,7 @@ namespace LostbeltTraveler.Globals.Players
                 int c = GetDotCounts(target);
                 if (c > 0 && !Player.HasInnerCooldown(InnerCooldownType.SelfPortraitHeal))
                 {
+                    Main.NewText(c);
                     Player.Heal(c);
                     Player.AddInnerCooldown(InnerCooldownType.SelfPortraitHeal, GetSeconds(1));
                 }
@@ -236,6 +314,11 @@ namespace LostbeltTraveler.Globals.Players
                 if (c > 0)
                 {
                     target.Lostbelt().potraityDoT += c * extraDoTDamage;
+                    if (selfPortraitType == ItemType<SelfPortraitoftheJourney>() && !Player.HasInnerCooldown(InnerCooldownType.SelfPortraitHeal))
+                    {
+                        Player.AddInnerCooldown(InnerCooldownType.SelfPortraitHeal, 40);
+                        Player.Heal(c);
+                    }
                 }
             }
             if (cycleMadnessLevel > 0 && !Player.HasInnerCooldown(InnerCooldownType.CycleMadnessHit))
@@ -261,6 +344,5 @@ namespace LostbeltTraveler.Globals.Players
             }
             return k;
         }
-
     }
 }

@@ -36,7 +36,6 @@ namespace LostbeltTraveler.Globals.Players
             blackKeyHeal = 0;
             handOfGods = false;
             blackKeyDefenseBuff = 0;
-            blackKeyDoT = false;
             artificalManaStar = false;
             executorSwordMarkLevel = -1;
             selfPortraitType = -1;
@@ -75,13 +74,25 @@ namespace LostbeltTraveler.Globals.Players
             cowboyExecutor = false;
             floretProtectorExecutor = false;
             raincoatExecutor = false;
+            gunwitch = false;
+            ignoreDefense = false;
+            protectorWaterLeaf = false;
             protectorShiver = false;
+            huntwitch = false;
             protectorMoonglow = false;
             diverArmor = false;
+            cielImmnuity = false;
+            cielSet = false;
+            cielInstantKill = false;
             maidReaperArmor = false;
             dragonHunter = false;
             dragonHunterBan = false;
             saintChurch = false;
+            wanderingMelee = false;
+            timelessTravelerMagic = false;
+            plagurbringerRanger = false;
+            capriconSummoner = -1;
+
 
             adamantiteHeadExecutor = false;
             chlorophyteHeadExecutor = false;
@@ -93,6 +104,10 @@ namespace LostbeltTraveler.Globals.Players
             infiniteFlightTime = false;
             absoluteZeroBuff = false;
             theBleachingBuff = false;
+            daylightDisabledBuff = false;
+            giantKillerBuff = false;
+            divineKillerBuff = false;
+
         }
         private void ResetPets()
         {

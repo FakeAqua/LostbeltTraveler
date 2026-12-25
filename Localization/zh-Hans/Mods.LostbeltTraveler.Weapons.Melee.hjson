@@ -342,7 +342,7 @@ LuminiteDart: {
 
 PanopticonPestle: {
 	DisplayName: 全景秆
-	Tooltip: 命中时从身旁释放追杀敌人的光辉
+	Tooltip: 从身旁释放追杀敌人的光辉
 }
 
 RaceAgainstTime: {
@@ -392,11 +392,7 @@ PrismBlade: {
 
 Hypnagogia: {
 	DisplayName: 梦醒时分
-	Tooltip:
-		'''
-		召唤群星
-		用于合成时可视作[i:StarWrath]狂星之怒
-		'''
+	Tooltip: 召唤群星
 	FlavorTooltips: 长夜漫漫终有时
 }
 
@@ -411,12 +407,7 @@ SpookingAxe: {
 
 GlacialAnthem: {
 	DisplayName: 寒霜礼赞
-	Tooltip:
-		'''
-		直接命中时生成多个雪花，一定时间后迸裂
-		所有的攻击命中时施加[ScarletDebuff/LostbeltTraveler/AbsoluteZeroBuff]
-		用于合成时可视作[i:NorthPole]北极
-		'''
+	Tooltip: 攻击时释放大量的雪花，并施加[ScarletDebuff/LostbeltTraveler/AbsoluteZeroBuff]
 	BuffDescription:
 		'''
 		命中时给予自身
@@ -427,11 +418,7 @@ GlacialAnthem: {
 
 VineMonument: {
 	DisplayName: 藤条纪念碑
-	Tooltip:
-		'''
-		非常巨大
-		用于合成时可视作[i:BladeofGrass]
-		'''
+	Tooltip: 非常巨大
 }
 
 LeafStorm: {
@@ -451,5 +438,14 @@ StardustGreatsword: {
 
 Tepeyollotl: {
 	DisplayName: 山之心脏
-	Tooltip: 引爆被击中的敌人
+	Tooltip:
+		'''
+		引爆被击中的敌人
+		手持时提供[ScarletBuff/LostbeltTraveler/DaylightDisabledBuff]，[ScarletBuff/LostbeltTraveler/GiantKillerBuff]与[ScarletBuff/LostbeltTraveler/DivineKillerBuff]
+		'''
+}
+
+FrostMoonShuriken: {
+	// DisplayName: Frost Moon Shuriken
+	// Tooltip: ""
 }

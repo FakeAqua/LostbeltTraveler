@@ -1,5 +1,7 @@
 ﻿using LostbeltTraveler.Buffs.GoodBuffs;
 using LostbeltTraveler.Buffs.Status;
+using LostbeltTraveler.Cooldowns;
+using LostbeltTraveler.Core.Cooldowns;
 using LostbeltTraveler.Core.NetCode;
 using LostbeltTraveler.Core.ParticleECS;
 using LostbeltTraveler.Core.ScreenEffect;
@@ -9,12 +11,14 @@ using LostbeltTraveler.Globals.Database.Localization;
 using LostbeltTraveler.Globals.Graphics.Particles;
 using LostbeltTraveler.Globals.Players.InnerCooldown.Methods;
 using LostbeltTraveler.Items.Accessories;
+using LostbeltTraveler.Items.Armor.CielSet;
+using LostbeltTraveler.Items.Armor.FloretProtectorExecutor;
 using LostbeltTraveler.Items.Armor.SaintChurch;
 using LostbeltTraveler.Items.Useables;
 using LostbeltTraveler.Projs.Executor.Assistance;
 using LostbeltTraveler.Projs.General;
+using System.Collections.Generic;
 using Terraria;
-using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.Localization;
@@ -52,8 +56,16 @@ namespace LostbeltTraveler.Globals.Players
                     }
                 }
             }
-            else
+            if (Player.HasCooldown<BattleContinueCooldown>())
             {
+                if (!Player.HasInnerCooldown(InnerCooldownType.BattleContinue))
+                {
+                    Player.GetImmnue(ImmunityCooldownID.General, 60, true);
+                    Player.statLife = 15;
+                    ScarletSound(LostbeltSoundAssets.Misc_Spell, Player.Center);
+                    Player.AddInnerCooldown(InnerCooldownType.BattleContinue, GetSeconds(10));
+                }
+
             }
             return base.PreKill(damage, hitDirection, pvp, ref playSound, ref genDust, ref damageSource);
         }
@@ -182,10 +194,10 @@ namespace LostbeltTraveler.Globals.Players
             {
                 if (modifiers.HitDirection == Player.direction)
                 {
-                    if ((protectorHerbTimerList[1] > 0))
-                        totalProjDamageModify *= 0.80f;
-                    if (protectorMoonglow)
-                        totalProjDamageModify *= 0.65f;
+                    if (protectorHerbTimerList[1] > 0)
+                        totalProjDamageModify *= (1 - FloretData.MoonglowExBackDR);
+                    else if (protectorMoonglow)
+                        totalProjDamageModify *= (1 - FloretData.MoonglowBackDR);
                 }
             }
 
@@ -264,6 +276,35 @@ namespace LostbeltTraveler.Globals.Players
         }
         public override void OnHurt(Player.HurtInfo info)
         {
+            if (cielImmnuity && Main.rand.NextFloat() < CielArmorTeachMe.Chance)
+            {
+
+                List<int> buffList = [];
+                for (int i = 0; i < Player.buffType.Length; i++)
+                {
+                    int b = Player.buffType[i];
+                    if (Player.buffTime[i] <= 30)
+                        continue;
+                    if (b <= 0)
+                        continue;
+                    if ((BuffID.Sets.NurseCannotRemoveDebuff[b] && Main.debuff[b]) || b == BuffID.PotionSickness)
+                    {
+                        buffList.Add(b);
+                    }
+                }
+                int count = buffList.Count;
+                List<int> immnuityList = [];
+                do
+                {
+                    int cur = Main.rand.Next(count);
+                    int b = buffList[cur];
+                    if (immnuityList.Contains(b))
+                        continue;
+                    Player.buffImmune[b] = true;
+                    immnuityList.Add(b);
+                }
+                while (immnuityList.Count < 3);
+            }
             if (mayaPumperParty && Player.HasInnerCooldown(InnerCooldownType.MayaPumperDash) && mayaPumperDashType == PinballPurgatory.OrangeType)
             {
                 ScarletSound(SoundID.DD2_BetsyFlameBreath, Player.Center, pitchVariance: .1f, instances: 0);
@@ -314,16 +355,10 @@ namespace LostbeltTraveler.Globals.Players
             {
                 finalDamageModiflication *= .85f;
             }
-            if (Player.HasBuff<BlackKeyExecutionBuff>() && blackKeyDefenseTrigger)
-            {
-                finalDamageModiflication -= blackKeyDefenseBuff;
-                blackKeyDefenseTrigger = false;
-            }
             modifiers.FinalDamage *= finalDamageModiflication;
-            if (blackKeyHeal != 0 && modifiers.CooldownCounter != ImmunityCooldownID.TileContactDamage)
+            if (blackKeyDefenseTrigger && modifiers.CooldownCounter != ImmunityCooldownID.TileContactDamage)
             {
-                Player.Heal(blackKeyHeal);
-                SoundEngine.PlaySound(LostbeltSoundAssets.Heal_Minor with { Volume = 0.75f }, Player.Center);
+                Player.Heal(50);
                 //一些粒子
                 new CrossGlow(Player.Center, Color.RoyalBlue, 40, 1, 0.12f).Spawn();
                 new CrossGlow(Player.Center, Color.AliceBlue, 40, 1, 0.08f).Spawn();
@@ -352,6 +387,28 @@ namespace LostbeltTraveler.Globals.Players
         {
             if (info.Cancelled)
                 return;
+            if (Player.statMana > 0)
+            {
+                if (protectorHerbTimerList[3] > 0)
+                {
+                    int totalReduce = (int)(Player.statMana);
+                    info.Damage -= totalReduce;
+                    string reduceText = (-Player.statMana).ToString();
+                    Rectangle location = new Rectangle((int)Player.position.X, (int)Player.position.Y - 16, Player.width, Player.height);
+                    CombatText.NewText(location, Color.LightSkyBlue, Language.GetTextValue(reduceText));
+                    protectorHerbTimerList[3] = 0;
+
+                }
+                else if (protectorWaterLeaf)
+                {
+                    int totalReduce = (int)(Player.statMana * FloretData.WaterleafManaAbsorbDR);
+                    info.Damage -= totalReduce;
+                    string reduceText = (-Player.statMana).ToString();
+                    Rectangle location = new Rectangle((int)Player.position.X, (int)Player.position.Y - 16, Player.width, Player.height);
+                    CombatText.NewText(location, Color.LightSkyBlue, Language.GetTextValue(reduceText));
+                    Player.ClearBuff(BuffType<HerbBagBuff>());
+                }
+            }
             if (goldenAppleDamageAbsorb != 0)
             {
                 //这个机制类似于灾的护盾，但是更加夸张一些

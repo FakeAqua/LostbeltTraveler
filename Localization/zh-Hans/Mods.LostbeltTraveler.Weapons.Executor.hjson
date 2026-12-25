@@ -120,7 +120,7 @@ CrimsonScythe: {
 		'''
 		手持时提供[ScarletBuff/LostbeltTraveler/AntiKnockbackBuff]
 		持续劈砍下，第四轮劈砍提升攻击范围
-		命中时放血，释放灵魂石，并施加[ScarletDebuff/ContinentOfJourney/DivineFireBuff]，
+		命中时放血，释放灵魂石，并施加[ScarletDebuff/ContinentOfJourney/DivineFireBuff]
 		你可以通过劈砍的方式，将灵魂石中的灵魂打回原主
 		也可以通过按下右键以收割灵魂石，恢复你的生命
 		'''
@@ -231,12 +231,6 @@ SimpleHandAxe: {
 	ExecutionStrike: 无视重力，并在命中时追杀这名敌人
 }
 
-AbyssalWorld: {
-	// DisplayName: Abyssal World
-	// Tooltip: ""
-	// ExecutionStrike: ""
-}
-
 Sundowner: {
 	DisplayName: 焚风
 	Tooltip:
@@ -255,13 +249,13 @@ FrostoftheStorm: {
 	DisplayName: 寒霜风暴
 	Tooltip:
 		'''
-		挥砍时释放无限穿透的寒风
+		释放寒风
 		所有的攻击都会施加[ScarletDebuff/LostbeltTraveler/AbsoluteZeroBuff]
 		'''
 	ExecutionStrike:
 		'''
-		以快慢的节奏进行连续挥砍
-		大幅度提升挥砍与寒风体积
+		快速进行多次挥砍
+		提升刀片大小与寒风大小
 		'''
 }
 
@@ -285,9 +279,7 @@ DualWraithStaff: {
 		'''
 	ExecutionStrike:
 		'''
-		魔杖将会展开刀刃，切换为投矛形态
-		投矛形态下允许穿越墙体，穿透3名敌人
-		只有首次命中时才会生成追踪的幽魂射弹
+		切换为投矛形态
 		再次执行处决攻击时将切换回第一形态
 		'''
 }
@@ -383,7 +375,7 @@ StarofHope: {
 		'''
 	ExecutionStrike:
 		'''
-		所有代行者攻击都会天降闪耀之星
+		所有代行者攻击都会天降闪耀之星          
 		该闪耀之星在命中敌人时将叠加玩家手持武器的处决进程
 		'''
 }
@@ -466,15 +458,20 @@ ContainedBlast: {
 
 EndlessWar: {
 	DisplayName: 无尽战争
-	Tooltip: 命中时，追及惩戒闪电
+	Tooltip:
+		'''
+		手持时提供[ScarletBuff/LostbeltTraveler/AntiKnockbackBuff]和[ScarletBuff/LostbeltTraveler/DivineKillerBuff]
+		使闪电从天而降
+		身后生成一个幻影仆从锤为你而战
+		按右键可为仆从锤在射线模式与仆从模式之间切换
+		不同的攻击模式会执行不同的处决攻击
+		'''
 	ExecutionStrike:
 		'''
-		无尽战争将在命中后变化为特殊性质仆从锤
-		悬挂的仆从锤将自动攻击附近的敌人，同时会以其为中心在周围降下多道闪电
-		仆从锤在场期间再次按下<SCARLETMOD:MODKEY>，或即将消失时，将朝向你攻击的方向进行三次大范围的重击
-		重击无视防御力，挥击过程中也会持续释放闪电，且每次命中时都会震慑敌人
+		处于射线模式时，仆从将释放战争死光
+		否则，执行多次的挥砍砸击
 		'''
-	FlavorTooltips: ""
+	FlavorTooltips: 绝不停下夺回未来的战斗
 }
 
 SplendidofTerra: {
@@ -666,7 +663,7 @@ StormSaber: {
 	DisplayName: 风暴战戟
 	Tooltip:
 		'''
-		摧毁敌人
+		摧毁敌人，且拥有[ScarletBuff/LostbeltTraveler/GiantKillerBuff]
 		以残断剑身与残余风暴之力粗暴重组的异构产物
 		虽非正统，仍可对巨人发挥些旧日之力
 		'''

@@ -15,7 +15,11 @@ namespace LostbeltTraveler.Projs.Melee
         }
         public override void ExSD()
         {
-            base.ExSD();
+            Projectile.MaxUpdates = 3;
+            Projectile.width = Projectile.height = 32;
+            Projectile.ignoreWater = true;
+            Projectile.tileCollide = true;
+            Projectile.noEnchantmentVisuals = true;
         }
         public override void OnFirstFrame()
         {
@@ -24,7 +28,6 @@ namespace LostbeltTraveler.Projs.Melee
 
         public override void ProjAI()
         {
-            base.ProjAI();
         }
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {

@@ -1,6 +1,6 @@
 ﻿using LostbeltTraveler.Items.Accessories;
 using LostbeltTraveler.Items.Useables;
-using LostbeltTraveler.Items.Weapons.Executor.Assistance;
+using LostbeltTraveler.Items.Weapons.Executor.ColdSteel;
 using LostbeltTraveler.Items.Weapons.Executor.Thrown;
 using LostbeltTraveler.Items.Weapons.Melee;
 using System.Collections.Generic;

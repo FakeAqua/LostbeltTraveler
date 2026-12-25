@@ -103,8 +103,6 @@ namespace LostbeltTraveler.Projs.Magic
         public void RenderPixelated(SpriteBatch sb)
         {
             Projectile.GetProjDrawData(out Texture2D projTex, out Vector2 drawPos, out Vector2 _);
-            Texture2D orb = LostbeltModAssets.Particle_HRShinyOrbSmall.Value;
-            Vector2 overallOrb = new Vector2(.9f, .61f) * .85f;
             LostbeltMethods.EnterShaderAreaPixel(BlendState.AlphaBlend);
             DrawTrails(LostbeltModAssets.Trail_TerraRayFlow.Texture, Color.DarkViolet, 1.25f, 1f);
             LostbeltMethods.EnterShaderAreaPixel(BlendState.Additive);
@@ -183,7 +181,7 @@ namespace LostbeltTraveler.Projs.Magic
                 else
                     SB.Draw(projTex, oldPos, frame, c2.ToAddColor(150) * .6f * opac * opac, oldRot, ori, scale, se, 0);
             }
-            return base.PreDraw(ref lightColor);
+            return false;
         }
     }
 }

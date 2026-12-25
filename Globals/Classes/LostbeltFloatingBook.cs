@@ -56,13 +56,13 @@ namespace LostbeltTraveler.Globals.Classes
             //控制漂浮书本的位置。
             Vector2 targetMountedPosition = Owner.GetToMouseVector2(Projectile.Center) * 150f;
             Projectile.velocity = Vector2.Lerp(Projectile.velocity, targetMountedPosition.ToSafeNormalize(), .05f);
-            
+
             bool reverse = !Helper.IsDone[0] && !Owner.IsHolding(OriginalItemID) || Owner.controlUseTile;
             float ratios = Utils.GetLerpValue(0, 45, Owner.LocalMouseWorld().Distance(Owner.Center), true);
             Vector2 tarPos = Owner.MountedCenter + Owner.Center.GetNormalVector2(Main.MouseWorld).ToSafeNormalize() * 45 * ratios;
             if (reverse)
                 tarPos = Owner.MountedCenter + Owner.Center.GetNormalVector2(Main.MouseWorld).ToSafeNormalize() * 0;
-            if(!IsLeftUsing)
+            if (!IsLeftUsing)
             {
                 tarPos = Owner.MountedCenter - Vector2.UnitX * Owner.direction * 40;
                 Projectile.Center = Vector2.Lerp(Projectile.Center, tarPos, .05f);
@@ -74,11 +74,11 @@ namespace LostbeltTraveler.Globals.Classes
                 Projectile.Center = Vector2.Lerp(Projectile.Center, tarPos, .05f);
                 Projectile.spriteDirection = Projectile.direction = (Owner.LocalMouseWorld().X - Projectile.Center.X > 0).ToDirectionInt();
             }
-            
-                float tarRot = Projectile.velocity.ToRotation();
+
+            float tarRot = Projectile.velocity.ToRotation();
             if (!IsLeftUsing)
             {
-                tarRot = Projectile.spriteDirection>0? 0:Pi;
+                tarRot = Projectile.spriteDirection > 0 ? 0 : Pi;
             }
             float beginRot = Projectile.rotation;
             float value = WrapAngle(tarRot - beginRot);

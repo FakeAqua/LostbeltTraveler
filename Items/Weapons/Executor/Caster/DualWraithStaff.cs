@@ -97,9 +97,9 @@ namespace LostbeltTraveler.Items.Weapons.Executor.Caster
         public override void AddRecipes()
         {
             CreateRecipe().
+                AddIngredient(ItemID.Spear).
                 AddIngredient(ItemID.SpectreStaff).
                 AddIngredient(ItemID.SpectreBar, 12).
-                AddIngredient(ItemID.Spear).
                 AddTile(TileID.MythrilAnvil).
                 Register();
         }

@@ -1,4 +1,9 @@
-﻿using LostbeltTraveler.Globals.Database.List;
+﻿using LostbeltTraveler.Buffs.GoodBuffs;
+using LostbeltTraveler.Cooldowns;
+using LostbeltTraveler.Core;
+using LostbeltTraveler.Core.Cooldowns;
+using LostbeltTraveler.Core.ParticleECS;
+using LostbeltTraveler.Globals.Database.List;
 using LostbeltTraveler.Items.Useables;
 using System.Collections.Generic;
 using Terraria;
@@ -56,6 +61,7 @@ namespace LostbeltTraveler.Globals.Players
         /// <br>>0的值为增加百分之多少的速率</br>
         /// </summary>
         public float ExecutionSpeed = 1f;
+        public int CacheTriggerExecutionHit = -1;
         public void OnEnterWorldReset()
         {
             //每次进入世界的时候初始化这个列表
@@ -83,6 +89,68 @@ namespace LostbeltTraveler.Globals.Players
                 }
                 else
                     hasSendExecutionTint = false;
+            }
+        }
+        public void UpdateOnExecutionStrike()
+        {
+            if (!Player.HeldItem.IsExecutorWeapon())
+            {
+                OnExecution = false;
+                return;
+            }
+            if (CanExecutionStrike && !OnExecution)
+            {
+                CacheTriggerExecutionHit = Player.HeldItem.type;
+                OnExecution = true;
+            }
+            if (OnExecution && !CanExecutionStrike && CacheTriggerExecutionHit == Player.HeldItem.type)
+            {
+                OnExecution = false;
+                CacheTriggerExecutionHit = -1;
+                ArcBowTrigger();
+                RocketCharmTrigger();
+                BlackKeyTrigger();
+
+            }
+        }
+        public void ArcBowTrigger()
+        {
+            if (arcBowLevel < 1)
+                return;
+            ScarletSound(LostbeltSoundAssets.Misc_ManaTransform, Player.Center);
+            arcBowAdding = 0;
+            for (int i = 0; i < 16; i++)
+            {
+                Dust d = Dust.NewDustDirect(Player.position, Player.width, Player.height, DustID.HallowedWeapons);
+            }
+            arcBowTrigger = true;
+        }
+        public void RocketCharmTrigger()
+        {
+            if (rocketCharmLevel < 1)
+                return;
+            if (Player.HasBuff<RocketCharmBuff>())
+                return;
+            if (Player.HasCooldown<RocketCharmCooldown>())
+                return;
+            if (Player.statLife >= (int)(Player.statLifeMax2 * (rocketCharmLevel == 1 ? .15f : .3f)))
+                return;
+            ScarletSound(LostbeltSoundAssets.Heal_Minor, Player.Center);
+            int sec = rocketCharmLevel == 1 ? 60 : 45;
+            Player.AddCooldown(ScarletContent.CooldownType<RocketCharmCooldown>(), GetSeconds(sec));
+            Player.AddBuff(BuffType<RocketCharmBuff>(), GetSeconds(2));
+        }
+        public void BlackKeyTrigger()
+        {
+            if (!cielSet)
+                return;
+            if (Player.HasBuff<BlackKeyExecutionBuff>())
+                return;
+            ScarletSound(LostbeltSoundAssets.GrabCharge, Player.Center);
+            Player.AddBuff(BuffType<BlackKeyExecutionBuff>(), GetSeconds(5));
+            for (int i = 0; i < 30; i++)
+            {
+                ECSParticle.TurbulenceShinyOrb(Player.ToRandRec(), Main.rand.NextFloat(.9f, 1.1f) * 2f, Color.White, 50, 1, .2f);
             }
         }
     }

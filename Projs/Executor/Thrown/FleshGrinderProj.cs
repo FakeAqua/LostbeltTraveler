@@ -113,7 +113,7 @@ namespace LostbeltTraveler.Projs.Executor.Thrown
         {
             if (LostbeltMethods.OutOffScreen(Projectile.Center))
                 return;
-            if (Projectile.numUpdates == 0 && Main.rand.NextBool(3))
+            if (Projectile.numUpdates == 0 && Main.rand.NextBool(4))
             {
                 new SmokeParticle(Projectile.Center.ToRandCirclePos(40), -Projectile.velocity.ToRandVelocity(ToRadians(10), 1.2f, 1.8f), RandLerpColor(Color.DarkRed, Color.Crimson), 40, RandRotTwoPi, 1f, 0.20f * Main.rand.NextFloat(0.5f, 1.1f), false).SpawnToNonPreMult();
             }
@@ -126,7 +126,7 @@ namespace LostbeltTraveler.Projs.Executor.Thrown
             }
 
 
-            if (Projectile.numUpdates == 0 && Main.rand.NextBool(5))
+            if (Projectile.numUpdates == 0 && Main.rand.NextBool(6))
                 new SmokeParticle(Projectile.Center.ToRandCirclePos(40), -Projectile.velocity.ToRandVelocity(ToRadians(10), 1.2f, 1.8f), RandLerpColor(Color.DarkRed, Color.Crimson), 40, RandRotTwoPi, 1f, 0.20f * Main.rand.NextFloat(0.5f, 1.1f), true).SpawnToNonPreMult();
         }
         public override bool OnTileCollide(Vector2 oldVelocity)

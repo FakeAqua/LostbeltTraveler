@@ -79,6 +79,7 @@ namespace LostbeltTraveler.Projs.Executor.Firearm
 
             Projectile proj = Projectile.NewProjectileDirect(Owner.GetSource_ItemUse(Owner.HeldItem), pos, dir * 18f, type, Projectile.originalDamage, Projectile.knockBack, Projectile.owner);
             proj.Lostbelt().HasExecutionMechanic = true;
+            proj.Lostbelt().countAsFirearm = true;
             if (Projectile.Lostbelt().ExecutionStrike)
                 ScarletSound(LostbeltSoundAssets.ASMD_ExecutionFire, Projectile.Center, 0.20f, 0, -.4f, 0.1f);
             else

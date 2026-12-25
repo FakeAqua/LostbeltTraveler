@@ -13,7 +13,15 @@ namespace LostbeltTraveler.Globals.Methods
     {
         public static Vector2 PosToCenter(this Projectile proj) => proj.Size / 2 - Main.screenPosition;
         public static bool IsMe(this Projectile proj) => proj.owner == Main.myPlayer;
-        public static Rectangle FastFrame(this Projectile proj) => proj.GetTexture().Frame(1, Main.projFrames[proj.type], 0, proj.frame);
+        public static Rectangle FastFrame(this Projectile proj, bool byRow = false)
+        {
+            if (byRow)
+            {
+                return proj.GetTexture().Frame(Main.projFrames[proj.type], 1, proj.frame, 0);
+            }
+            else
+                return proj.GetTexture().Frame(1, Main.projFrames[proj.type], 0, proj.frame);
+        }
         public static void GetProjDrawData(this Projectile proj, out Texture2D projTex, out Vector2 drawPos, out Vector2 ori)
         {
             projTex = proj.GetTexture();
@@ -290,7 +298,6 @@ namespace LostbeltTraveler.Globals.Methods
                 Main.spriteBatch.Draw(tex, trailingDrawPos, null, trailColor, proj.oldRot[i] + rotFix, orig, proj.scale, 0, 0);
             }
         }
-
         public static void DrawProjWithSpriteDirection(this Projectile proj, Color color, int drawTime = 4, float offset = 0.7f, float rotFix = 0, bool useOldPos = false, Vector2? drawPosOffset = null)
         {
             SpriteEffects se = proj.spriteDirection < 0 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
@@ -579,6 +586,7 @@ namespace LostbeltTraveler.Globals.Methods
         public static Vector2 SwapVector2Data(this Vector2 vec) => new Vector2(vec.Y, vec.X);
         public static int GetHorizonDirection(this Projectile proj) => (proj.velocity.X > 0).ToDirectionInt();
         public static int XSignValue(this Projectile proj, Vector2 targetVec) => ((targetVec.X - proj.Center.X) > 0).ToDirectionInt();
+        public static int XSignValue(this Projectile proj) => (proj.velocity.X > 0).ToDirectionInt();
         public static void FastDrawCube(this SpriteBatch sb, Vector2 pos, float scale = 1)
         {
             Texture2D cube = LostbeltModAssets.Texture_WhiteCube.Value;

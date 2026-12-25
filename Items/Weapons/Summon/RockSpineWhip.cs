@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace LostbeltTraveler.Items.Weapons.Summon
+﻿namespace LostbeltTraveler.Items.Weapons.Summon
 {
     internal class RockSpineWhip
     {

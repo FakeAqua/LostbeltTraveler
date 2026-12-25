@@ -1,14 +1,12 @@
 ﻿using LostbeltTraveler.Core.PixelatedRender;
-using LostbeltTraveler.Core.Primitives.Trail;
 using LostbeltTraveler.Globals.Classes;
 using LostbeltTraveler.Globals.Database.Enums;
 using LostbeltTraveler.Items.Weapons.Melee;
-using System.Collections.Generic;
 using Terraria;
 
 namespace LostbeltTraveler.Projs.Melee
 {
-    public class LuminiteDartProj : LostbeltProjs, IPixelatedRenderer
+    public class LuminiteDartProj : LostbeltProjs
     {
         public override EnumDamageClass Category => EnumDamageClass.Melee;
         public override string Texture => GetInstance<LuminiteDart>().Texture;
@@ -41,43 +39,8 @@ namespace LostbeltTraveler.Projs.Melee
         {
             return base.OnTileCollide(oldVelocity);
         }
-        public BlendState BlendState => BlendState.Additive;
-        public ScarletDrawLayer LayerToRenderTo => ScarletDrawLayer.BeforeDusts;
-        public void RenderPixelated(SpriteBatch spriteBatch)
-        {
-            if (!Projectile.Lostbelt().FirstFrame)
-                return;
-
-            LostbeltMethods.EnterShaderAreaPixel(BlendState.Additive);
-            TrailFunc(LostbeltModAssets.Trail_ManaStreak.Value, Color.SkyBlue, 10);
-            //SB.EnterShaderArea();
-            TrailFunc(LostbeltModAssets.Trail_ManaStreak.Value, Color.DarkOliveGreen, 10);
-            TrailFunc(LostbeltModAssets.Trail_ManaStreak.Value, Color.White * .65f, 6);
-            LostbeltMethods.EndShaderAreaPixel();
-        }
         public void TrailFunc(Texture2D tex, Color color, float primitiveHeight = 30, float heightPosOffset = 0f)
         {
-
-            float laserLength = 100;
-            Effect shader = LostbeltShaderAssets.StandardFlowShader;
-            shader.Parameters["LaserTextureSize"].SetValue(tex.Size());
-            shader.Parameters["targetSize"].SetValue(new Vector2(laserLength, tex.Height));
-            shader.Parameters["uTime"].SetValue(Main.GlobalTimeWrappedHourly * -100);
-            shader.Parameters["uColor"].SetValue(color.ToVector4() * 1);
-            shader.Parameters["uFadeoutLength"].SetValue(1.3f);
-            shader.Parameters["uFadeinLength"].SetValue(0.1f);
-            shader.CurrentTechnique.Passes[0].Apply();
-
-            DrawSetting sets = new(tex);
-            List<TrailDrawDate> date = [];
-            for (int i = 0; i < (Projectile.oldPos.Length); i++)
-            {
-                if (Projectile.oldPos[i] == Vector2.Zero)
-                    continue;
-                Vector2 listPos = Projectile.oldPos[i] + Projectile.Size / 2;
-                date.Add(new(listPos, Color.White, new(0, primitiveHeight * 5f), Projectile.oldRot[i]));
-            }
-            TrailRender.DrawTrail(date.ToArray(), sets);
         }
         public override bool PreDraw(ref Color lightColor)
         {

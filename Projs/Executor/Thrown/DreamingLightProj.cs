@@ -142,8 +142,6 @@ namespace LostbeltTraveler.Projs.Executor.Thrown
                 new ShinyOrbParticle(Projectile.Center.ToRandCirclePos(16), Projectile.SafeDir() * Main.rand.NextFloat(0f, 2.1f), RandLerpColor(Color.Green, Color.GreenYellow), 40, 0.8f * Main.rand.NextFloat(0.6f, 1.2f)).Spawn();
             if (Main.rand.NextBool(3))
                 new SmokeParticle(Projectile.Center.ToRandCirclePos(32), Projectile.SafeDir() * Main.rand.NextFloat(0f, 2.1f), RandLerpColor(Color.DarkViolet, Color.Black), 40, RandRotTwoPi, 1f, 0.185f, Main.rand.NextBool()).SpawnToNonPreMult();
-            if (Projectile.FinalUpdateNextBool())
-                new EmptyRing(Projectile.Center.ToRandCirclePos(16), Projectile.SafeDir() * Main.rand.NextFloat(0f, 2.1f), RandLerpColor(Color.DarkViolet, Color.DarkGreen), 40, 0.26f * Main.rand.NextFloat(0.8f, 1.2f), 1, altRing: false).SpawnToNonPreMult();
         }
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)

@@ -418,7 +418,7 @@ HuntwitchHead: {
 		'''
 		{0} increased executor critical strike damage
 		+{1} max sentry
-		[i:LostbeltTraveler/EmblemExecutor][c/8B0000:Firearm] ignite your enemy on hit
+		[i:LostbeltTraveler/EmblemExecutor][c/8B0000:Executor weapons] ignite your enemy on hit
 		'''
 }
 
@@ -433,5 +433,135 @@ HuntwitchLegs: {
 		'''
 		{0} increased executor critical strike chance
 		{1} increased move speed
+		'''
+}
+
+CapricornSummonerLegs: {
+	SetBonus: Mods.LostbeltTraveler.Items.Armor.CapricornSummonerLegs.SetBonus
+	DisplayName: Capricorn Summoner Legs
+	Tooltip: ""
+}
+
+CapricornSummonerLegsAlt: {
+	SetBonus: Mods.LostbeltTraveler.Items.Armor.CapricornSummonerLegsAlt.SetBonus
+	DisplayName: Capricorn Summoner Legs Alt
+	Tooltip: ""
+}
+
+FloretProtectorExecutorHead: {
+	SetBonus: Mods.LostbeltTraveler.Items.Armor.FloretProtectorExecutorHead.SetBonus
+	BuffDetail: Mods.LostbeltTraveler.Items.Armor.FloretProtectorExecutorHead.BuffDetail
+	DisplayName: Floret Protector Executor Head
+	Tooltip: ""
+}
+
+PlaguebringerRangerHead: {
+	SetBonus: Mods.LostbeltTraveler.Items.Armor.PlaguebringerRangerHead.SetBonus
+	DisplayName: Plaguebringer Ranger Head
+	Tooltip: ""
+}
+
+TimelessTravelerMagicHead: {
+	SetBonus: Mods.LostbeltTraveler.Items.Armor.TimelessTravelerMagicHead.SetBonus
+	DisplayName: Timeless Traveler Magic Head
+	Tooltip: ""
+}
+
+WanderingMeleeHead: {
+	SetBonus: Mods.LostbeltTraveler.Items.Armor.WanderingMeleeHead.SetBonus
+	FlavorTooltips: Mods.LostbeltTraveler.Items.Armor.WanderingMeleeHead.FlavorTooltips
+	DisplayName: Wandering Melee Head
+	Tooltip: ""
+}
+
+CapricornSummonerBody: {
+	DisplayName: Capricorn Summoner Body
+	Tooltip: ""
+}
+
+CapricornSummonerHead: {
+	DisplayName: Capricorn Summoner Head
+	Tooltip: ""
+}
+
+FloretProtectorExecutorBody: {
+	DisplayName: Floret Protector Executor Body
+	Tooltip: ""
+}
+
+FloretProtectorExecutorLegs: {
+	DisplayName: Floret Protector Executor Legs
+	Tooltip: ""
+}
+
+PlaguebringerRangerBody: {
+	DisplayName: Plaguebringer Ranger Body
+	Tooltip: ""
+}
+
+PlaguebringerRangerLegs: {
+	DisplayName: Plaguebringer Ranger Legs
+	Tooltip: ""
+}
+
+TimelessTravelerMagicBody: {
+	DisplayName: Timeless Traveler Magic Body
+	Tooltip: ""
+}
+
+TimelessTravelerMagicLegs: {
+	DisplayName: Timeless Traveler Magic Legs
+	Tooltip: ""
+}
+
+WanderingMeleeBody: {
+	DisplayName: Wandering Melee Body
+	Tooltip: ""
+}
+
+WanderingMeleeLegs: {
+	DisplayName: Wandering Melee Legs
+	Tooltip: ""
+}
+
+CielArmorTeachMe: {
+	DisplayName: Ciel's Glasses
+	Tooltip: Your attack has chance to instant kill small enemy
+	SetBonus:
+		'''
+		Grants the ability of controlling [i:RangerEmblem]ranger weapons
+		{0} increased executor damage, {1} critical strike chance
+		{2} increased executor critical strike damage
+		Taking damage will remove {4} debuff that can be removed by Nurse in {3} chance
+		This effect also include[ScarletDebuff/Terraria/PotionSickness]
+		Grants[ScarletBuff/LostbeltTraveler/BlackKeyExecutionBuff] while triggering execution strike
+		Repeatedly triggering execution strike will not refresh its duration
+		If you do not have[ScarletBuff/LostbeltTraveler/BlackKeyExecutionBuff], {5} increased stack speed of exectuion progress
+		'''
+	PanelTooltips:
+		'''
+		Executor (Bow) A
+		Grants the ability of controlling {0}ranger weapons,
+		Count as executor hit on ranger weapon hit, and makes
+		your executor critical strike damage bonus convert into
+		ranged attack speed bonus while holding ranger weapons
+		'''
+}
+
+CielArmorCiel: {
+	DisplayName: Ciel's High Reel
+	Tooltip:
+		'''
+		{0} increased executor critical strike damage while above 50% health
+		{1} increased executor critical strike damage while at max health 
+		'''
+}
+
+CielArmorMiss: {
+	DisplayName: Ciel's Coat
+	Tooltip:
+		'''
+		Your attack ignore enemy's defense
+		Grants[ScarletBuff/LostbeltTraveler/AntiKnockbackBuff]
 		'''
 }

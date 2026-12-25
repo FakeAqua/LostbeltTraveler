@@ -75,14 +75,13 @@ namespace LostbeltTraveler.Items.Weapons.Executor.ColdSteel
             {
                 int executionProgressIndex = tooltips.FindIndex(line => line.Name == "ItemName" && line.Mod == "Terraria");
 
-                string categoryText = Mod.GetLocalizationKey($"ExecutorDamageClass.WeaponType.{ExecutorWeaponType}").ToLangValue();
-                int executionLineIndex = tooltips.FindIndex(line => line.Name == "ExecutionTooltipName" && line.Mod == "LostbeltTraveler") - 1;
-                executionLineIndex = executionProgressIndex;
-                var categoryLine = new TooltipLine(Mod, "ExecutorWeaponTypeName", ">" + categoryText)
+                string categoryText = ExecutorDamageClass.Instance.GetLocalizationKey($"WeaponType.{ExecutorWeaponType}").ToLangValue();
+                var categoryLine = new TooltipLine(Mod, "ExecutorWeaponType", ">" + categoryText)
                 {
                     OverrideColor = Color.LightGoldenrodYellow
                 };
-                tooltips.Insert(executionLineIndex + 1, categoryLine);
+                tooltips.Insert(executionProgressIndex + 1, categoryLine);
+
             }
             int killerType = tooltips.FindLastIndex(t => t.Name.Contains("Tooltip") && t.Mod == "Terraria");
             int killerIndex = Main.LocalPlayer.Lostbelt().crimsonScytheSlayNPCType;
@@ -101,7 +100,7 @@ namespace LostbeltTraveler.Items.Weapons.Executor.ColdSteel
         {
             if (!DownedBossSystem.downedSunGod)
             {
-                string mechanic = Mod.GetLocalizationKey("Weapons.Executor.CrimsonScythe.ConditionMechanic");
+                string mechanic = this.GetLocalization("ConditionMechanic").Value;
                 tooltips.ReplaceAllTooltip("");
                 tooltips.CreateTooltip(mechanic, Color.White, null, "TlipocaScytheCondition");
             }
@@ -114,8 +113,8 @@ namespace LostbeltTraveler.Items.Weapons.Executor.ColdSteel
             string detailText = this.GetLocalizationKey("ExecutionStrike").ToLangValue();
             int requirements = Math.Max(0, ExecutionProgress);
             int curRequirement = Main.LocalPlayer.Lostbelt().ExecutionListStored.TryGetValue(Type, out float value) ? (int)value : 0;
-            string numberText = Mod.GetLocalizationKey("ExecutorDamageClass.ExecutionProgressRevampedMode").ToLangValue().ToFormatValue(curRequirement, requirements);
-            string titleText = Mod.GetLocalizationKey("ExecutorDamageClass.ExecutionDescriptionName").ToLangValue();
+            string numberText = ExecutorDamageClass.Instance.GetLocalization("Progress").WithFormatArgs(curRequirement, requirements).Value;
+            string titleText = ExecutorDamageClass.Instance.GetLocalization("StrikeTitle").Value;
             List<SideTextPanelData> list = [];
             list.Add(new SideTextPanelData(new TooltipLine(Mod, "ExecutionTitleName", titleText), 1));
             string[] textBundle = detailText.Split('\n');
@@ -124,8 +123,8 @@ namespace LostbeltTraveler.Items.Weapons.Executor.ColdSteel
                 list.Add(new(new(Mod, "ExecutionStrikeTooltip" + i, textBundle[i]), 1));
             }
             list.Add(new SideTextPanelData(new TooltipLine(Mod, "ExecutionNumberName", numberText)));
-            titleText = Mod.GetLocalizationKey("ExecutorDamageClass.CompanionWeapon").ToLangValue();
-            detailText = this.GetLocalizationKey("ExtraMechanic").ToLangValue();
+            titleText = ExecutorDamageClass.Instance.GetLocalization("Companion").Value;
+            detailText = this.GetLocalization("ExtraMechanic").Value;
             List<SideTextPanelData> list2 = [];
             list2.Add(new SideTextPanelData(new TooltipLine(Mod, "CompanionTitle", titleText)));
             string[] textBundle2 = detailText.Split('\n');
@@ -135,7 +134,7 @@ namespace LostbeltTraveler.Items.Weapons.Executor.ColdSteel
             }
             IReadOnlyList<SideTextPanelData>[] array = [list, list2];
             if (Item.IsBestPrefix())
-                SideTextPanelMethods.DrawMultipleSideTextPanel(lines, array, x, y, Color.DarkRed, bgC: Color.Lerp(Color.DarkRed, Color.Black, .6f), edgeC: Color.Lerp(Color.DarkRed, Color.Crimson, 5f), useShinyBorder: true);
+                SideTextPanelMethods.DrawMultipleSideTextPanel(SideTextPresets.ScarletSideText, lines, array, x, y, useShinyBorder: true);
             else
                 SideTextPanelMethods.DrawMultipleSideTextPanel(lines, array, x, y, Color.DarkRed, edgeC: Color.DarkRed, useShinyBorder: false);
             return false;

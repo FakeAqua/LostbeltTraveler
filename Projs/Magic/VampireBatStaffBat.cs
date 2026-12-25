@@ -144,15 +144,6 @@ namespace LostbeltTraveler.Projs.Magic
             SB.FastDraw(tex, pos, Color.DarkRed * 1f * p, rot, tex.Size() / 2f, ringScale, 0);
             SB.FastDraw(tex, pos, Color.Red * 1f * p, rot + PiOver2, tex.Size() / 2f, ringScale * .96f, 0);
             SB.FastDraw(tex, pos, Color.Violet * 1f * p, rot + PiOver2, tex.Size() / 2f, ringScale * .36f, 0);
-            LostbeltMethods.EnterShaderAreaPixel(BlendState.AlphaBlend);
-            //tex = LostbeltModAssets.Particle_CrossGlow.Value;
-            //SB.FastDraw(tex, pos, Color.DarkRed*.55f*p, rot2, tex.Size() / 2f, ringScale, 0);
-            //SB.FastDraw(tex, pos, Color.Red*.55f*p, rot2+PiOver2, tex.Size() / 2f, ringScale * .96f, 0);
-
-            //DrawTrails(LostbeltModAssets.Trail_TerraRayFlow.Texture, Color.DarkRed, 1.25f, 1f);
-            //DrawTrails(LostbeltModAssets.Trail_TerraRayFlow.Texture, Color.Red, 1f, .85f, 1f);
-            //LostbeltMethods.EnterShaderAreaPixel(BlendState.Additive);
-            //DrawTrails(LostbeltModAssets.Trail_ManaStreak.Texture, Color.White, 0.515f, .75f, 1.25f);
             LostbeltMethods.EndShaderAreaPixel();
 
         }
@@ -207,7 +198,6 @@ namespace LostbeltTraveler.Projs.Magic
             Projectile.GetProjDrawData(out Texture2D projTex, out Vector2 drawPos, out Vector2 _);
             Rectangle frame = Projectile.FastFrame();
             Vector2 ori = frame.Size() / 2f;
-            //SB.Draw(tex, drawPos, rec, lightColor, 0, ori, 1f, SpriteEffects.None, 0f);
             Vector2 shrinkScale = new Vector2(OverallProgress, EaseOutBack(OverallProgress));
             int length = Projectile.oldPos.Length - 5;
             for (int i = length - 1; i >= 0; i--)

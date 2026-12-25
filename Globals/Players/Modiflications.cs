@@ -116,9 +116,9 @@ namespace LostbeltTraveler.Globals.Players
         }
         public override void ModifyShootStats(Item item, ref Vector2 position, ref Vector2 velocity, ref int type, ref int damage, ref float knockback)
         {
-            if (item.DamageType.CountsAsClass<RangedDamageClass>() && item.consumable && Player.HasItem(ItemType<VineStone>())&&item.type != ItemType<VineStone>())
+            if (item.DamageType.CountsAsClass<RangedDamageClass>() && item.consumable && Player.HasItem(ItemType<VineStone>()) && item.type != ItemType<VineStone>())
             {
-                int i = Player.FindItem(ItemType<VineStone>(),Player.inventory);
+                int i = Player.FindItem(ItemType<VineStone>(), Player.inventory);
                 if (i != -1)
                 {
                     Item stone = Player.inventory[i];
@@ -126,7 +126,7 @@ namespace LostbeltTraveler.Globals.Players
                     {
                         Player.inventory[i].stack--;
                         int dmg = Player.GetWeaponDamage(stone);
-                        Projectile.NewProjectileDirect(Player.GetSource_FromThis(), position, velocity.ToSafeNormalize()*stone.shootSpeed, stone.shoot, dmg, stone.knockBack, Player.whoAmI);
+                        Projectile.NewProjectileDirect(Player.GetSource_FromThis(), position, velocity.ToSafeNormalize() * stone.shootSpeed, stone.shoot, dmg, stone.knockBack, Player.whoAmI);
                     }
                 }
             }

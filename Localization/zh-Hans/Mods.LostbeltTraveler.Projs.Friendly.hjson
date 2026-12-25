@@ -84,6 +84,9 @@ Typeless: {
 	// HuntwitchTrial.DisplayName: Huntwitch Trial
 	// MeteoriteHeavySwordMeteor.DisplayName: Meteorite Heavy Sword Meteor
 	// TlipocaReapHeal.DisplayName: Tlipoca Reap Heal
+	// CapricornProj.DisplayName: Capricorn Proj
+	// TimelessTravelerSoulFire.DisplayName: Timeless Traveler Soul Fire
+	// WanderingHealingShuriken.DisplayName: Wandering Healing Shuriken
 }
 
 Executor: {
@@ -319,6 +322,13 @@ Executor: {
 	// JoustingNShadowExecutorDash.DisplayName: Jousting N Shadow Executor Dash
 	// JoustingHallowedExecutorBeam.DisplayName: Jousting Hallowed Executor Beam
 	// JoustingShadowExecutorScythe.DisplayName: Jousting Shadow Executor Scythe
+	// StellaArrow.DisplayName: Stella Arrow
+	// EndlessWarThunder.DisplayName: Endless War Thunder
+	// EndlessWarEssence.DisplayName: Endless War Essence
+	// EndlessWarEcho.DisplayName: Endless War Echo
+	// EndlessWarSoulStream.DisplayName: Endless War Soul Stream
+	// EndlessWarBeam.DisplayName: Endless War Beam
+	// EndlessWarHeavySmasher.DisplayName: Endless War Heavy Smasher
 }
 
 Ranged: {
@@ -386,6 +396,7 @@ Magic: {
 	// KiraStarWeaponProj.DisplayName: Kira Star Weapon Proj
 	// VineNecklaceBullet.DisplayName: Vine Necklace Bullet
 	// VineNecklaceHeldProj.DisplayName: Vine Necklace Held Proj
+	// KiraStarStar.DisplayName: Kira Star Star
 }
 
 Melee: {
@@ -504,6 +515,13 @@ Melee: {
 	// StardustHeavySwordStardust.DisplayName: Stardust Heavy Sword Stardust
 	// TepeyollotBomb.DisplayName: Tepeyollot Bomb
 	// TepeyollotlHeldProj.DisplayName: Tepeyollotl Held Proj
+	// PanopticonPestleEssence.DisplayName: Panopticon Pestle Essence
+	// PanopticonPestleProj.DisplayName: Panopticon Pestle Proj
+	// TepeyollotFireball.DisplayName: Tepeyollot Fireball
+	// FrostMoonShurikenProj.DisplayName: Frost Moon Shuriken Proj
+	// FrostMoonShurikenSnow.DisplayName: Frost Moon Shuriken Snow
+	// VibrantProj.DisplayName: Vibrant Proj
+	// VibrantVine.DisplayName: Vibrant Vine
 }
 
 Pets: {
@@ -518,6 +536,8 @@ Pets: {
 	// DiverProj.DisplayName: Diver Proj
 	// CastoriaProj.DisplayName: Castoria Proj
 	// LouhiProj.DisplayName: Louhi Proj
+	// MaterProj.DisplayName: Mater Proj
+	// SkyRodProj.DisplayName: Sky Rod Proj
 }
 
 Summon: {

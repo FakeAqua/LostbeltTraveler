@@ -1,21 +1,16 @@
 ﻿using LostbeltTraveler.Globals.Classes;
 using LostbeltTraveler.Globals.Database.Enums;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.ID;
 
 namespace LostbeltTraveler.Projs.Summon
 {
-    public class VineRodMinion:LostbeltProjs
+    public class VineRodMinion : LostbeltProjs
     {
         public override EnumDamageClass Category => EnumDamageClass.Summon;
         public override void SetStaticDefaults()
         {
-            Projectile.ToTrailSetting(12,0);
+            Projectile.ToTrailSetting(12, 0);
             Main.projFrames[Type] = 4;
             ProjectileID.Sets.DrawScreenCheckFluff[Type] = 1000;
             ProjectileID.Sets.MinionSacrificable[Type] = true;

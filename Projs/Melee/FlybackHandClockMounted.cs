@@ -100,7 +100,6 @@ namespace LostbeltTraveler.Projs.Melee
 
         private void ImmnueDebuffOnNeed()
         {
-
             Owner.buffImmune[BuffID.OnFire] = true;
             Owner.buffImmune[BuffID.OnFire3] = true;
             Owner.buffImmune[BuffID.Frostburn] = true;

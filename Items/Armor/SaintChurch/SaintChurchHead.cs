@@ -53,8 +53,9 @@ namespace LostbeltTraveler.Items.Armor.SaintChurch
         public override void AddRecipes()
         {
             CreateRecipe().
-                AddIngredient<DeepBar>(6).
-                AddIngredient(ItemID.Silk, 6).
+                AddIngredient(ItemID.Silk, 15).
+                AddIngredient<DeepBar>(10).
+                AddIngredient<AbyssalChunk>(5).
                 AddTile(TileID.MythrilAnvil).
                 Register();
         }

@@ -52,7 +52,6 @@ namespace LostbeltTraveler.Projs.Melee
             switch (AttackType)
             {
                 case Style.Shooted:
-                    DoShooted();
                     break;
                 case Style.Hit:
                     DoHit();
@@ -72,11 +71,6 @@ namespace LostbeltTraveler.Projs.Melee
 
 
         }
-        private void DoShooted()
-        {
-            Timer = 1;
-        }
-
         private void DoHit()
         {
 

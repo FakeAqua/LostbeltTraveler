@@ -14,7 +14,6 @@ using LostbeltTraveler.Items.Accessories;
 using LostbeltTraveler.Items.Materials;
 using LostbeltTraveler.Items.Pets;
 using LostbeltTraveler.Items.Useables;
-using LostbeltTraveler.Items.Weapons.Executor.Assistance;
 using LostbeltTraveler.Items.Weapons.Executor.Caster;
 using LostbeltTraveler.Items.Weapons.Executor.ColdSteel;
 using LostbeltTraveler.Items.Weapons.Executor.Firearm;

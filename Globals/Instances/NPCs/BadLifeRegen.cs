@@ -31,6 +31,11 @@ namespace LostbeltTraveler.Globals.Instances.NPCs
                     npc.lifeRegen = (int)(npc.lifeRegen * potraityDoT);
                     damage = (int)(damage * 5);
                 }
+                if (plaguebringerMult > 0)
+                {
+                    npc.lifeRegen = (int)(npc.lifeRegen * 1.5f);
+                    damage = (int)(damage * 5);
+                }
             }
         }
 

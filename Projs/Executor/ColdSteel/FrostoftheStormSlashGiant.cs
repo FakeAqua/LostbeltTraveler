@@ -62,26 +62,30 @@ namespace LostbeltTraveler.Projs.Executor.ColdSteel
             Projectile.Opacity = Lerp(Projectile.Opacity, 1f, 0.22f);
             if (Projectile.IsOutScreen())
                 return;
-            for (int i = 0; i < 4; i++)
+            for (int i = 0; i < 6; i++)
             {
                 int index = Main.rand.Next(10, CenterPosList.Count - 10);
                 Vector2 pos = CenterPosList[index] + Projectile.Center - Projectile.SafeDir() * 30f;
-                ECSParticle.SnowCloud(pos, Projectile.velocity * Main.rand.NextFloat(.4f), RandLerpColor(Color.LightSkyBlue, Color.Gray), 45, RandRotTwoPi, 0.45f, Main.rand.NextFloat(.9f, 1.3f) * 0.270f);
+                ECSParticle.SnowCloud(pos, Projectile.velocity, RandLerpColor(Color.LightSkyBlue, Color.LightBlue), 40, RandRotTwoPi, 0.45f, Main.rand.NextFloat(.9f, 1.3f) * 0.270f);
             }
+if(Main.rand.NextBool())
             for (int i = 0; i < 2; i++)
             {
                 int index = Main.rand.Next(3, CenterPosList.Count - 3);
                 Vector2 pos = CenterPosList[index] + Projectile.Center;
                 float scale = Main.rand.NextFloat(.52f, .82f) * .2f;
-                int lifeTime = Main.rand.Next(30, 60);
+                int lifeTime = Main.rand.Next(30, 32);
                 ECSParticle.HRShinyOrb(pos, Projectile.velocity * .8f, RandLerpColor(Color.RoyalBlue, Color.LightBlue), lifeTime, 1, scale, glowMult: .65f);
             }
-            for (int i = 0; i < 3; i++)
+if(Main.rand.NextBool())
+            for (int i = 0; i < 2; i++)
             {
                 int index = Main.rand.Next(3, CenterPosList.Count - 3);
                 Vector2 pos = CenterPosList[index] + Projectile.Center;
-                ECSParticle.ShinyCrossStarECS(pos, Projectile.velocity / 2f, RandLerpColor(Color.RoyalBlue, Color.LightBlue), 40, 1, 1.180f, 0.2f);
+                float scale = Main.rand.NextFloat(.4f, .8f) * .51f;
+                ECSParticle.ShinyCrossStarECS(pos, Projectile.velocity / 2f, RandLerpColor(Color.RoyalBlue, Color.LightBlue),30, 1, 1f, 0.2f);
             }
+
 
         }
         public int WhaleHitTime = 0;
@@ -103,9 +107,15 @@ namespace LostbeltTraveler.Projs.Executor.ColdSteel
                 Vector2 pos = target.Center + Main.rand.NextVector2CircularEdge(10f, 10f);
                 Vector2 vel = Main.rand.NextFloat(TwoPi).ToRotationVector2() * Main.rand.NextFloat(0.2f, 17.4f);
                 float scale = Main.rand.NextFloat(0.4f, 0.9f) * .2f;
-                ECSParticle.HRShinyOrb(pos, vel, RandLerpColor(Color.RoyalBlue, Color.LightBlue), 45, 1, scale, glowMult: .75f);
+                //ECSParticle.HRShinyOrb(pos, vel, RandLerpColor(Color.RoyalBlue, Color.LightBlue), 45, 1, scale, glowMult: .75f);
+                ECSParticle.TurbulenceShinyOrb(pos, 5f, RandLerpColor(Color.RoyalBlue, Color.LightBlue), 45, 1, scale, RandRotTwoPi, .7f);
 
             }
+            for (int i = 0; i < 10; i++)
+            {
+                ECSParticle.ShinyCrossStarSmall(target.Center.ToRandCirclePos(6), RandVelTwoPi(1f, 10f), RandLerpColor(Color.LightSkyBlue, Color.RoyalBlue), 40, 1, 0.64f, 0);
+            }
+
 
             for (int i = 0; i < 20; i++)
             {

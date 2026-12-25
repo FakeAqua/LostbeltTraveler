@@ -3,7 +3,7 @@ using LostbeltTraveler.Buffs.Debuffs;
 using LostbeltTraveler.Core.ParticleECS;
 using LostbeltTraveler.Globals.Classes;
 using LostbeltTraveler.Globals.Database.Enums;
-using LostbeltTraveler.Items.Weapons.Executor.Assistance;
+using LostbeltTraveler.Items.Weapons.Executor.Thrown;
 using LostbeltTraveler.Projs.General;
 using Terraria;
 using Terraria.ID;

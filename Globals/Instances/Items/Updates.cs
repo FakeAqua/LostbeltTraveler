@@ -20,6 +20,10 @@ namespace LostbeltTraveler.Globals.Instances.Items
             {
                 player.Lostbelt().wingsType = item.type;
             }
+            if (item.type == ItemID.SunStone && player.Lostbelt().daylightDisabledBuff)
+            {
+
+            }
             UpdateParryShield(item, player);
         }
         public override void UpdateVanity(Item item, Player player)

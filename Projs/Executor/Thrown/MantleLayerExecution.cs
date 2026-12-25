@@ -12,6 +12,7 @@ namespace LostbeltTraveler.Projs.Executor.Thrown
     public class MantleLayerExecution : LostbeltProjs
     {
         public override EnumDamageClass Category => EnumDamageClass.Executor;
+        public ref float GlowEdgeTime => ref Projectile.localAI[0];
         public override string Texture => GetInstance<MantleLayerProj>().Texture;
         public enum State
         {
@@ -94,6 +95,7 @@ namespace LostbeltTraveler.Projs.Executor.Thrown
         }
         private void DoReturn()
         {
+            GlowEdgeTime = Lerp(GlowEdgeTime, 0f, .2f/Projectile.MaxUpdates);
             Timer++;
             Projectile.scale = Lerp(Projectile.scale, 1f, 0.1f);
             Projectile.rotation += 0.2f;
@@ -118,12 +120,13 @@ namespace LostbeltTraveler.Projs.Executor.Thrown
 
                 if (!Projectile.MeetMaxUpdatesFrame(Timer, 27))
                 {
+                    GlowEdgeTime = Utils.GetLerpValue(0, Projectile.MaxUpdates * 27, Timer, true);
                     Projectile.position.X = Lerp(Projectile.position.X, CurTarget.position.X, 0.12f);
                     Projectile.rotation = Projectile.SpeedAffectRotation();
                     Projectile.velocity *= 0.92f;
                     Projectile.velocity.Y *= 1f;
                     if (Projectile.velocity.Y < 30f)
-                        Projectile.velocity.Y += 0.37f;
+                        Projectile.velocity.Y += 0.27f;
                     return;
                 }
                 StrikeAI(CurTarget);
@@ -133,6 +136,8 @@ namespace LostbeltTraveler.Projs.Executor.Thrown
         }
         private void StrikeAI(NPC CurTarget)
         {
+            if (GlowEdgeTime < .02f)
+                GlowEdgeTime = 0;
             //距离足够进直接修正这个速度
             if (Vector2.DistanceSquared(Projectile.Center, CurTarget.Center) < 70f * 70f)
             {
@@ -157,12 +162,15 @@ namespace LostbeltTraveler.Projs.Executor.Thrown
         {
             if (Projectile.IsOutScreen() || IsHit)
                 return;
-            if (Projectile.FinalUpdateNextBool())
-                new SmokeParticle(Projectile.Center.ToRandCirclePos(30), -Projectile.velocity.ToRandVelocity(ToRadians(10f), 1.2f, 1.8f), RandLerpColor(Color.OrangeRed, Color.DarkGray), 40, RandRotTwoPi, 1f, Main.rand.NextFloat(0.4f, 0.8f) * 0.42f, Main.rand.NextBool()).SpawnToNonPreMult();
-            if (Projectile.FinalUpdateNextBool())
-                new SmokeParticle(Projectile.Center.ToRandCirclePos(15), -Projectile.velocity.ToRandVelocity(ToRadians(10f), 1.2f, 1.8f), RandLerpColor(Color.OrangeRed, Color.DarkGray), 40, RandRotTwoPi, 1f, Main.rand.NextFloat(0.4f, 0.8f) * 0.32f, Main.rand.NextBool()).SpawnToNonPreMult();
-            if (Projectile.FinalUpdateNextBool(3))
-                new EmptyRing(Projectile.Center.ToRandCirclePos(15), -Projectile.velocity.ToRandVelocity(ToRadians(10f), 1.2f, 1.8f), RandLerpColor(Color.OrangeRed, Color.DarkOrange), 40, Main.rand.NextFloat(0.5f, 0.8f) * 0.30f, 1f, altRing: Main.rand.NextBool()).SpawnToNonPreMult();
+            if (AttackType != State.Return)
+            {
+                if (Projectile.FinalUpdateNextBool(3))
+                    new SmokeParticle(Projectile.Center.ToRandCirclePos(30), Projectile.velocity.ToRandVelocity(ToRadians(10f), 1.2f, 1.8f), RandLerpColor(Color.OrangeRed, Color.DarkGray), 40, RandRotTwoPi, 1f, Main.rand.NextFloat(0.4f, 0.8f) * 0.42f, Main.rand.NextBool()).SpawnToNonPreMult();
+                if (Projectile.FinalUpdateNextBool(3))
+                    new SmokeParticle(Projectile.Center.ToRandCirclePos(15), Projectile.velocity.ToRandVelocity(ToRadians(10f), 1.2f, 1.8f), RandLerpColor(Color.OrangeRed, Color.DarkGray), 40, RandRotTwoPi, 1f, Main.rand.NextFloat(0.4f, 0.8f) * 0.32f, Main.rand.NextBool()).SpawnToNonPreMult();
+                if (Projectile.FinalUpdateNextBool(3))
+                    new EmptyRing(Projectile.Center.ToRandCirclePos(15), -Projectile.velocity.ToRandVelocity(ToRadians(10f), 1.2f, 1.8f), RandLerpColor(Color.OrangeRed, Color.DarkOrange), 40, Main.rand.NextFloat(0.5f, 0.8f) * 0.30f, 1f, altRing: Main.rand.NextBool()).SpawnToNonPreMult();
+            }
         }
 
         private void UpdateNextAttack(State id)
@@ -214,16 +222,16 @@ namespace LostbeltTraveler.Projs.Executor.Thrown
                 d.scale *= Main.rand.NextFloat(1f, 1.3f);
                 d.noGravity = true;
             }
-            for (int i = 0; i < 16; i++)
+            for (int i = 0; i < 4; i++)
                 new ShinyCrossStar(target.ToRandCirclePos(8f), Projectile.velocity.ToRandVelocity(ToRadians(25f), 4.8f, 14f), RandLerpColor(Color.OrangeRed, Color.Orange), 40, RandRotTwoPi, 1f, Main.rand.NextFloat(0.5f, 0.8f), 0.2f).Spawn();
-            for (int i = 0; i < 16; i++)
+            for (int i = 0; i < 8; i++)
             {
                 Dust d = Dust.NewDustPerfect(target.ToRandCirclePos(8f), Main.rand.NextBool() ? DustID.Torch : DustID.YellowTorch);
                 d.velocity = Projectile.velocity.ToRandVelocity(ToRadians(25f), 4.8f, 16f);
                 d.scale *= Main.rand.NextFloat(1.2f, 1.8f) * 2f;
                 d.noGravity = true;
             }
-            for (int i = 0; i < 20; i++)
+            for (int i = 0; i < 8; i++)
                 new SmokeParticle(target.ToRandCirclePos(10f), Projectile.velocity.ToRandVelocity(ToRadians(20f), 4.7f, 18f), RandLerpColor(Color.OrangeRed, Color.Gray), 40, RandRotTwoPi, 1f, 0.24f, Main.rand.NextBool()).SpawnToPriorityNonPreMult();
         }
         public void UpdateAttackOnHit(NPC target)
@@ -281,6 +289,13 @@ namespace LostbeltTraveler.Projs.Executor.Thrown
             {
                 float ratios = ((float)i / (Projectile.oldPos.Length - 1));
                 Color lerpColor = Color.Lerp(Color.White, Color.Orange, ratios);
+                if (i == 0)
+                {
+                    for (int j = 0; j < 3; j++)
+                    {
+                        SB.Draw(tex, Projectile.oldPos[i] + ((TwoPi / 3f) * j).ToRotationVector2() * 1f + Projectile.PosToCenter(), null, Color.Orange.ToAddColor() * GlowEdgeTime * (1 - ratios), Projectile.oldRot[i], tex.Size() / 2f, Projectile.scale*1.12f, se, 0);
+                    }
+                }
                 SB.Draw(tex, Projectile.oldPos[i] + Projectile.PosToCenter(), null, lerpColor * (1 - ratios), Projectile.oldRot[i], tex.Size() / 2f, Projectile.scale, se, 0);
             }
             return false;

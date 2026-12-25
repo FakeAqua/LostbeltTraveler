@@ -8,8 +8,9 @@ BlackKeyExecutionBuff: {
 	Description:
 		'''
 		全面强化身体素质
-		增加{0}点代行者护甲穿透
-		减少{1}来犯伤害的伤害，触发时移除这个效果
+		承受伤害时治疗你自己
+		增加{0}点防御力
+		增加{1}的代行者伤害，暴击概率和暴击伤害
 		'''
 }
 
@@ -253,16 +254,17 @@ ArcBowBuff: {
 	Description:
 		'''
 		短暂强化你的肉体
-		减少25%来犯伤害的伤害，触发时移除这个效果
+		基于消耗的魔力值增加防御力
+		消耗的魔力越多，其防御力加成越高，持续时间越长
 		'''
 }
 
 RocketCharmBuff: {
-	DisplayName: 进攻强化
+	DisplayName: 以太修复
 	Description:
 		'''
-		以投影强化你的进攻力
-		额外增加{0}点代行者护甲穿透
+		用玛纳快速补充以太物质
+		以极高的频率提供治疗效果
 		'''
 }
 
@@ -354,4 +356,47 @@ EmberstarLashBuff: {
 RockSpineWhipBuff: {
 	// DisplayName: Rock Spine Whip Buff
 	// Description: Mods.LostbeltTraveler.Buffs.RockSpineWhipBuff.Description
+}
+
+DaylightDisabledBuff: {
+	DisableText: 已被{0}遮蔽太阳效果禁用
+	PanelDescription:
+		'''
+		拥有此效果时，玩家白天状态下
+		会对依赖于太阳才能发挥全部实
+		的敌人拥有最大的优势，但会禁
+		用玩家身上部分只有白天才能启
+		用的效果
+		'''
+	DisplayName: 遮蔽太阳
+	Description:
+		'''
+		今天的太阳看来提前落山了
+		对依赖于太阳才能发挥全部实力的敌人拥有最大的优势
+		但禁用自身部分白天才能启用的效果
+		'''
+}
+
+DivineKillerBuff: {
+	PanelDescription: 对具备神性的敌人造成的伤害乘算提升50%
+	DisplayName: 弑神者
+	Description: 对具备神性的敌人造成的伤害乘算提升50%
+}
+
+GiantKillerBuff: {
+	// PanelDescription: Mods.LostbeltTraveler.Buffs.GiantKillerBuff.PanelDescription
+	DisplayName: 巨人杀手
+	Description: 对体积巨大的敌人造成的伤害算提升50%
+}
+
+NightStatusBuff: {
+	// DisableText: Mods.LostbeltTraveler.Buffs.NightStatusBuff.DisableText
+	// PanelDescription: Mods.LostbeltTraveler.Buffs.NightStatusBuff.PanelDescription
+	// DisplayName: Night Status Buff
+	// Description: Mods.LostbeltTraveler.Buffs.NightStatusBuff.Description
+}
+
+MaterBuff: {
+	// DisplayName: Mater Buff
+	// Description: Mods.LostbeltTraveler.Buffs.MaterBuff.Description
 }

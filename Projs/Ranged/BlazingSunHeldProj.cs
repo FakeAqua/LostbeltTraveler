@@ -78,7 +78,6 @@ namespace LostbeltTraveler.Projs.Ranged
         }
         public override void ProjAI()
         {
-            UpdateBowStatment();
             UpdateDeadState();
             UpdateAttack();
             UpdatePlayerStatement();
@@ -105,11 +104,6 @@ namespace LostbeltTraveler.Projs.Ranged
             }
             ScarletSound(LostbeltSoundAssets.HymnFireball_Release, Projectile.Center, instances: 0, pitch: -.4f, pitchVariance: .1f);
             Timer = 0;
-        }
-
-        private void UpdateBowStatment()
-        {
-            //Projectile.velocity = Projectile.Center.GetNormalVector2(Main.MouseWorld);
         }
 
         public void UpdatePlayerStatement()

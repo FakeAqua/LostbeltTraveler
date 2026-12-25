@@ -418,3 +418,239 @@ HuntwitchLegs: {
 		增加{0}移动速度
 		'''
 }
+
+CapricornSummonerLegs: {
+	SetBonus:
+		'''
+		{0}召唤伤害
+		仆从攻击的敌人将附着摩羯座印记
+		'''
+	DisplayName: 摩羯座兽蹄
+	Tooltip:
+		'''
+		{0}仆从上限
+		增加{1}召唤伤害
+		'''
+}
+
+CapricornSummonerLegsAlt: {
+	SetBonus:
+		'''
+		增加{0}召唤伤害
+		鞭子挥舞速度{1}，鞭子攻击距离{2}
+		{3}哨兵上限
+		双击下键召唤一个摩羯座为你而战
+		'''
+	DisplayName: 摩羯座尾巴
+	Tooltip:
+		'''
+		可以提供游泳能力
+		减少{0}非召唤伤害
+		{1}仆从上限
+		'''
+}
+
+FloretProtectorExecutorHead: {
+	SetBonus:
+		'''
+		在你的周围生成草药，靠近时拾取，获得不同的效果
+		拾取时获得[ScarletBuff/LostbeltTraveler/HerbBagBuff]
+		[ScarletBuff/LostbeltTraveler/HerbBagBuff]存在期间，再次拾取草药不会刷新持续时间，但提供一定治疗
+		你可以按住Alt以查看拾取各类草药时提供的效果
+		'''
+	BuffDetail:
+		'''
+		{0}拾取太阳花时，{1}防御力，{2}生命恢复速度
+		已有[ScarletBuff/LostbeltTraveler/HerbBagBuff]时，{3}防御力，{4}生命恢复速度
+		{5}拾取月光花时，增加{6}伤害减免，对从背后来犯的攻击减少{7}伤害
+		已有[ScarletBuff/LostbeltTraveler/HerbBagBuff]时，增加{8}伤害减免，对从背后来犯的攻击减少{9}伤害
+		{10}拾取死亡草时，增加{11}伤害，{12}暴击概率
+		已有[ScarletBuff/LostbeltTraveler/HerbBagBuff]时，增加{13}伤害，{14}暴击概率
+		{15}拾取火焰花时，以每{16}帧1次的速度恢复生命值
+		已有[ScarletBuff/LostbeltTraveler/HerbBagBuff]时，以每{17}帧1次的速度恢复生命值
+		{18}拾取水叶草时，在承受伤害后，优先扣除玩家的魔力值，在触发后移除效果
+		已有[ScarletBuff/LostbeltTraveler/HerbBagBuff]时，其效果减弱{19}
+		{20}拾取闪耀根时，增加{21}挖掘速度，并获得洞穴勘探的所有效果
+		已有[ScarletBuff/LostbeltTraveler/HerbBagBuff]时，增加{22}挖掘速度
+		{23}拾取寒蝉棘时，以1/{24}的概率对敌人造成{25}伤害
+		已有[ScarletBuff/LostbeltTraveler/HerbBagBuff]时，以1/{24}的概率对敌人造成{26}伤害
+		'''
+	DisplayName: 护花者头盔
+	Tooltip:
+		'''
+		增加{0}代行者伤害
+		增加{1}代行者暴击概率
+		'''
+}
+
+PlaguebringerRangerHead: {
+	SetBonus:
+		'''
+		增加{0}远程暴击概率
+		使你免疫[ScarletDebuff/Terraria/Venom]，[ScarletDebuff/Terraria/Poisoned]与[ScarletDebuff/ContinentOfJourney/PlagueBuff]
+		远程攻击将施加[ScarletDebuff/Terraria/Poisoned]
+		远程暴击概率达到50%时，攻击额外施加[ScarletDebuff/Terraria/Venom]
+		远程暴击概率达到100%时，攻击额外施加[ScarletDebuff/ContinentOfJourney/PlagueBuff]
+		攻击造成暴击时将扩散瘟疫，并提升对命中的敌人承受的减益伤害
+		'''
+	DisplayName: 瘟疫使者骷髅头
+	Tooltip:
+		'''
+		增加{0}远程伤害
+		增加{1}远程暴击概率
+		'''
+}
+
+TimelessTravelerMagicHead: {
+	SetBonus:
+		'''
+		减少{0}魔力消耗
+		魔法攻击在你的周围点燃魂火
+		完全点亮所有魂火时，为你提供治疗
+		'''
+	DisplayName: 永恒旅人兜帽
+	Tooltip:
+		'''
+		{0}魔力上限，减少{1}魔力消耗
+		增加{2}魔法伤害，{3}魔法暴击概率
+		'''
+}
+
+WanderingMeleeHead: {
+	SetBonus:
+		'''
+		{0}生命恢复速度
+		增加{1}伤害减免
+		攻击命中会额外发射三枚治疗手里剑
+		'''
+	FlavorTooltips:
+		'''
+		……由于世界的错误走向，
+		出现不应该存在的东西，似乎理所当然。
+		'''
+	DisplayName: 浪人阵笠
+	Tooltip: 增加{0}近战暴击概率
+}
+
+CapricornSummonerBody: {
+	DisplayName: 摩羯座护胸
+	Tooltip:
+		'''
+		{0}仆从上限
+		增加{1}召唤伤害
+		'''
+}
+
+CapricornSummonerHead: {
+	DisplayName: 摩羯座头盔
+	Tooltip:
+		'''
+		{0}仆从上限
+		增加{1}召唤伤害
+		'''
+}
+
+FloretProtectorExecutorBody: {
+	DisplayName: 护花者衬衫
+	Tooltip: 增加{0}伤害
+}
+
+FloretProtectorExecutorLegs: {
+	DisplayName: 护花者裤子
+	Tooltip:
+		'''
+		增加{0}伤害
+		增加{1}暴击概率
+		增加{2}移动速度
+		'''
+}
+
+PlaguebringerRangerBody: {
+	DisplayName: 瘟疫使者斗篷
+	Tooltip:
+		'''
+		增加{0}远程伤害
+		增加{1}远程暴击概率
+		减少{2}弹药消耗
+		'''
+}
+
+PlaguebringerRangerLegs: {
+	DisplayName: 瘟疫使者便鞋
+	Tooltip:
+		'''
+		增加{0}远程暴击概率
+		增加{1}移动速度
+		'''
+}
+
+TimelessTravelerMagicBody: {
+	DisplayName: 永恒旅人斗篷
+	Tooltip: 增加{0}魔法暴击概率
+}
+
+TimelessTravelerMagicLegs: {
+	DisplayName: 永恒旅人鞋履
+	Tooltip:
+		'''
+		增加{0}魔法伤害
+		增加{1}移动速度
+		'''
+}
+
+WanderingMeleeBody: {
+	DisplayName: 浪人浴衣
+	Tooltip: 增加{0}近战伤害
+}
+
+WanderingMeleeLegs: {
+	DisplayName: 浪人木屐
+	Tooltip:
+		'''
+		增加{0}移动速度
+		增加{0}近战攻击速度
+		'''
+}
+
+CielArmorTeachMe: {
+	DisplayName: 希耶尔的眼镜
+	Tooltip: 你的攻击高概率即死小型敌人
+	SetBonus:
+		'''
+		使你能够操纵[i:RangerEmblem]远程职业的武器
+		增加{0}代行者伤害，{1}代行者暴击概率
+		增加{2}代行者暴击伤害
+		承受伤害时，以{3}清除自身{4}个可被护士移除的减益效果
+		这个减益效果同样包括[ScarletDebuff/Terraria/PotionSickness]
+		执行处决攻击后，为自身提供[ScarletBuff/LostbeltTraveler/BlackKeyExecutionBuff]
+		重复执行处决攻击不会刷新持续时间
+		在没有[ScarletBuff/LostbeltTraveler/BlackKeyExecutionBuff]时，自身处决进程叠加速率提升{5}
+		'''
+	PanelTooltips:
+		'''
+		代行者（弓） A
+		付与自身使用{0}远程职业的武器能力，
+		命中时判定为代行者伤害，同时付与自
+		身在手持远程职业武器时将代行者暴击
+		伤害加成转化为远程武器攻击速度加成
+		的效果
+		'''
+}
+
+CielArmorCiel: {
+	DisplayName: 希耶尔的高跟
+	Tooltip:
+		'''
+		自身生命值大于50%时，增加{0}暴击伤害
+		自身生命值为100%时，增加{0}暴击伤害
+		'''
+}
+
+CielArmorMiss: {
+	DisplayName: 希耶尔的外套
+	Tooltip:
+		'''
+		你的攻击无视敌人防御力
+		使你[ScarletBuff/LostbeltTraveler/AntiKnockbackBuff]
+		'''
+}

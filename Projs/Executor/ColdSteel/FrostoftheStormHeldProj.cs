@@ -210,17 +210,19 @@ namespace LostbeltTraveler.Projs.Executor.ColdSteel
                     Vector2 vel = Owner.velocity * Main.rand.NextFloat(0.1f, 1.5f) + dir * Main.rand.NextFloat(0.1f, 44f);
                     ECSParticle.SnowCloud(pos, vel * .05f, RandLerpColor(Color.Lerp(Color.SkyBlue, Color.WhiteSmoke, 0.5f), Color.RoyalBlue), 20, RandRotTwoPi, .150f + 0.050f * i, scale * (0.50f + i * 0.2f));
                 }
+                if(Main.rand.NextBool())
                 {
-                    Vector2 pos = Vector2.Lerp(Projectile.Center, Projectile.Center + tarPos.RotatedBy(TargetRotation) * 200, Main.rand.NextFloat(.01f, 1.08f));
+                    Vector2 pos = Vector2.Lerp(Projectile.Center, Projectile.Center + tarPos.RotatedBy(TargetRotation) * 180, Main.rand.NextFloat(.51f, 1f));
                     Vector2 dir = (pos - Projectile.Center).ToSafeNormalize(Vector2.UnitX);
                     Vector2 vel = Owner.velocity * 0.5f + dir.RotatedBy((PiOver2 + ToRadians(10)) * Owner.direction * (Flip.ToDirectionInt())) * Main.rand.NextFloat(12f, 20.5f);
-                    ECSParticle.HRShinyOrb(pos, vel, RandLerpColor(Color.RoyalBlue, Color.SkyBlue), 40, 1f, .1f * Projectile.scale * Main.rand.NextFloat(.8f, 1.1f), glowMult: .51f);
+                    ECSParticle.HRShinyOrb(pos, vel*.1f, RandLerpColor(Color.RoyalBlue, Color.SkyBlue), 20, 1f, .1f * Projectile.scale * Main.rand.NextFloat(.8f, 1.1f), glowMult: .51f);
                 }
+                if(Main.rand.NextBool())
                 {
-                    Vector2 pos = Vector2.Lerp(Projectile.Center, Projectile.Center + tarPos.RotatedBy(TargetRotation) * 200, Main.rand.NextFloat(.01f, .98f));
+                    Vector2 pos = Vector2.Lerp(Projectile.Center, Projectile.Center + tarPos.RotatedBy(TargetRotation) * 180, Main.rand.NextFloat(.51f, .98f));
                     Vector2 dir = (pos - Projectile.Center).ToSafeNormalize(Vector2.UnitX);
                     Vector2 vel = Owner.velocity * 0.5f + dir.RotatedBy(PiOver2 * Owner.direction * Flip.ToDirectionInt()) * Main.rand.NextFloat(5f, 9f);
-                    ECSParticle.ShinyCrossStarECS(pos, vel, RandLerpColor(Color.RoyalBlue, Color.SkyBlue), 30, 1f, Main.rand.NextFloat(.7f, 1.01f) * Projectile.scale * .75f, 0.2f);
+                    ECSParticle.ShinyCrossStarECS(pos, vel*.1f, RandLerpColor(Color.RoyalBlue, Color.SkyBlue), 20, 1f, Main.rand.NextFloat(.7f, 1.01f) * Projectile.scale * .75f, 0.2f);
                 }
             }
         }
@@ -302,9 +304,9 @@ namespace LostbeltTraveler.Projs.Executor.ColdSteel
             effect2.Parameters["OverlayColor"].SetValue(Color.White.ToVector4());
             effect2.CurrentTechnique.Passes[0].Apply();
             Texture2D texture2 = LostbeltModAssets.Noise_Misc.Value;
-            DrawSlash(texture2, Color.AliceBlue * .85f, 0.80f);
+            DrawSlash(texture2, Color.AliceBlue * .95f, 0.80f);
             texture2 = LostbeltModAssets.Noise_Aura.Value;
-            DrawSlash(texture2, Color.White * .90f, 0.75f);
+            DrawSlash(texture2, Color.White * .90f, 0.55f);
 
             texture2 = LostbeltModAssets.Texture_SwordSlash.Value;
             Effect effect3 = LostbeltShaderAssets.AlphaFadeNoiseColor;
@@ -314,8 +316,8 @@ namespace LostbeltTraveler.Projs.Executor.ColdSteel
             effect3.Parameters["UVMult"].SetValue(new Vector2(1f, 1f));
             effect3.Parameters["OverlayColor"].SetValue(Color.White.ToVector4());
             effect3.CurrentTechnique.Passes[0].Apply();
-            DrawSlash(texture2, Color.White * .5f, 0.64f);
-            DrawSlash(texture2, Color.RoyalBlue * .5f, 0.65f);
+            DrawSlash(texture2, Color.White * .95f, 0.90f);
+            DrawSlash(texture2, Color.RoyalBlue * .5f, 0.55f);
             LostbeltMethods.EndShaderAreaPixel();
         }
         private List<ScarletVertex> _vertexCache = new List<ScarletVertex>(); // 类级别缓存

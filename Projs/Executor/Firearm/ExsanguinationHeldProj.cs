@@ -87,6 +87,7 @@ namespace LostbeltTraveler.Projs.Executor.Firearm
                     Vector2 safedir = Projectile.rotation.ToRotationVector2();
                     Vector2 shootPos = Projectile.Center + safedir * 60f - (safedir.RotatedBy(PiOver2) * 5f * Projectile.direction);
                     Projectile proj = Projectile.NewProjectileDirect(Owner.GetSource_ItemUse(Owner.HeldItem), shootPos - safedir * 40f + safedir.RotatedBy(PiOver2 * i) * 7f * Main.rand.NextFloat(), safedir * 10f, bulletType, damage, Projectile.knockBack);
+                    proj.Lostbelt().countAsFirearm = true;
                     if (!homing)
                         proj.Lostbelt().HasExecutionMechanic = !Projectile.Lostbelt().ExecutionStrikeManual;
                 }

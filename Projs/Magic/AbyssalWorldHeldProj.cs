@@ -22,7 +22,6 @@ namespace LostbeltTraveler.Projs.Magic
         }
         public override void ProjAI()
         {
-            base.ProjAI();
         }
         public override bool PreDraw(ref Color lightColor)
         {

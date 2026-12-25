@@ -1,11 +1,9 @@
-﻿using ContinentOfJourney.Items.FielderSentries;
-using LostbeltTraveler.Core.ParticleECS;
+﻿using LostbeltTraveler.Core.ParticleECS;
 using LostbeltTraveler.Globals.Classes;
 using LostbeltTraveler.Globals.Database.Enums;
 using LostbeltTraveler.Globals.Graphics.Particles;
 using LostbeltTraveler.Items.Weapons.Ranged;
 using Terraria;
-using Terraria.GameContent;
 using Terraria.ID;
 
 namespace LostbeltTraveler.Projs.Ranged
@@ -32,8 +30,8 @@ namespace LostbeltTraveler.Projs.Ranged
         public override void ProjAI()
         {
             Timer++;
-            if(Timer>20)
-            Projectile.AffactedByGrav(1f, yMult: 1f, yAdd: 0.27f, maxGravSpeed: 57f);
+            if (Timer > 20)
+                Projectile.AffactedByGrav(1f, yMult: 1f, yAdd: 0.27f, maxGravSpeed: 57f);
             Projectile.rotation += 0.1f * (Projectile.velocity.X > 0).ToDirectionInt();
             if (Main.rand.NextBool(3))
                 ECSParticle.SmokeParticle(Projectile.Center.ToRandCirclePos(20), Projectile.velocity / 2, RandLerpColor(Color.DarkSeaGreen, Color.DarkOliveGreen), 40, RandRotTwoPi, 1f, .4f * GetScale(), false);
@@ -66,18 +64,18 @@ namespace LostbeltTraveler.Projs.Ranged
         }
         public override void OnKill(int timeLeft)
         {
-            ScarletSound(SoundID.Dig,Projectile.Center);
+            ScarletSound(SoundID.Dig, Projectile.Center);
             for (int i = 0; i < 18; i++)
             {
                 Vector2 pos = Projectile.Center;
-                Vector2 dVel = RandDirTwoPi* Main.rand.NextFloat(0.4f, 8.8f)*.72f;
+                Vector2 dVel = RandDirTwoPi * Main.rand.NextFloat(0.4f, 8.8f) * .72f;
                 new SmokeParticle(pos, dVel, RandLerpColor(Color.Olive, Color.LimeGreen), 40, RandRotTwoPi, 1f, 0.20f * Main.rand.NextFloat(0.50f, 1.1f), RandBoolen()).Spawn();
             }
             for (int i = 0; i < 18; i++)
             {
 
                 Vector2 pos = Projectile.Center;
-                Vector2 dVel = RandDirTwoPi* Main.rand.NextFloat(0.4f, 4.8f)*.72f;
+                Vector2 dVel = RandDirTwoPi * Main.rand.NextFloat(0.4f, 4.8f) * .72f;
                 new ShinyOrbHard(pos, dVel, RandLerpColor(Color.LimeGreen, Color.Olive), 40, Main.rand.NextFloat(0.4f, 0.8f)).Spawn();
             }
 
@@ -108,8 +106,8 @@ namespace LostbeltTraveler.Projs.Ranged
                     SB.EnterShaderArea();
                     Texture2D tex1 = LostbeltModAssets.Particle_OpticalLineGlow.Value;
                     Vector2 pos = Projectile.Center - Main.screenPosition;
-                    float rot = Main.GlobalTimeWrappedHourly * 0.32f + 0+oldRot;
-                    float ringScale = GetScale() * 0.18f * Projectile.scale*LostbeltMethods.GetSeperateProgress(OverallAlpha,.1f);
+                    float rot = Main.GlobalTimeWrappedHourly * 0.32f + 0 + oldRot;
+                    float ringScale = GetScale() * 0.18f * Projectile.scale * LostbeltMethods.GetSeperateProgress(OverallAlpha, .1f);
                     SB.FastDraw(tex1, pos, Color.Olive * .85f, rot, tex1.Size() / 2f, ringScale, 0);
                     SB.FastDraw(tex1, pos, Color.LimeGreen * .85f, rot + PiOver2, tex1.Size() / 2f, ringScale * .96f, 0);
                     tex1 = LostbeltModAssets.Particle_CrossGlow.Value;

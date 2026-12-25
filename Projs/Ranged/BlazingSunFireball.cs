@@ -62,7 +62,6 @@ namespace LostbeltTraveler.Projs.Ranged
                 Helper.UpdateAniState(0);
                 float ratios = EaseOutBack(Helper.GetAniProgress(0));
                 Vector2 targetPos = Owner.MountedCenter - Vector2.UnitY * Direction * 50f * ratios;
-                //Projectile.Opacity = Lerp(Projectile.Opacity, 1.01f, .2f);
                 Projectile.Center = targetPos;
             }
             else

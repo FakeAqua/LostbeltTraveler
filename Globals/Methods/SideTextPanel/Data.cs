@@ -9,4 +9,11 @@ namespace LostbeltTraveler.Globals.Methods.SideTextPanel
         //public int buffIcon = buffIcon;
         public Texture2D buffIcon = buffIcon;
     }
+    public struct SideTextColorData(Color backgroundColor = default, Color backgroundEdgeColor = default, Color titleEdgeColor = default, Color titleTextColor = default)
+    {
+        public Color BackgroundColor = backgroundColor;
+        public Color BackgroundEdgeColor = backgroundEdgeColor;
+        public Color TitleEdgeColor = titleEdgeColor;
+        public Color TitleTextColor = titleTextColor;
+    }
 }

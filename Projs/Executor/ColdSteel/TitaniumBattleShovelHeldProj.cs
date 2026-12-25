@@ -7,7 +7,6 @@ using LostbeltTraveler.Globals.Database.IDSets;
 using LostbeltTraveler.Globals.Executor;
 using LostbeltTraveler.Globals.Handlers;
 using LostbeltTraveler.Items.Weapons.Executor.ColdSteel;
-using LostbeltTraveler.Projs.General;
 using System.Collections.Generic;
 using Terraria;
 
@@ -55,11 +54,6 @@ namespace LostbeltTraveler.Projs.Executor.ColdSteel
             Helper.MaxProgress[0] = (int)(AttackSpeed * .60f);
             Helper.MaxProgress[1] = (int)(AttackSpeed * .40f);
             TargetRotation = Owner.Center.ToMouseVector2().ToRotation();
-            if (IsRightClick && Projectile.IsMe())
-            {
-                Projectile proj = Projectile.NewProjectileDirect(Projectile.GetSource_FromThis(), Projectile.Center, Projectile.velocity, ProjectileType<TitaniumBattleShovelMiningMechanic>(), 0, 0, Owner.whoAmI, Projectile.whoAmI);
-                MiningProj = proj;
-            }
         }
         public override void OnExecution()
         {

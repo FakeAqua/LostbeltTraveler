@@ -156,8 +156,6 @@ namespace LostbeltTraveler.Projs.Melee
             Projectile.scale = tarPos.Length();
             Projectile.rotation = tarPos.ToRotation() + TargetRotation;
 
-
-
             float armBeginAngle = -50f * Flip.ToDirectionInt();
             float armEndAngle = 35 * Flip.ToDirectionInt();
             float armRot = Helper.UpdateAngle(armBeginAngle, armEndAngle, Owner.direction, easedProgress);

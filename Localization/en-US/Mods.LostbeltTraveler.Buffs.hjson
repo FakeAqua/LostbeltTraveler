@@ -8,8 +8,9 @@ BlackKeyExecutionBuff: {
 	Description:
 		'''
 		Enhances your physical attributes
-		+{0} executor armor penetration
-		Reduces damage taken by {1}, removes this effect on trigger
+		Heal yourself on taking damage
+		{0} defense, {1} increased executor damage
+		{1} increased executor critical strike chance and critical strike damage
 		'''
 }
 
@@ -244,16 +245,17 @@ ArcBowBuff: {
 	Description:
 		'''
 		Briefly enhances your physique
-		Reduces taken damage by 25%, removes this effect on triggered
+		Increases your defense base on mana loss
+		The more mana lost, the higher defense bonus and the longer buff duration
 		'''
 }
 
 RocketCharmBuff: {
-	DisplayName: Offensive Enhancement
+	DisplayName: Aether Repairing
 	Description:
 		'''
-		Enhances your offensive power with a projection
-		+{0} executor armor penetration
+		Reparing Aether rapidly with Mana
+		Healing yourself at an insane rates
 		'''
 }
 
@@ -325,4 +327,35 @@ EmberstarLashBuff: {
 RockSpineWhipBuff: {
 	DisplayName: Rock Spine Whip Buff
 	Description: Mods.LostbeltTraveler.Buffs.RockSpineWhipBuff.Description
+}
+
+DaylightDisabledBuff: {
+	DisableText: Mods.LostbeltTraveler.Buffs.DaylightDisabledBuff.DisableText
+	PanelDescription: Mods.LostbeltTraveler.Buffs.DaylightDisabledBuff.PanelDescription
+	DisplayName: Daylight Disabled Buff
+	Description: Mods.LostbeltTraveler.Buffs.DaylightDisabledBuff.Description
+}
+
+DivineKillerBuff: {
+	PanelDescription: Mods.LostbeltTraveler.Buffs.DivineKillerBuff.PanelDescription
+	DisplayName: Divine Killer Buff
+	Description: Mods.LostbeltTraveler.Buffs.DivineKillerBuff.Description
+}
+
+GiantKillerBuff: {
+	PanelDescription: Mods.LostbeltTraveler.Buffs.GiantKillerBuff.PanelDescription
+	DisplayName: Giant Killer Buff
+	Description: Mods.LostbeltTraveler.Buffs.GiantKillerBuff.Description
+}
+
+NightStatusBuff: {
+	DisableText: Mods.LostbeltTraveler.Buffs.NightStatusBuff.DisableText
+	PanelDescription: Mods.LostbeltTraveler.Buffs.NightStatusBuff.PanelDescription
+	DisplayName: Night Status Buff
+	Description: Mods.LostbeltTraveler.Buffs.NightStatusBuff.Description
+}
+
+MaterBuff: {
+	DisplayName: Mater Buff
+	Description: Mods.LostbeltTraveler.Buffs.MaterBuff.Description
 }

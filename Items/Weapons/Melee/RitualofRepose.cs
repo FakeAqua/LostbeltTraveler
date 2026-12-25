@@ -1,5 +1,6 @@
 ﻿using ContinentOfJourney.Items;
 using ContinentOfJourney.Items.Material;
+using LostbeltTraveler.Buffs.Status;
 using LostbeltTraveler.Core.NetCode;
 using LostbeltTraveler.Core.ScreenEffect;
 using LostbeltTraveler.Globals.Database.IDSets;
@@ -48,6 +49,7 @@ namespace LostbeltTraveler.Items.Weapons.Melee
         public override void HoldItem(Player player)
         {
             player.longInvince = true;
+            player.AddBuff(BuffType<DivineKillerBuff>(), 2);
             ScreenDarknessSystem.AddScreenDarkness(0.80f, 10, 2, 5, player, easeOut: EaseInCubic, holdCondition: () => Main.LocalPlayer.IsHolding(Type));
             if (!player.IsOwnerSide())
                 return;

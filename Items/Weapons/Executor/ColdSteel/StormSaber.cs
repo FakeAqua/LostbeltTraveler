@@ -1,5 +1,6 @@
 ﻿using ContinentOfJourney.Items;
 using ContinentOfJourney.Items.Material;
+using LostbeltTraveler.Buffs.Status;
 using LostbeltTraveler.Globals.Database.Enums;
 using LostbeltTraveler.Globals.Database.IDSets;
 using LostbeltTraveler.Globals.Database.List;
@@ -30,6 +31,7 @@ namespace LostbeltTraveler.Items.Weapons.Executor.ColdSteel
             Item.knockBack = 4f;
             Item.SetUpRarityPrice(ItemRarityID.Green);
             Item.SetUpNoUseGraphicItem(true);
+            Item.Lostbelt().drawBuffIconAndDetail = true;
         }
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
         {
@@ -41,6 +43,10 @@ namespace LostbeltTraveler.Items.Weapons.Executor.ColdSteel
             ((StormSaberHeldProj)proj.ModProjectile).BeginTargetRotation = dir.ToRotation();
             ((StormSaberHeldProj)proj.ModProjectile).Flip = Main.rand.NextBool();
             return false;
+        }
+        public override void HoldItem(Player player)
+        {
+            player.AddBuff(BuffType<GiantKillerBuff>(), 2);
         }
         public override void AddRecipes()
         {

@@ -427,3 +427,8 @@ Tepeyollotl: {
 	DisplayName: Tepeyollotl
 	Tooltip: ""
 }
+
+FrostMoonShuriken: {
+	DisplayName: Frost Moon Shuriken
+	Tooltip: ""
+}

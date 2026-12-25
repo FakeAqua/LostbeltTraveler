@@ -6,7 +6,7 @@ using Terraria.ID;
 
 namespace LostbeltTraveler.Items.Weapons.Ranged
 {
-    public class VineStone:LostbeltWeapon
+    public class VineStone : LostbeltWeapon
     {
         public override EnumDamageClass Category => EnumDamageClass.Ranged;
         public override void ExSD()

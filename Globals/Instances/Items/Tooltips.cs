@@ -1,4 +1,5 @@
 using ContinentOfJourney.Items.Material;
+using LostbeltTraveler.Buffs.Status;
 using LostbeltTraveler.Globals.Configs;
 using LostbeltTraveler.Globals.Database.Enums;
 using LostbeltTraveler.Globals.Database.IDSets;
@@ -82,6 +83,12 @@ namespace LostbeltTraveler.Globals.Instances.Items
                 string pre = ScarletLocalText.GenericText.ModNamePrefix;
                 string value = pre + "\n" + ScarletLocalText.GenericText.SwitchTooltip;
                 tooltips.CreateTooltipDirect(value, Color.Lerp(Color.LawnGreen, Color.LightGreen, 0.5f));
+            }
+            if (LocalPlayer.Lostbelt().daylightDisabledBuff)
+            {
+                var ins = GetInstance<DaylightDisabledBuff>();
+                string value = ins.GetLocalization("DisableText").WithFormatArgs($"[i:{ins.FullName}").Value;
+                tooltips.CreateTooltipDirect(value, Color.IndianRed, Mod, "DisableName");
             }
 
             if (LocalPlayer.Lostbelt().terraRecipe)

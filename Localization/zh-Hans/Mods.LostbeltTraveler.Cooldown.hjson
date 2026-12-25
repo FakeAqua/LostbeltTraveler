@@ -22,3 +22,18 @@ VanguardEmblemCooldown: {
 	// Description: Mods.LostbeltTraveler.Cooldown.VanguardEmblemCooldown.Description
 	// DisplayName: Mods.LostbeltTraveler.Cooldown.VanguardEmblemCooldown.DisplayName
 }
+
+BattleContinueCooldown: {
+	Description:
+		'''
+		承受致死伤害时，以15点
+		生命值复活，这个效果在触发后
+		拥有10秒的冷却时间
+		'''
+	DisplayName: 战斗续行
+}
+
+RocketCharmCooldown: {
+	// Description: Mods.LostbeltTraveler.Cooldown.RocketCharmCooldown.Description
+	// DisplayName: Mods.LostbeltTraveler.Cooldown.RocketCharmCooldown.DisplayName
+}

@@ -203,6 +203,7 @@ namespace LostbeltTraveler.Projs.Executor.Firearm
 
             int damage = (int)(Projectile.originalDamage * Lerp(1f, 3f, HoldingProgress));
             Projectile proj = Projectile.NewProjectileDirect(Projectile.GetSource_FromThis(), pos, dir * 10f, type, damage, Projectile.knockBack, Projectile.owner);
+            proj.Lostbelt().countAsFirearm = true;
             proj.Lostbelt().HasExecutionMechanic = true;
             proj.scale = Lerp(1f, 1.13f, HoldingProgress);
             pos = Projectile.Center + offset;
@@ -273,6 +274,7 @@ namespace LostbeltTraveler.Projs.Executor.Firearm
             int type = ProjectileType<CaptainDeadBeardCannonRodeo>();
             int damage = (int)(Projectile.originalDamage * Lerp(1f, 3f, HoldingProgress));
             Projectile proj = Projectile.NewProjectileDirect(Projectile.GetSource_FromThis(), Projectile.Center, dir * 15f, type, damage, Projectile.knockBack, Projectile.owner);
+            proj.Lostbelt().countAsFirearm = true;
 
             if (HoldingProgress > .5f)
             {
@@ -290,7 +292,8 @@ namespace LostbeltTraveler.Projs.Executor.Firearm
             {
                 Vector2 skyPos = new Vector2(Owner.LocalMouseWorld().X + Main.rand.NextFloat(-250f, 251f), Owner.Center.Y - Main.rand.NextFloat(750f, 950f));
                 Vector2 skyVel = Vector2.UnitY.ToRandVelocity(ToRadians(5), 12f, 17f);
-                Projectile.NewProjectileDirect(Projectile.GetSource_FromThis(), skyPos, skyVel, ProjectileType<CaptainDeadBeardCannonRodeoSmall>(), Projectile.originalDamage, Projectile.knockBack, Projectile.owner);
+                Projectile proj2= Projectile.NewProjectileDirect(Projectile.GetSource_FromThis(), skyPos, skyVel, ProjectileType<CaptainDeadBeardCannonRodeoSmall>(), Projectile.originalDamage, Projectile.knockBack, Projectile.owner);
+                proj2.Lostbelt().countAsFirearm = true;
             }
 
             for (int i = 0; i < 16; i++)

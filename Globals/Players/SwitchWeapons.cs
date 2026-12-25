@@ -1,8 +1,6 @@
-﻿using ContinentOfJourney;
-using ContinentOfJourney.Items;
+﻿using ContinentOfJourney.Items;
 using LostbeltTraveler.Core.NetCode;
 using LostbeltTraveler.Globals.Graphics.Particles;
-using LostbeltTraveler.Items.Armor.ExecutorAlter;
 using LostbeltTraveler.Items.Weapons.Melee;
 using System.Collections.Generic;
 using System.Linq;
@@ -80,54 +78,6 @@ namespace LostbeltTraveler.Globals.Players
                 ReplaceWeaponsOnNeed(reverseWeapon, true);
                 return;
             }
-            if (SwitchArmorType(ownerItemType))
-                return;
-
-        }
-        public bool SwitchArmorType(int item)
-        {
-            if (!ArmorMaps.Contains(item))
-                return false;
-            if (DownedBossSystem.downedLifeGod)
-            {
-                switch (item)
-                {
-                    case ItemID.FloretProtectorHelmet:
-                        AlterArmorType(item, FloretProtectorHelmetAlter.Defense, false, ItemRarityID.Red);
-                        break;
-                    case ItemID.FloretProtectorChestplate:
-                        AlterArmorType(item, FlorectProtectorChestplateAlter.Defense, false, ItemRarityID.Red);
-                        break;
-                    case ItemID.FloretProtectorLegs:
-                        AlterArmorType(item, FlorectProtectorLegsAlter.Defense, false, ItemRarityID.Red);
-                        break;
-                }
-            }
-            return true;
-        }
-        private void AlterArmorType(int targetArmor, int defense = 0, bool vanity = true, int rarityID = -1)
-        {
-            Item targetItem = new Item();
-            bool favor = Player.HeldItem.favorited;
-            bool alterVersion = Player.HeldItem.Lostbelt().EnableExecutorVersion;
-            if (alterVersion)
-            {
-                targetItem.SetDefaults(targetArmor);
-            }
-            else
-            {
-                targetItem.SetDefaults(targetArmor);
-                targetItem.vanity = vanity;
-                targetItem.Lostbelt().EnableExecutorVersion = true;
-                targetItem.defense = defense;
-                targetItem.favorited = favor;
-                if (rarityID != -1)
-                    targetItem.rare = rarityID;
-            }
-            Player.inventory[Player.selectedItem] = targetItem;
-            SoundEngine.PlaySound(SoundID.ResearchComplete, Player.Center);
-            for (int i = 0; i < 20; i++)
-                new TurbulenceGlowOrb(Player.Center.ToRandCirclePos(30), 1.2f, Color.White, 45, 0.1f, RandRotTwoPi).Spawn();
 
         }
         private void ReplaceWeaponsOnNeed(int targetWeapons, bool alterPrefix)

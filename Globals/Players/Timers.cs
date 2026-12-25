@@ -70,6 +70,11 @@ namespace LostbeltTraveler.Globals.Players
                 if (bloodThornCrownHit > 0)
                     bloodThornCrownHit--;
             }
+            if (!arcBowTrigger && !Player.HasBuff<ArcBowBuff>())
+            {
+                arcBowAdding = 0;
+
+            }
             if (!Player.HasInnerCooldown(InnerCooldownType.OutlawSniperMulter))
                 outlawSniperStack = 0;
             if (!Player.HasBuff<CursedHeavy>() && desterrannachtStack > 0)

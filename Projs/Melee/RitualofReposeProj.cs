@@ -6,7 +6,6 @@ using LostbeltTraveler.Globals.Database.Enums;
 using LostbeltTraveler.Globals.Handlers;
 using LostbeltTraveler.Items.Weapons.Melee;
 using System;
-using System.Collections.Generic;
 using Terraria;
 
 namespace LostbeltTraveler.Projs.Melee
@@ -146,13 +145,6 @@ namespace LostbeltTraveler.Projs.Melee
                     BeginAppear = false;
                     BeginDisapper = true;
                     ScarletSound(LostbeltSoundAssets.Misc_ManaClearUse, Projectile.Center, volume: .65f, pitch: -.4f);
-                    //IdleTimer--;
-                    //if (IdleTimer <= 0)
-                    //{
-                    //    //死亡的时候给一个特效
-                    //    BeginAppear = false;
-                    //    BeginDisapper = true;
-                    //}
                 }
             }
             //挂载
@@ -216,15 +208,6 @@ namespace LostbeltTraveler.Projs.Melee
             LockDirection = Owner.direction;
             Owner.ChangeDir(LockDirection);
             TargetRotation = 0;
-        }
-
-        public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
-        {
-            base.OnHitNPC(target, hit, damageDone);
-        }
-
-        public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
-        {
         }
         public BlendState BlendState => BlendState.Additive;
         public ScarletDrawLayer LayerToRenderTo => ScarletDrawLayer.BeforeDusts;

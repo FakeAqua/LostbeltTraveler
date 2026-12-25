@@ -192,13 +192,15 @@ ConceptualBlackKey: {
 	DisplayName: Conceptual Black Key
 	Tooltip:
 		'''
-		{0} increased executor damage and critical strike chance
-		{1} increased executor critical strike damage
-		+{2} executor armor penetration
-		Grants[ScarletBuff/LostbeltTraveler/BlackKeyExecutionBuff] for {3} seconds on execution strike
-		Repeatedly triggering execution strike does not refresh the duration
-		Restore {4} health while taking damage
-		Extends invincibility frames after taking damage
+		{0} increased executor damage, {1} critical strike chance
+		{2} increased executor critical strike damage
+		[i:CrossNecklace]
+		Restoresw mana on executor hit
+		Triggering execution strike will clear your mana, and grants[ScarletBuff/LostbeltTraveler/ArcBowBuff]
+		Repeatly triggering execution strike will refresh [ScarletBuff/LostbeltTraveler/ArcBowBuff]
+		Grants[ScarletBuff/LostbeltTraveler/RocketCharmBuff] on triggering execution strike while below 30% health
+		This effect has 45 seconds cooldown
+		+4 HP/s life regen speed on effect cooldown
 		"Executor, praise the Lord"
 		'''
 }
@@ -207,9 +209,12 @@ ArcBow: {
 	DisplayName: Arc Bow
 	Tooltip:
 		'''
-		Restore {0} health while taking damage
-		Grants[ScarletBuff/LostbeltTraveler/ArcBowBuff] for {1} seconds
-		Repeatedly triggering execution strike does not refresh the duration
+		Restores mana on executor hit
+		Triggering execution strike will clear your mana rapidly, and grants[ScarletBuff/LostbeltTraveler/ArcBowBuff]
+		Grants defense bonus while[ScarletBuff/LostbeltTraveler/ArcBowBuff] is activating
+		The more mana you cost, the more defense bonus and buff duration you grants
+		defense bonus will be reduced by 75% if you have [ScarletDebuff/Terraria/PotionSickness]
+		Repeatly triggering exaecution strike will refresh [ScarletBuff/LostbeltTraveler/ArcBowBuff]
 		'''
 }
 
@@ -217,9 +222,12 @@ MachineGunTalisman: {
 	DisplayName: Machinegun Talisman
 	Tooltip:
 		'''
-		Restore {0} health while taking damage
-		Grants[ScarletBuff/LostbeltTraveler/ArcBowBuff] for {1} seconds
-		Repeatedly triggering execution strike does not refresh the duration
+		Restores mana on executor hit
+		Triggering execution strike will clear your mana rapidly, and grants[ScarletBuff/LostbeltTraveler/ArcBowBuff]
+		Grants defense bonus while[ScarletBuff/LostbeltTraveler/ArcBowBuff] is activating
+		The more mana you cost, the more defense bonus and buff duration you grants
+		defense bonus will be reduced by 50% if you have [ScarletDebuff/Terraria/PotionSickness]
+		Repeatly triggering exaecution strike will refresh [ScarletBuff/LostbeltTraveler/ArcBowBuff]
 		'''
 }
 
@@ -227,9 +235,9 @@ RocketCharm: {
 	DisplayName: Rocket Charm
 	Tooltip:
 		'''
-		+{0} executor armor penetration
-		Grants[ScarletBuff/LostbeltTraveler/ArcBowBuff] for {1} seconds
-		Repeatedly triggering execution strike does not refresh the duration
+		Grants[ScarletBuff/LostbeltTraveler/RocketCharmBuff] on triggering execution strike while below 15% health
+		This effect has 60 seconds cooldown
+		+2 HP/s life regen speed on effect cooldown
 		'''
 }
 

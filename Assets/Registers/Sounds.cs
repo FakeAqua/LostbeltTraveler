@@ -31,6 +31,8 @@ namespace LostbeltTraveler.Assets.Registers
         public static SoundStyle EndlessWar_SmashReady => new SoundStyle($"{SoundsPath}{nameof(EndlessWar_SmashReady)}");
         public static SoundStyle EndlessWar_SmashSwing => new SoundStyle($"{SoundsPath}{nameof(EndlessWar_SmashSwing)}");
         public static SoundStyle EndlessWar_MinionReady => new SoundStyle($"{SoundsPath}{nameof(EndlessWar_MinionReady)}");
+        public static SoundStyle EndlessWar_SoulStream => new SoundStyle($"{SoundsPath}{nameof(EndlessWar_SoulStream)}");
+        public static SoundStyle EndlessWar_SoulStreamCharge => new SoundStyle($"{SoundsPath}{nameof(EndlessWar_SoulStreamCharge)}");
         public static SoundStyle Misc_ManaStrike => new SoundStyle($"{SoundsPath}{nameof(Misc_ManaStrike)}");
         public static SoundStyle Misc_ManaTransform => new SoundStyle($"{SoundsPath}{nameof(Misc_ManaTransform)}");
 

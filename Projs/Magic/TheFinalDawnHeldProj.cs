@@ -18,14 +18,10 @@ namespace LostbeltTraveler.Projs.Magic
         public override EnumDamageClass Category => EnumDamageClass.Magic;
         public ref float Timer => ref Projectile.ai[0];
         public ref float GhostSummonTime => ref Projectile.ai[1];
-        public ref float WindTimer => ref Projectile.localAI[0];
         public float MaxSummonTime => Projectile.MaxUpdates * 10f;
         public float OverallGhostSummonProgress => Utils.GetLerpValue(0, MaxSummonTime, GhostSummonTime, true);
-        public float OverallAnimationProgress => Utils.GetLerpValue(0, AttackSpeed, Timer, true);
-        public bool DawnMode = false;
         public AnimationStruct Helper = new(5);
         public float TargetRotation = 0;
-        public float EndAngle = 0;
 
         public override void ExSD()
         {
@@ -73,8 +69,6 @@ namespace LostbeltTraveler.Projs.Magic
                     else
                         drawPosition += new Vector2(-5, 0).RotatedBy(Projectile.rotation);
                     drawPosition += Projectile.rotation.ToRotationVector2() * 75;
-                    //ECSParticle.CrossGlow(drawPosition, Color.White, 40, 1, 1, .2f);
-                    Vector2 spawnPos = drawPosition;
                     float centerGlowScale = .362f;
                     ECSParticle.CrossGlow(drawPosition, Color.DarkOrange, 45, 1, centerGlowScale);
                     ECSParticle.CrossGlow(drawPosition, Color.OrangeRed, 45, 1, centerGlowScale * .98f);
@@ -138,6 +132,7 @@ namespace LostbeltTraveler.Projs.Magic
                         ScarletSound(LostbeltSoundAssets.Misc_MagicStaffFire, Projectile.Center, .25f, 1, .4f);
                         Projectile proj = Projectile.NewProjectileDirect(Projectile.GetSource_FromThis(), Owner.LocalMouseWorld(), Vector2.Zero, ProjectileType<TheFinalDawnSun>(), Projectile.damage, Projectile.knockBack, Projectile.owner);
                     }
+
                     {
                         float centerGlowScale = .462f;
                         Vector2 drawPosition = Owner.LocalMouseWorld();
@@ -195,7 +190,6 @@ namespace LostbeltTraveler.Projs.Magic
             Owner.ChangeDir(Projectile.XSignValue(Owner.LocalMouseWorld()));
             Owner.itemTime = Owner.itemAnimation = 2;
             Projectile.spriteDirection = Projectile.direction = Owner.direction;
-            //Projectile.rotation = Owner.ToMouseVector2().ToRotation();
             Owner.heldProj = Projectile.owner;
         }
         public float ArmRotationSet => (Projectile.direction > 0 ? ToRadians(60) : ToRadians(-60)) + Projectile.rotation - PiOver2;

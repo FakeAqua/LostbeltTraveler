@@ -12,7 +12,7 @@ namespace LostbeltTraveler.Items.Weapons.Magic
         {
             Item.SetUpNoUseGraphicItem(true);
             Item.SetUpRarityPrice(ItemRarityID.Orange);
-            Item.SetUpDamageItem(30,.5f,45,45);
+            Item.SetUpDamageItem(30, .5f, 45, 45);
             Item.useStyle = ItemUseStyleID.Swing;
             Item.shoot = ProjectileType<VineNecklaceHeldProj>();
             Item.shootSpeed = 16;

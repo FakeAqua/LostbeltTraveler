@@ -2,6 +2,7 @@
 using LostbeltTraveler.Globals.Database.List;
 using LostbeltTraveler.Globals.Executor;
 using LostbeltTraveler.Items.Armor.Gunwitch;
+using LostbeltTraveler.Items.Materials;
 using Terraria;
 using Terraria.ID;
 using Terraria.Localization;
@@ -35,6 +36,7 @@ namespace LostbeltTraveler.Items.Armor.Huntwitch
         {
             CreateRecipe().
                 AddIngredient<GunwitchLegs>().
+                AddIngredient<DisasterEssence>(10).
                 AddIngredient(ItemID.DefenderMedal, 50).
                 AddTile(TileID.WorkBenches).
                 DisableDecraft().

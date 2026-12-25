@@ -64,27 +64,25 @@ namespace LostbeltTraveler.Projs.Executor.Firearm
             else
             {
                 ScarletSound(LostbeltSoundAssets.Misc_Pistol, Projectile.Center, 0.13f, 0, .2f, 0.1f);
-                //ScarletSound(LostbeltSoundAssets.Misc_Pistol, Projectile.Center, .75f, 1, -.2f, 0.1f);
-                //ScreenShakeSystem.AddScreenShakes(pos, 5, 5, -Projectile.SafeDirByRot().ToRotation(), 0, true, easingFunc: EaseOutExpo);
                 proj.Lostbelt().HasExecutionMechanic = true;
             }
 
             pos = Projectile.Center + offset;
             //震屏，粒子特效
-            Vector2 particleOffset = new Vector2(0, 0 * Projectile.direction).RotatedBy(Projectile.rotation);
-            for (int i = 0; i < 15; i++)
+            Vector2 particleOffset = new Vector2(30, 0 * Projectile.direction).RotatedBy(Projectile.rotation);
+            for (int i = 0; i < 5; i++)
             {
                 Vector2 pos2 = pos.ToRandCirclePos(8);
-                Vector2 vel = Projectile.SafeDirByRot().ToRandVelocity(ToRadians(10), .1f, 10.6f);
+                Vector2 vel = Projectile.SafeDirByRot().ToRandVelocity(ToRadians(10), .1f, 8.6f);
                 float scale = Projectile.scale * Main.rand.NextFloat(.95f, 1.15f) * 0.28f;
                 int timeLeft = Main.rand.Next(30, 45);
                 ECSParticle.ShinyCrossStarSmall(pos2, vel, RandLerpColor(Color.LightGoldenrodYellow, Color.Gold), timeLeft, 1, scale, Main.rand.NextFloat(-.1f, .1f));
             }
-            for (int i = 0; i < 10; i++)
+            for (int i = 0; i < 5; i++)
             {
                 bool alt = Main.rand.NextBool();
                 BlendState bs = alt ? BlendState.Additive : BlendState.AlphaBlend;
-                ECSParticle.SmokeParticle(pos, dir.ToRandVelocity(ToRadians(10), 0.1f, 12.4f), RandLerpColor(Color.Gold, Color.LightGoldenrodYellow), Main.rand.Next(45, 65), RandRotTwoPi, 1, 0.21f * Main.rand.NextFloat(.95f, 1.25f), alt, bs);
+                ECSParticle.SmokeParticle(pos, dir.ToRandVelocity(ToRadians(10), 0.1f, 4.4f), RandLerpColor(Color.Gold, Color.LightGoldenrodYellow), Main.rand.Next(45, 65), RandRotTwoPi, 1, 0.21f * Main.rand.NextFloat(.95f, 1.25f), alt, bs);
             }
 
         }

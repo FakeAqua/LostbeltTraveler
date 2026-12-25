@@ -27,6 +27,7 @@ namespace LostbeltTraveler.Globals.Instances.Projs
         /// </summary>
         public bool AddExecutionHit = false;
         public bool DefenderBuff = false;
+        public bool countAsFirearm = false;
         public float[] ExtraAI = new float[10];
         public NPC CurStoredTarget = null;
 

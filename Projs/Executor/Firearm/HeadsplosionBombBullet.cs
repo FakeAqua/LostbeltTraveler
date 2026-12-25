@@ -36,10 +36,8 @@ namespace LostbeltTraveler.Projs.Executor.Firearm
         {
             Projectile.rotation = Projectile.velocity.ToRotation();
             Projectile.AffactedByGrav(velMult: .985f, yMult: 1.0f, yAdd: 0.13f, maxGravSpeed: 45);
-            if (Main.rand.NextBool(8))
-                ECSParticle.TurbulenceShinyOrb(Projectile.Center.ToRandCirclePos(8), 0.6f, RandLerpColor(Color.Goldenrod, Color.DarkGoldenrod), 45, 1, 0.11f * Main.rand.NextFloat(.9f, 1.1f), glowMult: .45f);
-            if (Main.rand.NextBool(8))
-                ECSParticle.ShinyCrossStarSmall(Projectile.Center.ToRandCirclePosEdge(8), Projectile.velocity / 8f, RandLerpColor(Color.LightGoldenrodYellow, Color.DarkGoldenrod), 45, 1, Main.rand.NextFloat(.9f, 1.1f) * .3f);
+            if (Main.rand.NextBool(18))
+                ECSParticle.ShinyCrossStarSmall(Projectile.Center.ToRandCirclePosEdge(8), Projectile.velocity, RandLerpColor(Color.LightGoldenrodYellow, Color.DarkGoldenrod), 20, 1, Main.rand.NextFloat(.9f, 1.1f) * .3f);
             Timer++;
         }
         public override bool? CanHitNPC(NPC target)
@@ -57,7 +55,7 @@ namespace LostbeltTraveler.Projs.Executor.Firearm
                     Projectile proj2 = Projectile.NewProjectileDirect(Projectile.GetSource_FromThis(), Projectile.Center, (-Vector2.UnitY).ToRandVelocity(ToRadians(30), 8f, 17f), ProjectileType<HeadsplosionBombBullet>(), Projectile.damage / 2, Projectile.knockBack, Owner.whoAmI);
                 }
             }
-            for (int i = 0; i < 18; i++)
+            for (int i = 0; i < 9; i++)
             {
                 Vector2 pos2 = pos.ToRandCirclePos(8);
                 Vector2 vel = Projectile.SafeDirByRot().ToRandVelocity(ToRadians(15), .1f, 1.6f);
@@ -65,13 +63,13 @@ namespace LostbeltTraveler.Projs.Executor.Firearm
                 int time = Main.rand.Next(30, 45);
                 ECSParticle.ShinyCrossStarECS(pos2, RandVelTwoPi(0, 8), RandLerpColor(Color.Goldenrod, Color.DarkGoldenrod), time, 1, scale);
             }
-            for (int i = 0; i < 18; i++)
+            for (int i = 0; i < 9; i++)
             {
                 ECSParticle.HRShinyOrb(pos, RandVelTwoPi(0, 8), RandLerpColor(Color.Goldenrod, Color.DarkGoldenrod), 40, 1, Main.rand.NextFloat(.9f, 1.1f) * .10f, .4f);
             }
             float crossGlowScale = .14f;
             ECSParticle.CrossGlow(pos, Color.Gold, 40, 1, crossGlowScale, .2f);
-            ECSParticle.CrossGlow(pos, Color.LightGoldenrodYellow, 40, 1, crossGlowScale * .98f, .2f);
+            ECSParticle.CrossGlow(pos, Color.LightGoldenrodYellow, 40, .5f, crossGlowScale * .98f, .2f);
             ECSParticle.CrossGlow(pos, Color.White, 40, 1, crossGlowScale * .95f, .2f);
         }
         public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
@@ -99,7 +97,7 @@ namespace LostbeltTraveler.Projs.Executor.Firearm
             DeepGlow.SubmitCustomGlow(() =>
             {
                 SB.EnterShaderArea(SpriteSortMode.Immediate, BlendState.NonPremultiplied);
-                DrawTrails(LostbeltModAssets.Trail_TerraRayFlow.Texture, Color.Goldenrod, 1.2f);
+                DrawTrails(LostbeltModAssets.Trail_TerraRayFlow.Texture, Color.Goldenrod*.8f, 1.2f);
             });
             SB.EndShaderArea();
             SB.FastDraw(tex, drawPosition, Color.Yellow, drawRotation, tex.Size() / 2f, Projectile.scale, se);

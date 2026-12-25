@@ -55,10 +55,6 @@ namespace LostbeltTraveler.Globals.Configs
         [DefaultValue(1f)]
         public float ModSFXVolume { get; set; }
         [BackgroundColor(211, 211, 211, 192)]
-        [Range(0f, 1f)]
-        [DefaultValue(1f)]
-        public float TextboxSize { get; set; }
-        [BackgroundColor(211, 211, 211, 192)]
         [DefaultValue(false)]
         public bool UseDefaultFont { get; set; }
         [BackgroundColor(211, 211, 211, 192)]

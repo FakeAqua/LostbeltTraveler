@@ -89,19 +89,6 @@ namespace LostbeltTraveler.Projs.Melee
             if (Projectile.GetTargetSafe(out NPC target, searchDistance: 600f, canPassWall: true))
                 Projectile.HomingTarget(target.Center, -1f, 16f, 20f, 10f);
         }
-
-        public override bool? CanHitNPC(NPC target)
-        {
-            return base.CanHitNPC(target);
-        }
-        public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
-        {
-            base.OnHitNPC(target, hit, damageDone);
-        }
-        public override bool? CanDamage()
-        {
-            return base.CanDamage();
-        }
         public override bool PreDraw(ref Color lightColor)
         {
             if (LostbeltMethods.OutOffScreen(Projectile.Center))

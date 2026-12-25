@@ -1,18 +1,15 @@
 ﻿using ContinentOfJourney;
 using LostbeltTraveler.Buffs.Debuffs;
-using LostbeltTraveler.Buffs.GoodBuffs;
 using LostbeltTraveler.Globals.Database.IDSets;
 using LostbeltTraveler.Globals.Executor;
 using LostbeltTraveler.Globals.Handlers;
 using LostbeltTraveler.Globals.Players;
 using LostbeltTraveler.Globals.Players.InnerCooldown.Methods;
-using LostbeltTraveler.Items.Accessories;
 using LostbeltTraveler.Items.Armor.WesternBoy;
-using LostbeltTraveler.Items.Weapons.Executor.Assistance;
+using LostbeltTraveler.Items.Weapons.Executor.Thrown;
 using LostbeltTraveler.Projs;
 using LostbeltTraveler.Projs.Executor.Assistance;
 using LostbeltTraveler.Projs.General;
-using System.Linq;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -24,10 +21,15 @@ namespace LostbeltTraveler.Globals.Instances.Projs
         public bool HasCreatedProj = false;
         public override void ModifyHitNPC(Projectile projectile, NPC target, ref NPC.HitModifiers modifiers)
         {
-            if (ScarletProjIDSets.GiantKiller[projectile.type] && ScarletNPCIDSets.Giant[target.type])
-            {
-                modifiers.FinalDamage *= BalacingHandler.GiantKillerDamageMult;
-            }
+            float finalDamage = 1f;
+            Player p = Main.player[projectile.owner];
+            if (ScarletNPCIDSets.Giant[target.type] && p.Lostbelt().giantKillerBuff)
+                finalDamage += BalacingHandler.GiantKillerDamageMult;
+            if (ScarletNPCIDSets.DivineNPC[target.type] && p.Lostbelt().divineKillerBuff)
+                finalDamage += BalacingHandler.DivineKillerDamageMult;
+            if (ScarletNPCIDSets.DaytimeBoss[target.type] && Main.dayTime && p.Lostbelt().daylightDisabledBuff)
+                finalDamage += BalacingHandler.DaytimeDisableBossDamageMult;
+            modifiers.FinalDamage *= finalDamage;
         }
         public override void OnHitNPC(Projectile projectile, NPC target, NPC.HitInfo hit, int damageDone)
         {
@@ -49,7 +51,6 @@ namespace LostbeltTraveler.Globals.Instances.Projs
                     AddExecutionHit = true;
             }
             HandleMaidReaperOnHit(Owner, projectile, target);
-            HandleBlackKeyOnHit(Owner);
             if (projectile.DamageType.CountsAsClass<ExecutorDamageClass>())
             {
                 if (Owner.Lostbelt().KnifeMarkIndex == ProjectileType<TearEyeMark>())
@@ -104,13 +105,6 @@ namespace LostbeltTraveler.Globals.Instances.Projs
             if (!owner.HeldItem.IsExecutorWeapon())
                 return;
 
-            foreach (var keys in usPlayer.ExecutionListStored.Keys.ToList())
-            {
-                if (LostbeltMethods.CheckExecuteTypes(keys, ExecutorWeaponType.Assistance))
-                {
-                    owner.AddExecutionTimeDirectly(keys, 1 * usPlayer.pendantLevel);
-                }
-            }
         }
 
         public void HandleCowboy(Player Owner, NPC target)
@@ -126,33 +120,6 @@ namespace LostbeltTraveler.Globals.Instances.Projs
             }
         }
 
-        public void HandleBlackKeyOnHit(Player owner)
-        {
-            bool isBlackKey = owner.Lostbelt().blackKeyDoT;
-            if (!ExecutionStrike)
-                return;
-            if (isBlackKey)
-            {
-                if (!owner.HasBuff<BlackKeyExecutionBuff>())
-                    owner.AddBuff(BuffType<BlackKeyExecutionBuff>(), GetSeconds(ConceptualBlackKey.BuffTime));
-            }
-            else
-            {
-                if (owner.Lostbelt().arcBowLevel > 0)
-                {
-                    if (!owner.HasBuff<ArcBowBuff>())
-                        owner.AddBuff(BuffType<ArcBowBuff>(), GetSeconds(ConceptualBlackKey.BuffTime));
-                    if (owner.Lostbelt().blackKeyDefenseBuff != 0)
-                        //对的没错，这个鬼东西的减防数据存在了玩家类里面。
-                        owner.Lostbelt().blackKeyDefenseTrigger = true;
-                }
-                if (owner.Lostbelt().rocketCharmLevel > 0)
-                {
-                    if (!owner.HasBuff<RocketCharmBuff>())
-                        owner.AddBuff(BuffType<RocketCharmBuff>(), GetSeconds(ConceptualBlackKey.BuffTime));
-                }
-            }
-        }
         public void HandleMaidReaperOnHit(Player owner, Projectile proj, NPC target)
         {
             if (owner.Lostbelt().maidReaperArmor && target.IsLegal())

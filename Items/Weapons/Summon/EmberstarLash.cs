@@ -7,7 +7,7 @@ using Terraria.ID;
 
 namespace LostbeltTraveler.Items.Weapons.Summon
 {
-    public class EmberstarLash:LostbeltWeapon
+    public class EmberstarLash : LostbeltWeapon
     {
         public override EnumDamageClass Category => EnumDamageClass.Summon;
         public override void SetStaticDefaults()

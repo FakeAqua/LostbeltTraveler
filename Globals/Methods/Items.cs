@@ -20,7 +20,7 @@ namespace LostbeltTraveler.Globals.Methods
             item.rare = rarityID;
             item.value = LostbeltShopPrice.ConvertedToValue(rarityID);
         }
-        public static void SetUpDamageItem(this Item item, int damage, float kb=0.5f,int useTime = 30, int useAnimation = -1)
+        public static void SetUpDamageItem(this Item item, int damage, float kb = 0.5f, int useTime = 30, int useAnimation = -1)
         {
             if (useAnimation == -1)
                 item.useAnimation = useTime;
@@ -113,7 +113,7 @@ namespace LostbeltTraveler.Globals.Methods
         /// <br>分配规律为，头部部件总会比胸甲部件少totalDefense/3*.6f的防御，而护腿部件比胸甲部件少TotalDefense/3*.3f的防御</br>
         /// <br>最后这几个相加起来，便是总的totalDefense防御力</br>
         /// <br>其返回至为你根据type的输入后分配给单个部件的护甲值，其中type = 0时为头盔，type = 1时为胸甲, type =2时为护腿</br>
-        /// <br>这个方法在护甲部件防御值足够大（至少大于15点）的时候使用才比较合适，小防御不需要经过这个也不用大惊小怪</br>
+        /// <br>这个方法在护甲部件防御值足够大（至少大于15点）的时候使用才比较合适，小防御不需要经过这个以避免一些大惊小怪的Bug</br>
         /// </summary>
         /// <param name="item"></param>
         /// <param name="totalDefense"></param>

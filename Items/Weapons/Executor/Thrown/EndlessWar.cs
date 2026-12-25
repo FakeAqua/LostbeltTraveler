@@ -1,47 +1,55 @@
-﻿using LostbeltTraveler.Globals.Database.Enums;
+﻿using LostbeltTraveler.Buffs.Status;
+using LostbeltTraveler.Globals.Database.Enums;
 using LostbeltTraveler.Globals.Database.IDSets;
 using LostbeltTraveler.Globals.Database.List;
 using LostbeltTraveler.Globals.Executor;
+using LostbeltTraveler.Globals.Methods.SideTextPanel;
 using LostbeltTraveler.Items.Materials;
-using System.Collections.Generic;
+using LostbeltTraveler.Projs.Executor.Thrown;
 using Terraria;
+using Terraria.DataStructures;
 using Terraria.ID;
-using Terraria.ModLoader;
 
 namespace LostbeltTraveler.Items.Weapons.Executor.Thrown
 {
     public class EndlessWar : ExecutorWeaponClass
     {
-        public override bool IsLoadingEnabled(Mod mod)
-        {
-            return false;
-        }
-
         public override float ExecutionStrikeDamageMult => 1.0f;
-        public override int ExecutionProgress => 15;
+        public override int ExecutionProgress => 50;
         public override ExecutorWeaponType ExecutorWeaponType => ExecutorWeaponType.Throw;
+        protected override SideTextColorData ShinyColorData => SideTextPresets.StardustSideText;
         public override void ExSSD()
         {
-            LostbeltList.ShinyRarityItemDictionary.Add(Type, ShinyRarityType.Matter);
+            LostbeltList.ShinyRarityItemDictionary.Add(Type, ShinyRarityType.StardustFancy);
+            ScarletItemIDSets.ForceToTacticalExecute[Type] = true;
             ScarletItemIDSets.GrantsBoosterAfterSon[Type] = true;
         }
         public override void ExSD()
         {
-            Item.width = Item.height = 120;
-            Item.damage = 1547;
-            Item.useTime = Item.useAnimation = 10;
-            Item.useStyle = ItemUseStyleID.Swing;
-            Item.UseSound = SoundID.Item1;
-            Item.knockBack = 12f;
-            Item.noUseGraphic = true;
-            Item.noMelee = true;
+            Item.SetUpNoUseGraphicItem(true);
+            Item.SetUpDamageItem(1556, 2);
             Item.SetUpRarityPrice(ItemRarityID.Red);
-            Item.Lostbelt().NotFinished = true;
-            Item.shootSpeed = 16;
+            Item.Lostbelt().drawBuffIconAndDetail = true;
+            Item.Lostbelt().drawFlavorTooltip = true;
+            Item.useStyle = ItemUseStyleID.Swing;
+            Item.shoot = ProjectileType<EndlessWarProj>();
+            Item.shootSpeed = 21;
         }
-        public override void ExModifyTooltips(List<TooltipLine> tooltips)
+        public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
         {
-            base.ExModifyTooltips(tooltips);
+            ScarletSound(SoundID.DD2_MonkStaffSwing, position);
+            return base.Shoot(player, source, position, velocity, type, damage, knockback);
+        }
+        public override void HoldItem(Player player)
+        {
+            player.noKnockback = true;
+            player.AddBuff(BuffType<DivineKillerBuff>(), 2);
+            if (player.HasProj<EndlessWarMinion>() || player.HasProj<EndlessWarSmasher>() || player.HasProj<EndlessWarHeavySmasher>())
+                return;
+            int projDamage = (int)player.GetTotalDamage(Item.DamageType).ApplyTo(Item.damage);
+            Projectile proj = Projectile.NewProjectileDirect(player.GetSource_ItemUse(Item), player.Center, Vector2.Zero, ProjectileType<EndlessWarMinion>(), projDamage, Item.knockBack, player.whoAmI);
+            proj.originalDamage = projDamage;
+            proj.netUpdate = true;
         }
         public override void AddRecipes()
         {

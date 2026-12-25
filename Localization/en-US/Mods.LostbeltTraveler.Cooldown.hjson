@@ -22,3 +22,13 @@ VanguardEmblemCooldown: {
 	Description: Mods.LostbeltTraveler.Cooldown.VanguardEmblemCooldown.Description
 	DisplayName: Mods.LostbeltTraveler.Cooldown.VanguardEmblemCooldown.DisplayName
 }
+
+BattleContinueCooldown: {
+	Description: Mods.LostbeltTraveler.Cooldown.BattleContinueCooldown.Description
+	DisplayName: Mods.LostbeltTraveler.Cooldown.BattleContinueCooldown.DisplayName
+}
+
+RocketCharmCooldown: {
+	Description: Mods.LostbeltTraveler.Cooldown.RocketCharmCooldown.Description
+	DisplayName: Mods.LostbeltTraveler.Cooldown.RocketCharmCooldown.DisplayName
+}

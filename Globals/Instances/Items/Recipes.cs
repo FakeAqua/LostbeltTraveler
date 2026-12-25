@@ -7,7 +7,6 @@ using ContinentOfJourney.Tiles;
 using LostbeltTraveler.Items.Accessories;
 using LostbeltTraveler.Items.Materials;
 using LostbeltTraveler.Items.Useables;
-using LostbeltTraveler.Items.Weapons.Executor.Assistance;
 using LostbeltTraveler.Items.Weapons.Executor.Thrown;
 using LostbeltTraveler.Items.Weapons.Melee;
 using Terraria;

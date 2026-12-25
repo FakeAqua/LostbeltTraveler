@@ -20,7 +20,7 @@ namespace LostbeltTraveler.Projs.Executor.Firearm
         public override void ExSD()
         {
             Projectile.MaxUpdates = 2;
-            Projectile.SetupImmnuity(30 * Projectile.MaxUpdates, ImmnuityType.Static);
+            Projectile.SetupImmnuity(30, ImmnuityType.Static);
             Projectile.penetrate = -1;
             Projectile.width = Projectile.height = 4;
             Projectile.timeLeft = GetSeconds(10) ^ Projectile.MaxUpdates;

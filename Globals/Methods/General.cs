@@ -17,6 +17,16 @@ namespace LostbeltTraveler.Globals.Methods
         public static LostbeltGlobalProjs Lostbelt(this Projectile proj) => proj.GetGlobalProjectile<LostbeltGlobalProjs>();
         public static LostbeltGlobalNPCs Lostbelt(this NPC npc) => npc.GetGlobalNPC<LostbeltGlobalNPCs>();
         public static LostbeltGlobalItems Lostbelt(this Item item) => item.GetGlobalItem<LostbeltGlobalItems>();
+        public static void SetUpStatusBuff(this ModBuff buff, bool showOnPanel = false)
+        {
+            Main.debuff[buff.Type] = true;
+            Main.buffNoTimeDisplay[buff.Type] = true;
+            ScarletBuffIDSets.IsStatueBuff[buff.Type] = true;
+            if (showOnPanel)
+            {
+                buff.GetLocalization("PanelDescription");
+            }
+        }
         public static bool OutOffScreen(Vector2 pos)
         {
             if (pos.X < Main.screenPosition.X - Main.screenWidth / 2)

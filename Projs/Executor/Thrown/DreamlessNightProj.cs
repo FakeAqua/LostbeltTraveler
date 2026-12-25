@@ -125,11 +125,18 @@ namespace LostbeltTraveler.Projs.Executor.Thrown
         {
             Projectile.velocity = (Projectile.Center - Owner.Center).ToSafeNormalize() * -12f;
             ScarletSound(LostbeltSoundAssets.Misc_KnifeToss, Projectile.Center, instances: 0, pitch: -.2f, variantType: 3);
-            for (int i = 0; i < 16; i++)
+            if (DontSpawnAdditionHammer)
             {
-                Vector2 vel = (Projectile.velocity).ToRandVelocity(ToRadians(12f), 1f, 8f);
-                Vector2 spawnPos = Projectile.Center.ToRandCirclePos(16);
-                ShadowNebula.SpawnParticle(spawnPos + vel.ToRandVelocity(ToRadians(12f), 1f, 8f), vel, Main.rand.NextFloat(0.1f, 0.135f) * 1.1f, LostbeltModAssets.Texture_WhiteCircle.Value);
+
+            }
+            else
+            {
+                for (int i = 0; i < 16; i++)
+                {
+                    Vector2 vel = (Projectile.velocity).ToRandVelocity(ToRadians(12f), 1f, 8f);
+                    Vector2 spawnPos = Projectile.Center.ToRandCirclePos(16);
+                    ShadowNebula.SpawnParticle(spawnPos + vel.ToRandVelocity(ToRadians(12f), 1f, 8f), vel, Main.rand.NextFloat(0.1f, 0.135f) * 1.1f, LostbeltModAssets.Texture_WhiteCircle.Value);
+                }
             }
         }
 
@@ -163,12 +170,21 @@ namespace LostbeltTraveler.Projs.Executor.Thrown
             bool canNotUpdate = Projectile.IsOutScreen() || (AttackType == State.Return && Main.rand.NextFloat() > Helper.GetAniProgress(0));
             if (canNotUpdate)
                 return;
-            if (Projectile.FinalUpdate())
-                new ShinyCrossStar(Projectile.Center.ToRandCirclePosEdge(25), Projectile.SafeDir() * Main.rand.NextFloat(0f, 2.1f), RandLerpColor(Color.DarkViolet, Color.Violet), 40, RandRotTwoPi, 1, 0.5f, false, 0.2f).Spawn();
-            if (Projectile.FinalUpdate())
-                new SmokeParticle(Projectile.Center.ToRandCirclePos(32), Projectile.SafeDir() * Main.rand.NextFloat(0f, 2.1f), RandLerpColor(Color.DarkViolet, Color.Black), 40, RandRotTwoPi, 1f, 0.155f, Main.rand.NextBool()).SpawnToNonPreMult();
-            if (Projectile.FinalUpdateNextBool(3))
-                new EmptyRing(Projectile.Center.ToRandCirclePos(16), Projectile.SafeDir() * Main.rand.NextFloat(0f, 2.1f), RandLerpColor(Color.DarkViolet, Color.Purple), 40, 0.2f, 1, altRing: Main.rand.NextBool()).SpawnToNonPreMult();
+            if (DontSpawnAdditionHammer)
+            {
+                if (Projectile.FinalUpdate()&&Main.rand.NextBool())
+                    new ShinyCrossStar(Projectile.Center.ToRandCirclePosEdge(25), Projectile.velocity*.9f, RandLerpColor(Color.DarkViolet, Color.Violet), 20, RandRotTwoPi, 1, 0.5f, false, 0.2f).Spawn();
+                if (Projectile.FinalUpdate()&&Main.rand.NextBool())
+                    new SmokeParticle(Projectile.Center.ToRandCirclePos(32), Projectile.velocity*.9f, RandLerpColor(Color.DarkViolet, Color.Black), 20, RandRotTwoPi, 1f, 0.155f, Main.rand.NextBool()).SpawnToNonPreMult();
+
+            }
+            else
+            {
+                if (Projectile.FinalUpdate())
+                    new ShinyCrossStar(Projectile.Center.ToRandCirclePosEdge(25), Projectile.velocity*.29f, RandLerpColor(Color.DarkViolet, Color.Violet), 20, RandRotTwoPi, 1, 0.5f, false, 0.2f).Spawn();
+                if (Projectile.FinalUpdate())
+                    new SmokeParticle(Projectile.Center.ToRandCirclePos(32), Projectile.velocity*.29f, RandLerpColor(Color.DarkViolet, Color.Black), 20, RandRotTwoPi, 1f, 0.155f, Main.rand.NextBool()).SpawnToNonPreMult();
+            }
         }
 
         public override bool? CanHitNPC(NPC target)

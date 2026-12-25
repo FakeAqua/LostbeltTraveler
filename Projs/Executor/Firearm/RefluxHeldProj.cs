@@ -55,7 +55,7 @@ namespace LostbeltTraveler.Projs.Executor.Firearm
                 proj.Lostbelt().ExecutionStrike = Projectile.Lostbelt().ExecutionStrike;
                 proj.penetrate += Projectile.Lostbelt().ExecutionStrike.ToInt();
             }
-            ScreenShakeSystem.AddScreenShakes(pos, 15, 15, -Projectile.SafeDirByRot().ToRotation(), 0, true, easingFunc: EaseOutExpo);
+            ScreenShakeSystem.AddScreenShakes(pos, 5, 5, -Projectile.SafeDirByRot().ToRotation(), 0, true, easingFunc: EaseOutExpo);
 
             pos = Projectile.Center + offset;
             //震屏，粒子特效

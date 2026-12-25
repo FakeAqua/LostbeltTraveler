@@ -64,15 +64,6 @@ namespace LostbeltTraveler.Projs.Melee
                 Projectile.timeLeft = 250;
             }
         }
-        public override bool OnTileCollide(Vector2 oldVelocity)
-        {
-            return false;
-        }
-
-        public override bool ShouldUpdatePosition()
-        {
-            return true;
-        }
         public void DrawParticle()
         {
             if (Projectile.velocity.Length() > Main.rand.NextFloat())
@@ -81,8 +72,6 @@ namespace LostbeltTraveler.Projs.Melee
                 {
                     ECSParticle.ShinyCrossStarECS(Projectile.Center.ToRandCirclePos(18f), Projectile.velocity.ToSafeNormalize() * Main.rand.NextFloat(0.1f, 1.5f), RandLerpColor(Color.SkyBlue, Color.Aquamarine), 40, 1, Projectile.scale * Main.rand.NextFloat(0.85f, 1.15f) * 0.2f, 0.2f, BlendState.Additive);
                 }
-
-
             }
             else
             {
@@ -94,14 +83,7 @@ namespace LostbeltTraveler.Projs.Melee
                 {
                     ECSParticle.ShinyCrossStarECS(Projectile.Center.ToRandCirclePos(18f), -Vector2.UnitY * Main.rand.NextFloat(0.1f, 1.5f), RandLerpColor(Color.SkyBlue, Color.Aquamarine), 40, 1, Projectile.scale * Main.rand.NextFloat(0.85f, 1.15f) * 0.2f, 0.2f, BlendState.Additive);
                 }
-
             }
-
-        }
-
-        public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
-        {
-            base.OnHitNPC(target, hit, damageDone);
         }
         public override bool? CanDamage()
         {

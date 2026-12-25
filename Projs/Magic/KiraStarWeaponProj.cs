@@ -1,16 +1,11 @@
 ﻿using LostbeltTraveler.Globals.Classes;
 using LostbeltTraveler.Globals.Database.Enums;
 using LostbeltTraveler.Items.Weapons.Magic;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 
 namespace LostbeltTraveler.Projs.Magic
 {
-    public class KiraStarWeaponProj:LostbeltProjs
+    public class KiraStarWeaponProj : LostbeltProjs
     {
         public override EnumDamageClass Category => EnumDamageClass.Magic;
         public override string Texture => GetInstance<KiraStarWeapon>().Texture;

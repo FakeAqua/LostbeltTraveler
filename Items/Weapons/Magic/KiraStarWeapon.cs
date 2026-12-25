@@ -5,7 +5,7 @@ using Terraria.ID;
 
 namespace LostbeltTraveler.Items.Weapons.Magic
 {
-    public class KiraStarWeapon:LostbeltWeapon
+    public class KiraStarWeapon : LostbeltWeapon
     {
         public override EnumDamageClass Category => EnumDamageClass.Magic;
         public override void ExSD()

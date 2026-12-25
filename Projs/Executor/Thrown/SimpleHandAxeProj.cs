@@ -30,7 +30,7 @@ namespace LostbeltTraveler.Projs.Executor.Thrown
         }
         public override void OnFirstFrame()
         {
-            ScarletSound(LostbeltSoundAssets.Misc_KnifeToss, Projectile.Center, .75f, 0, -.42f, 0.15f, 2);
+            ScarletSound(SoundID.Item1, Owner.Center);
         }
         public override bool TileCollideStyle(ref int width, ref int height, ref bool fallThrough, ref Vector2 hitboxCenterFrac)
         {
@@ -69,21 +69,15 @@ namespace LostbeltTraveler.Projs.Executor.Thrown
             if (Main.rand.NextBool())
             {
                 Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.GoldCoin);
-                d.velocity = Projectile.velocity.ToRandVelocity(ToRadians(5f), 2f) / 4f;
+                d.velocity = Projectile.velocity*.2f;
+                d.noGravity = true;
             }
             if (Main.rand.NextBool())
             {
                 Dust d = Dust.NewDustPerfect(Projectile.Center.ToRandCirclePosEdge(4f), DustID.SilverCoin, Projectile.velocity.ToRandVelocity(ToRadians(5f), 2f));
                 d.noGravity = true;
-                d.velocity = Projectile.velocity.ToRandVelocity(ToRadians(5f), 2f) / 4f;
+                d.velocity = Projectile.velocity*.2f;
                 d.scale *= 1.1f;
-            }
-            if (Main.rand.NextBool())
-            {
-                if (Projectile.velocity.LengthSquared() > Main.rand.NextFloat(10 * 10, 15 * 15))
-                    ECSParticle.LightntingGlow(Projectile.Center.ToRandCirclePosEdge(8), Projectile.velocity / 8f, RandLerpColor(Color.White, Color.DarkGoldenrod), 65, 1, .45f);
-                else
-                    new StarShape(Projectile.Center.ToRandCirclePosEdge(8f), Projectile.velocity / 8f, RandLerpColor(Color.White, Color.DarkGoldenrod), 0.45f, 40).Spawn();
             }
 
         }

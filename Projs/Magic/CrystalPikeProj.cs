@@ -60,17 +60,9 @@ namespace LostbeltTraveler.Projs.Magic
 
             Projectile.rotation = Projectile.velocity.ToRotation();
         }
-        public override void OnKill(int timeLeft)
-        {
-            base.OnKill(timeLeft);
-        }
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
-            //for(int i =0;i<4;i++)
-            {
-                ECSParticle.ShinyCrossStarSmall(Projectile.Center, Vector2.Zero, Color.CornflowerBlue, 40, 1, 0.52f);
-            }
-            base.OnHitNPC(target, hit, damageDone);
+            ECSParticle.ShinyCrossStarSmall(Projectile.Center, Vector2.Zero, Color.CornflowerBlue, 40, 1, 0.52f);
         }
         public float OverallProgress = 0;
         public BlendState BlendState => BlendState.Additive;

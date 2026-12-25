@@ -129,7 +129,6 @@ namespace LostbeltTraveler.Projs.Magic
             {
 
                 float p = Utils.GetLerpValue(0, Projectile.MaxUpdates * 50, Projectile.timeLeft, true);
-                //aniProgress = EaseOutCubic(p);
                 opacProgress = EaseInOutQuad(p);
             }
             Vector2 basePos = Projectile.Center - Main.screenPosition;

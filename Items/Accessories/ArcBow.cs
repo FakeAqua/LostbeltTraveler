@@ -21,8 +21,7 @@ namespace LostbeltTraveler.Items.Accessories
         public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(HealAmt, ConceptualBlackKey.BuffTime);
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
-            player.Lostbelt().blackKeyHeal = HealAmt;
-            player.Lostbelt().blackKeyDefenseBuff = DamageReduce;
+            //消耗魔力值提供防御端数值
             player.Lostbelt().arcBowLevel = 1;
         }
         public override void AddRecipes()

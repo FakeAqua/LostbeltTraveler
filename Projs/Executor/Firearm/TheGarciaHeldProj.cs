@@ -50,36 +50,36 @@ namespace LostbeltTraveler.Projs.Executor.Firearm
             }
             if (Projectile.Lostbelt().ExecutionStrike)
             {
-                for (int i = 0; i < 32; i++)
+                for (int i = 0; i < 24; i++)
                 {
                     Vector2 pos2 = pos.ToRandCirclePos(8);
                     Vector2 vel = Projectile.SafeDirByRot().ToRandVelocity(ToRadians(10), .1f, 18.6f);
                     float scale = Projectile.scale * Main.rand.NextFloat(.95f, 1.15f) * 0.28f;
-                    int timeLeft = Main.rand.Next(30, 45);
-                    ECSParticle.ShinyCrossStarSmall(pos2, vel, RandLerpColor(Color.LightGoldenrodYellow, Color.Gold), 45, 1, scale, Main.rand.NextFloat(-.1f, .1f));
+                    int timeLeft = Main.rand.Next(30, 45)/2;
+                    ECSParticle.ShinyCrossStarSmall(pos2, vel, RandLerpColor(Color.LightGoldenrodYellow, Color.Gold), timeLeft, 1, scale, Main.rand.NextFloat(-.1f, .1f));
                 }
-                for (int i = 0; i < 26; i++)
+                for (int i = 0; i < 12; i++)
                 {
                     bool alt = Main.rand.NextBool();
                     BlendState bs = alt ? BlendState.Additive : BlendState.AlphaBlend;
-                    ECSParticle.SmokeParticle(pos, dir.ToRandVelocity(ToRadians(10), 0.1f, 21.4f), RandLerpColor(Color.Gold, Color.LightGoldenrodYellow), Main.rand.Next(45, 65), RandRotTwoPi, 1, 0.33f * Main.rand.NextFloat(.95f, 1.25f), alt, bs);
+                    ECSParticle.SmokeParticle(pos, dir.ToRandVelocity(ToRadians(10), 0.1f, 10.4f), RandLerpColor(Color.Gold, Color.LightGoldenrodYellow), Main.rand.Next(45, 65)/2, RandRotTwoPi, 1, 0.33f * Main.rand.NextFloat(.95f, 1.25f), alt, bs);
                 }
             }
             else
             {
-                for (int i = 0; i < 28; i++)
+                for (int i = 0; i < 20; i++)
                 {
                     Vector2 pos2 = pos.ToRandCirclePos(8);
-                    Vector2 vel = Projectile.SafeDirByRot().ToRandVelocity(ToRadians(20), .1f, 10.6f);
+                    Vector2 vel = Projectile.SafeDirByRot().ToRandVelocity(ToRadians(15), .1f, 10.6f);
                     float scale = Projectile.scale * Main.rand.NextFloat(.95f, 1.15f) * 0.28f;
-                    int timeLeft = Main.rand.Next(30, 45);
-                    ECSParticle.ShinyCrossStarSmall(pos2, vel, RandLerpColor(Color.LightGoldenrodYellow, Color.Gold), timeLeft, 1, scale, Main.rand.NextFloat(-.1f, .1f));
+                    int timeLeft = Main.rand.Next(30, 45)/2;
+                    ECSParticle.ShinyCrossStarSmall(pos2, vel, RandLerpColor(Color.LightGoldenrodYellow, Color.Gold), timeLeft, 1, scale, Main.rand.NextFloat(-.01f, .01f));
                 }
-                for (int i = 0; i < 20; i++)
+                for (int i = 0; i < 10; i++)
                 {
                     bool alt = Main.rand.NextBool();
                     BlendState bs = alt ? BlendState.Additive : BlendState.AlphaBlend;
-                    ECSParticle.SmokeParticle(pos, dir.ToRandVelocity(ToRadians(20), 0.1f, 12.4f), RandLerpColor(Color.Gold, Color.LightGoldenrodYellow), Main.rand.Next(45, 65), RandRotTwoPi, 1, 0.33f * Main.rand.NextFloat(.95f, 1.25f), alt, bs);
+                    ECSParticle.SmokeParticle(pos, dir.ToRandVelocity(ToRadians(15), 0.1f, 8.4f), RandLerpColor(Color.Gold, Color.LightGoldenrodYellow), Main.rand.Next(45, 65)/2, RandRotTwoPi, 1, 0.33f * Main.rand.NextFloat(.95f, 1.25f), alt, bs);
                 }
 
             }

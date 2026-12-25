@@ -83,6 +83,7 @@ namespace LostbeltTraveler.Projs.Executor.Firearm
             Projectile proj = Projectile.NewProjectileDirect(Owner.GetSource_ItemUse(Owner.HeldItem), pos, vel, type, damage, Projectile.knockBack, Projectile.owner);
             proj.originalDamage = Projectile.originalDamage;
             proj.Lostbelt().HasExecutionMechanic = Owner.GetInnerCooldownTime(InnerCooldownType.ContainedBlastBuff) < GetSeconds(3);
+            proj.Lostbelt().countAsFirearm = true;
             proj.ai[0] = Owner.GetInnerCooldownTime(InnerCooldownType.ContainedBlastBuff);
             if (IsBuffing)
                 proj.extraUpdates += 1;

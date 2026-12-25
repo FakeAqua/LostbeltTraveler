@@ -9,6 +9,15 @@ namespace LostbeltTraveler.Assets.Registers
         {
             return Path_Tiles + "/" + name;
         }
+        public static class NPCs
+        {
+            public static string Path_NPCs = $"LostbeltTraveler/Assets/Texture/NPCs";
+            public static readonly string Enemy = $"{Path_NPCs}/{nameof(Enemy)}/";
+            public static string Matcher(string name, string type)
+            {
+                return type + name;
+            }
+        }
         public static class Items
         {
             public static string Path_Items = $"LostbeltTraveler/Assets/Texture/Items";

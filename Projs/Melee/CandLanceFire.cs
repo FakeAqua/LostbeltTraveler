@@ -107,13 +107,6 @@ namespace LostbeltTraveler.Projs.Melee
 
         private void IgniteFire()
         {
-            //for (int i = 0; i < 3; i++)
-            //{
-            //    Vector2 dir = (Projectile.rotation).ToRotationVector2();
-            //    Vector2 xOffset = dir.RotatedBy(PiOver2) * Main.rand.NextFloat(-4f, 9f);
-            //    Vector2 spawnPos = Projectile.Center - Vector2.UnitY * 30f;
-            //    new Fire(spawnPos.ToRandCirclePos(6f), Vector2.UnitY * -Main.rand.NextFloat(0.1f,3.4f), RandLerpColor(Color.SkyBlue, Color.DeepSkyBlue), 40, dir.ToRotation(), 0.8f * Projectile.Opacity, Main.rand.NextFloat(0.08f, 0.10f) * Projectile.Opacity).Spawn();
-            //}
             //在底下用一圈圆弧粒子将其盘起来
             Dust d = Dust.NewDustPerfect(Projectile.Center + Main.rand.NextVector2Circular(10f, 10f), DustID.UnusedWhiteBluePurple);
             d.scale *= 1.7f * Projectile.Opacity;

@@ -28,11 +28,13 @@ namespace LostbeltTraveler.Globals.Instances.NPCs
         public bool foreverNightBuff = false;
         public int badLifeRegenPool = 0;
         public int cursedHeavyStack = 0;
+        public int igniteHuntwitch = 0;
         public bool inHorror = false;
         public float horrorLerp = 0;
         public float cursedLerp = 0;
         public bool inCursedHeavy = false;
         public float ParryProgress = 0;
+        public int plaguebringerMult = 0;
         public override void ResetEffects(NPC npc)
         {
             if (cursedHeavyStack != 0 && !inHorror)
@@ -48,7 +50,10 @@ namespace LostbeltTraveler.Globals.Instances.NPCs
             inCursedHeavy = false;
             refluxChain = false;
             Dialectics_Mark = false;
-
+            if (igniteHuntwitch > 0)
+                igniteHuntwitch--;
+            if (plaguebringerMult > 0)
+                plaguebringerMult--;
             if (isBeingShadowCast > 0)
                 isBeingShadowCast--;
             if (isUnderPreciousTargetCross > 0)

@@ -188,19 +188,23 @@ namespace LostbeltTraveler.Projs.Executor.Thrown
             bool isState = Owner.HasProj<MantleLayerExecution>() && Main.rand.NextBool() && (AttackType == State.Hit || AttackType == State.ReadyHeavyHit);
             if (isState)
                 return;
-            if (Projectile.FinalUpdateNextBool())
-                new SmokeParticle(Projectile.Center.ToRandCirclePos(30), -Projectile.velocity.ToRandVelocity(ToRadians(10f), 1.2f, 1.8f), RandLerpColor(Color.OrangeRed, Color.DarkGray), 40, RandRotTwoPi, 1f, Main.rand.NextFloat(0.4f, 0.8f) * 0.32f, Main.rand.NextBool()).SpawnToNonPreMult();
-            if (Projectile.FinalUpdateNextBool())
-                new SmokeParticle(Projectile.Center.ToRandCirclePos(15), -Projectile.velocity.ToRandVelocity(ToRadians(10f), 1.2f, 1.8f), RandLerpColor(Color.OrangeRed, Color.DarkGray), 40, RandRotTwoPi, 1f, Main.rand.NextFloat(0.4f, 0.8f) * 0.22f, Main.rand.NextBool()).SpawnToNonPreMult();
+            if (AttackType != State.Return)
+            {
+                if (Projectile.FinalUpdateNextBool(3))
+                    new SmokeParticle(Projectile.Center.ToRandCirclePos(30), Projectile.velocity.ToRandVelocity(ToRadians(10f), 1.2f, 1.8f), RandLerpColor(Color.OrangeRed, Color.DarkGray), 40, RandRotTwoPi, 1f, Main.rand.NextFloat(0.4f, 0.8f) * 0.32f, Main.rand.NextBool()).SpawnToNonPreMult();
+                if (Projectile.FinalUpdateNextBool(3))
+                    new SmokeParticle(Projectile.Center.ToRandCirclePos(15), Projectile.velocity.ToRandVelocity(ToRadians(10f), 1.2f, 1.8f), RandLerpColor(Color.OrangeRed, Color.DarkGray), 40, RandRotTwoPi, 1f, Main.rand.NextFloat(0.4f, 0.8f) * 0.22f, Main.rand.NextBool()).SpawnToNonPreMult();
+if (Projectile.FinalUpdateNextBool(3) && Projectile.Lostbelt().ExecutionStrike)
+                new EmptyRing(Projectile.Center.ToRandCirclePos(15), -Projectile.velocity.ToRandVelocity(ToRadians(10f), 1.2f, 1.8f), RandLerpColor(Color.OrangeRed, Color.DarkOrange), 40, Main.rand.NextFloat(0.5f, 0.8f) * 0.30f, 1f, altRing: Main.rand.NextBool()).SpawnToNonPreMult();
+
+            }
             if (Projectile.FinalUpdateNextBool())
             {
                 Dust d = Dust.NewDustPerfect(Projectile.Center.ToRandCirclePos(30), DustID.Torch);
                 d.velocity = -Projectile.velocity.ToRandVelocity(ToRadians(10f), 1.2f, 1.8f);
                 d.noGravity = false;
             }
-            if (Projectile.FinalUpdateNextBool(3) && Projectile.Lostbelt().ExecutionStrike)
-                new EmptyRing(Projectile.Center.ToRandCirclePos(15), -Projectile.velocity.ToRandVelocity(ToRadians(10f), 1.2f, 1.8f), RandLerpColor(Color.OrangeRed, Color.DarkOrange), 40, Main.rand.NextFloat(0.5f, 0.8f) * 0.30f, 1f, altRing: Main.rand.NextBool()).SpawnToNonPreMult();
-        }
+                    }
 
         public override bool OnTileCollide(Vector2 oldVelocity)
         {

@@ -1,52 +1,32 @@
 ﻿using LostbeltTraveler.Globals.Classes;
 using LostbeltTraveler.Globals.Database.Enums;
 using LostbeltTraveler.Items.Weapons.Executor.ColdSteel;
-using Terraria.ModLoader;
 
 namespace LostbeltTraveler.Projs.Executor.ColdSteel
 {
-    public class StellaHeldProj : LostbeltRangedWeaponoutClass
+    public class StellaHeldProj : LostbeltHeldProj
     {
-        public override bool IsLoadingEnabled(Mod mod)
-        {
-            return false;
-        }
-        public override EnumDamageClass Category => EnumDamageClass.Executor;
         public override string Texture => GetInstance<Stella>().Texture;
-        public override float RecoilPower => 0;
-        public override float RecoilWeaponPullbackRatios => 0;
-        public override float HoldoutDrawScale => base.HoldoutDrawScale;
-        public override Vector2 HoldoutOffset => base.HoldoutOffset;
-        public override bool HoldoutEdgeEnable => false;
-        public override int OriginalItemID => ItemType<Stella>();
-        public override int ProjExtraUpdates => 5;
-        public override void SetStaticDefaults()
-        {
-            base.SetStaticDefaults();
-        }
+        public override EnumDamageClass Category => EnumDamageClass.Executor;
         public override void ExSD()
         {
             base.ExSD();
         }
-        protected override void UpdateWeaponUsing()
+        public override void OnFirstFrame()
         {
-            base.UpdateWeaponUsing();
+            base.OnFirstFrame();
         }
-        protected override void UpdateRecoil()
+        public override void ProjAI()
         {
-
+            base.ProjAI();
         }
-        protected override void UpdateGlobalReset()
+        public override void OnKill(int timeLeft)
         {
-
+            base.OnKill(timeLeft);
         }
-        protected override void PreAttack()
+        public override bool PreDraw(ref Color lightColor)
         {
-            base.PreAttack();
-        }
-        protected override void OnAttack()
-        {
-            base.OnAttack();
+            return false;
         }
     }
 }

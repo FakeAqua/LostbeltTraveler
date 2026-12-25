@@ -27,13 +27,15 @@ namespace LostbeltTraveler.Globals.Players
                 totalRegen += ChargeFeatherFestival.LifeRegen;
             }
             lifeRegenPool += totalRegen;
-            if (lifeRegenPool > 0)
-                Player.lifeRegen += lifeRegenPool;
             if (selfPortraitType == -2)
             {
                 dotMult += Player.lifeRegen * SelfPortraitoftheHoloFace.DotDamageMult;
                 Player.lifeRegen = 0;
+                lifeRegenPool = 0;
             }
+
+            if (lifeRegenPool > 0)
+                Player.lifeRegen += lifeRegenPool;
             lifeRegenPool = 0;
         }
         public override void UpdateBadLifeRegen()

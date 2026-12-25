@@ -7,22 +7,22 @@ namespace LostbeltTraveler.Buffs.GoodBuffs
 {
     public class ArcBowBuff : ModBuff
     {
-        public override void ModifyBuffText(ref string buffName, ref string tip, ref int rare)
-        {
-            if (Main.LocalPlayer.Lostbelt().arcBowLevel > 1)
-            {
-                tip = tip.Replace("25", "50");
-            }
-        }
         public override void SetStaticDefaults()
         {
             Main.buffNoSave[Type] = true;
-            Main.debuff[Type] = true;
-            BuffID.Sets.NurseCannotRemoveDebuff[Type] = true;
             ScarletBuffIDSets.IsStatueBuff[Type] = true;
         }
         public override void Update(Player player, ref int buffIndex)
         {
+            int defense = player.Lostbelt().arcBowAdding / 10;
+            int level = player.Lostbelt().arcBowLevel;
+            if (player.HasBuff(BuffID.ManaSickness))
+            {
+                float ratios = level == 1 ? .25f : level == 2 ? .5f : .75f;
+                defense = (int)(defense * ratios);
+            }
+            player.statDefense += defense;
+
         }
     }
 }

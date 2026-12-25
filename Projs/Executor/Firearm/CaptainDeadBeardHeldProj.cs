@@ -209,6 +209,7 @@ namespace LostbeltTraveler.Projs.Executor.Firearm
             {
                 Vector2 randomVelocity = dir.RotatedByRandom(ToRadians(12.5f)) * Main.rand.NextFloat(0.88f, 1.12f);
                 Projectile proj = Projectile.NewProjectileDirect(Projectile.GetSource_FromThis(), Projectile.Center, randomVelocity * 17f, type, Projectile.originalDamage, Projectile.knockBack, Projectile.owner);
+                proj.Lostbelt().countAsFirearm = true;
                 if (i == 0)
                     proj.Lostbelt().HasExecutionMechanic = true;
             }
@@ -238,7 +239,8 @@ namespace LostbeltTraveler.Projs.Executor.Firearm
         {
             Vector2 dir = Projectile.SafeDirByRot();
             int type = ProjectileType<CaptainDeadBeardCannonRodeo>();
-            Projectile.NewProjectileDirect(Projectile.GetSource_FromThis(), Projectile.Center, dir * 15f, type, Projectile.originalDamage, Projectile.knockBack, Projectile.owner);
+            Projectile proj = Projectile.NewProjectileDirect(Projectile.GetSource_FromThis(), Projectile.Center, dir * 15f, type, Projectile.originalDamage, Projectile.knockBack, Projectile.owner);
+            proj.Lostbelt().countAsFirearm = true;
             ScarletSound(LostbeltSoundAssets.SpearofEscape_Boom, Projectile.Center, 0.350f, 0, .34f, 0.1f);
             ScarletSound(LostbeltSoundAssets.SpearofEscape_Toss, Projectile.Center, 0.350f, 0, .34f, 0.1f);
             ScreenShakeSystem.AddScreenShakes(Projectile.Center, 25, 50, RandRotTwoPi, RandRotTwoPi, true, easingFunc: EaseOutExpo);
@@ -250,7 +252,8 @@ namespace LostbeltTraveler.Projs.Executor.Firearm
             {
                 Vector2 skyPos = new Vector2(Owner.LocalMouseWorld().X + Main.rand.NextFloat(-250f, 251f), Owner.Center.Y - Main.rand.NextFloat(750f, 950f));
                 Vector2 skyVel = Vector2.UnitY.ToRandVelocity(ToRadians(5), 12f, 17f);
-                Projectile.NewProjectileDirect(Projectile.GetSource_FromThis(), skyPos, skyVel, ProjectileType<CaptainDeadBeardCannonRodeoSmall>(), Projectile.originalDamage, Projectile.knockBack, Projectile.owner);
+                Projectile proj2 = Projectile.NewProjectileDirect(Projectile.GetSource_FromThis(), skyPos, skyVel, ProjectileType<CaptainDeadBeardCannonRodeoSmall>(), Projectile.originalDamage, Projectile.knockBack, Projectile.owner);
+                proj2.Lostbelt().countAsFirearm = true;
             }
 
             for (int i = 0; i < 16; i++)
@@ -440,6 +443,5 @@ namespace LostbeltTraveler.Projs.Executor.Firearm
             SB.FastDraw(glowTex, drawPos.ToRandCirclePos(1.3f), outerColor * .75f, Projectile.rotation + rotFix, glowTex.Size() / 2f, .23f * overallScale, 0);
             SB.FastDraw(glowTex, drawPos.ToRandCirclePos(1.1f), innerColor * .75f, Projectile.rotation + rotFix, glowTex.Size() / 2f, .19f * overallScale, 0);
         }
-
     }
 }

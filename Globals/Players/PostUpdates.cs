@@ -72,7 +72,7 @@ namespace LostbeltTraveler.Globals.Players
 
 
 
-        #region PostUpdateMiscEffects 辅助方法
+        #region PostUpdateMiscEffects
         public void UpdateMiscBuff()
         {
             if (heartoftheMountain && Player.HasBuff<HeartoftheMountainBuff>())
@@ -314,6 +314,7 @@ namespace LostbeltTraveler.Globals.Players
             HandleWeaponAbility();
             HandleUseableItem();
             ResetExecutorCheck();
+            UpdateOnExecutionStrike();
             UpdateRedDragonKnight();
             UpdateSwordMark();
             UpdateTlipocaReaper();
@@ -321,7 +322,7 @@ namespace LostbeltTraveler.Globals.Players
         }
 
 
-        #region PostUpdate 辅助方法
+        #region PostUpdate
         public void UpdatePandorasBurgerCleanUp()
         {
             if (!Player.IsHolding<PandorasBurger>())
@@ -547,6 +548,22 @@ namespace LostbeltTraveler.Globals.Players
 
         public void HandleBlacKey()
         {
+            if (arcBowTrigger)
+            {
+                if (Player.statMana > 0)
+                {
+                    Player.statMana -= 5;
+                    if (Player.statMana == 0)
+                        arcBowTrigger = false;
+                    arcBowAdding += 5;
+                    Player.AddBuff(BuffType<ArcBowBuff>(), arcBowAdding);
+                }
+                if (Player.statMana < 5)
+                {
+                    arcBowTrigger = false;
+                }
+
+            }
             if (blackKeyExecutorDamageAdd != 0)
                 Player.GetDamage<ExecutorDamageClass>() += blackKeyExecutorDamageAdd;
             if (blackKeyExecutorCriticalChanceAdd != 0)

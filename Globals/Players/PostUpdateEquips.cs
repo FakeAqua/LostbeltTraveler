@@ -12,11 +12,12 @@ using LostbeltTraveler.Globals.Players.InnerCooldown.Methods;
 using LostbeltTraveler.Globals.Systems;
 using LostbeltTraveler.Items.Accessories;
 using LostbeltTraveler.Items.Armor.ExecutorVanillaHead;
+using LostbeltTraveler.Items.Armor.FloretProtectorExecutor;
 using LostbeltTraveler.Items.Armor.Reaper;
 using LostbeltTraveler.Items.Armor.SaintChurch;
 using LostbeltTraveler.Items.Useables;
-using LostbeltTraveler.Items.Weapons.Executor.Assistance;
 using LostbeltTraveler.Items.Weapons.Executor.ColdSteel;
+using LostbeltTraveler.Items.Weapons.Executor.Thrown;
 using LostbeltTraveler.Items.Weapons.Magic;
 using LostbeltTraveler.Projs.Executor.Assistance;
 using LostbeltTraveler.Projs.General;
@@ -40,6 +41,7 @@ namespace LostbeltTraveler.Globals.Players
             UpdateDesterrannacht();
             UpdateDiverArmorJellyfishSpawn();
             UpdateHeadExecutor();
+            UpdateGunwitchFirearm();
             UpdateMaidReaper();
             UpdateExecutorKnifeMark();
             UpdateShorthandFunction();
@@ -273,38 +275,35 @@ namespace LostbeltTraveler.Globals.Players
             //太阳花，已有buff
             if (protectorHerbTimerList[0] > 0)
             {
-                Player.lifeRegen += 2;
-                Player.statDefense += 10;
+                lifeRegenPool += FloretData.DaybloomExLifeRegen;
+                Player.statDefense += FloretData.DaybloomExDefense;
             }
             //月光花，已有buff
             if (protectorHerbTimerList[1] > 0)
             {
-                Player.endurance += 0.08f;
+                Player.endurance += FloretData.MoonglowExDR;
             }
             //闪耀根，已有buff
             if (protectorHerbTimerList[2] > 0)
             {
-                Player.pickSpeed -= 0.3f;
+                Player.pickSpeed -= FloretData.BlinkrootExMiningSpeed;
 
-            }
-            //水叶草，已有Buff
-            if (protectorHerbTimerList[3] > 0)
-            {
-                Player.luck += 25;
             }
             //死亡草，已有Buff
             if (protectorHerbTimerList[4] > 0)
             {
-                Player.GetDamage<ExecutorDamageClass>() += 0.10f;
-                Player.GetCritChance<ExecutorDamageClass>() += 10f;
+                Player.GetDamage<ExecutorDamageClass>() += FloretData.DeathWeedExDamage;
+                Player.GetCritChance<ExecutorDamageClass>() += FloretData.DeathWeedExCrit;
             }
             //火焰花，已有Buff
             if (protectorHerbTimerList[6] > 0)
             {
                 if (Collision.LavaCollision(Player.Center, Player.width, Player.height))
                 {
-                    Player.GetDamage<ExecutorDamageClass>() += 0.15f;
-                    Player.GetCritChance<ExecutorDamageClass>() += 15f;
+                    if (Player.miscCounter % FloretData.FireblossomRegenExFrame == 0)
+                    {
+                        Player.ScarletHeal(2);
+                    }
                 }
             }
         }
@@ -328,6 +327,36 @@ namespace LostbeltTraveler.Globals.Players
 
             }
         }
+        public void UpdateGunwitchFirearm()
+        {
+            bool canUse =gunwitch&& Player.HeldItem.IsExecutorWeapon() && Player.JustPressLeftClick() && !Player.IsInInventory() && Player.HeldItem.CheckExecuteTypes(ExecutorWeaponType.Firearm)&&!Player.HasProj<GunwitchDust>();
+            if (!canUse)
+                return;
+            int damage = (int)Player.GetTotalDamage<ExecutorDamageClass>().ApplyTo(150);
+            Vector2 dir = Player.ToMouseVector2();
+            Vector2 pos = Player.Center;
+            Vector2 particleOffset = -dir * 60;
+                for (int i = 0; i < 16; i++)
+                {
+                    Vector2 pos2 = pos.ToRandCirclePos(8) - particleOffset;
+                    Vector2 vel = dir.ToRandVelocity(ToRadians(15), .1f, 21.6f);
+                    float scale = 1 * Main.rand.NextFloat(.95f, 1.15f) * 0.78f;
+                    ECSParticle.ShinyCrossStarECS(pos2, vel, RandLerpColor(Color.RoyalBlue, Color.Pink), Main.rand.Next(30, 45), 1, scale);
+                }
+
+                for (int i = 0; i < 16; i++)
+                {
+                    bool alt = Main.rand.NextBool();
+                    BlendState bs = alt ? BlendState.Additive : BlendState.AlphaBlend;
+                    ECSParticle.SmokeParticle(pos, dir.ToRandVelocity(ToRadians(10), 0.4f, 30.4f),
+                        RandLerpColor(Color.RoyalBlue, Color.Pink), Main.rand.Next(45, 65), RandRotTwoPi, 1, 0.63f * Main.rand.NextFloat(.95f, 1.25f), alt, bs);
+                }
+
+            Projectile.NewProjectileDirect(Player.GetSource_FromThis(), Player.Center, dir * 60f, ProjectileType<GunwitchDust>(), damage, 1f, Player.whoAmI);
+
+
+        }
+
         #region 代行者的矿石套
         public void UpdateHeadExecutor()
         {

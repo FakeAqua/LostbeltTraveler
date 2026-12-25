@@ -3,7 +3,6 @@ using LostbeltTraveler.Globals.Classes;
 using System;
 using Terraria;
 using Terraria.GameContent;
-using Terraria.ID;
 
 namespace LostbeltTraveler.Projs.Pets
 {
@@ -46,7 +45,7 @@ namespace LostbeltTraveler.Projs.Pets
                 //后续改为“WorldItem”，需注意
                 foreach (var item in Main.ActiveItems)
                 {
-                    if (item.noGrabDelay == 0 && !item.beingGrabbed && Owner.CanPullItem(item, Owner.ItemSpace(item)) && ItemID.Sets.IsFood[item.type])
+                    if (item.noGrabDelay == 0 && !item.beingGrabbed && Owner.CanPullItem(item, Owner.ItemSpace(item)))
                     {
                         var dist2 = (Projectile.Center - item.Center).LengthSquared();
                         if (dist2 > dist * dist)
@@ -203,19 +202,6 @@ namespace LostbeltTraveler.Projs.Pets
 
             Main.EntitySpriteDraw(value, position, rectangle, alpha, proj.rotation, origin, proj.scale, effects);
             //这下面我们才画别的东西
-            if (CatchPosition.Equals(Vector2.Zero))
-                return false;
-            //Main.spriteBatch.EnterShaderArea();
-            //Texture2D glow = LostbeltModAssets.Particle_CrossGlow.Value;
-            //Vector2 glowPos = CatchPosition - Main.screenPosition;
-            //float scale = .26f;
-            //float opa = CatchLerp;
-
-            //Main.spriteBatch.FastDraw(glow, glowPos, Color.DarkGreen*opa, 0, glow.Size() / 2f, scale, 0);
-            //Main.spriteBatch.FastDraw(glow, glowPos, Color.LimeGreen*opa, 0, glow.Size() / 2f, scale*.98f, 0);
-            //Main.spriteBatch.FastDraw(glow, glowPos, Color.White * opa, 0, glow.Size() / 2f, scale*.95f, 0);
-            //Projectile.SetCrossStar(CatchPosition, 1.15f, 0, Color.LimeGreen*opa);
-            //Main.spriteBatch.EndShaderArea();
             return false;
         }
     }

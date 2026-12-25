@@ -24,6 +24,7 @@ namespace LostbeltTraveler.Projs.Executor.Firearm
             int type = ProjectileType<HeadsplosionBullet>();
             pos -= new Vector2(80, 0).RotatedBy(Projectile.rotation);
             Projectile proj = Projectile.NewProjectileDirect(Owner.GetSource_ItemUse(Owner.HeldItem), pos, dir * 18f, type, Projectile.originalDamage, Projectile.knockBack, Projectile.owner);
+                    proj.Lostbelt().countAsFirearm = true;
             if (Projectile.Lostbelt().ExecutionStrike)
             {
                 ScarletSound(LostbeltSoundAssets.ASMD_ExecutionFire, Projectile.Center, 0.30f, 0, .24f, 0.1f);

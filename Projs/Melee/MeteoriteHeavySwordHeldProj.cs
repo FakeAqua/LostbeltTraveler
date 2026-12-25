@@ -16,8 +16,8 @@ namespace LostbeltTraveler.Projs.Melee
     {
         public override EnumDamageClass Category => EnumDamageClass.Melee;
         public override string Texture => GetInstance<MeteoriteHeavySword>().Texture;
-        public float Width = 1.15f;
-        public float Height = 1.05f;
+        public float Width = 1.05f;
+        public float Height = 1f;
         public float TargetRotation = 0;
         public float SlashProgress => (Helper.GetAniProgress(2));
         public bool Flip = false;

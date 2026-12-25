@@ -13,6 +13,11 @@ namespace LostbeltTraveler.Globals.Methods.SideTextPanel
 {
     public static partial class SideTextPanelMethods
     {
+        public static void DrawMultipleSideTextPanel(SideTextColorData sideTextColorData, ReadOnlyCollection<TooltipLine> lines, IReadOnlyList<SideTextPanelData>[] array, int x, int y, float globalScale = .85f, int extraY = 0, bool useShinyBorder = false)
+        {
+            DrawMultipleSideTextPanel(lines, array, x, y, sideTextColorData.TitleEdgeColor, true, globalScale, sideTextColorData.BackgroundColor, sideTextColorData.BackgroundEdgeColor, sideTextColorData.TitleTextColor, extraY, useShinyBorder);
+        }
+
         /// <summary>
         /// 绘制多个侧边栏，让他们排成一块
         /// <br>这个侧边栏默认带标题，并且可以自定义标题的颜色</br>
@@ -178,6 +183,10 @@ namespace LostbeltTraveler.Globals.Methods.SideTextPanel
             return y - (int)lerpingPosY;
             //y = DrawSideTextPanelTextWithTitle(list, font, x, y, globalScale, lerpV, titleMainColor, titleEdgeColor, lengthX) + 24;
             //return y - (int)lerpingPosY;
+        }
+        public static int DrawSideTextPanelWithTitleEdge(SideTextColorData sideTextColorData, ReadOnlyCollection<TooltipLine> lines, IReadOnlyList<SideTextPanelData> list, int x, int y, float globalScale = .85f, int extraY = 0, bool useShinyBorder = false)
+        {
+            return DrawSideTextPanelWithTitleEdge(lines, list, x, y, sideTextColorData.TitleEdgeColor, true, globalScale, sideTextColorData.BackgroundColor, sideTextColorData.BackgroundEdgeColor, sideTextColorData.TitleTextColor, extraY, useShinyBorder);
         }
 
         /// <summary>
@@ -527,6 +536,8 @@ namespace LostbeltTraveler.Globals.Methods.SideTextPanel
                     {
                         name = mb.DisplayName.Value;
                         descrip = mb.Description.WithFormatArgs(args).Value;
+                        if (mb.Mod.Name == "LostbeltTraveler")
+                            descrip = mb.GetLocalization("PanelDescription").WithFormatArgs(args).Value;
                         tex = TextureAssets.Buff[mb.Type].Value;
                     }
                 }
@@ -602,8 +613,38 @@ namespace LostbeltTraveler.Globals.Methods.SideTextPanel
                 DrawSideTextPanelWithTitleEdge(lines, list, x, y, titleEdgeColor, bgC: backgroundColor, edgeC: backgroundBorderColor, useShinyBorder: true);
             else
                 DrawSideTextPanelWithTitleEdge(lines, list, x, y, titleEdgeColor);
-
         }
+        /// <summary>
+        /// 快捷注册方案
+        /// </summary>
+        /// <param name="item"></param>
+        /// <param name="lines"></param>
+        /// <param name="x"></param>
+        /// <param name="y"></param>
+        /// <param name="titleTextColor"></param>
+        /// <param name="titleEdgeColor"></param>
+        /// <param name="backgroundColor"></param>
+        /// <param name="backgroundBorderColor"></param>
+        /// <param name="modName"></param>
+        /// <param name="drawShinyTextbox"></param>
+        public static void FastSetUp(this Item item, ReadOnlyCollection<TooltipLine> lines, int x, int y, Color titleTextColor = default, Color titleEdgeColor = default, Color backgroundColor = default, Color backgroundBorderColor = default, string modName = "LostbeltTraveler", bool drawShinyTextbox = false, params object[] args)
+        {
+
+            string descrip = item.ModItem.GetLocalization("PanelTooltips").WithFormatArgs(args).Value;
+            string detailText = descrip;
+            List<SideTextPanelData> list = [];
+
+            string[] textbundle = detailText.Split('\n');
+            for (int i = 0; i < textbundle.Length; i++)
+            {
+                list.Add(new SideTextPanelData(new TooltipLine(LostbeltTraveler.Instance, "PanelDescription" + i, textbundle[i]), 1));
+            }
+            if (drawShinyTextbox)
+                DrawSideTextPanelWithTitleEdge(lines, list, x, y, titleEdgeColor, bgC: backgroundColor, edgeC: backgroundBorderColor, useShinyBorder: true);
+            else
+                DrawSideTextPanelWithTitleEdge(lines, list, x, y, titleEdgeColor);
+        }
+
 
         /// <summary>
         /// 绘制侧边栏的背景

@@ -65,27 +65,25 @@ DescriptionPaper: {
 	DisplayName: 纸条
 	Tooltip:
 		'''
-		异闻旅者对下方部分物品进行了修改以适配代行者流程：
-		[i:FloretProtectorHelmet][i:FloretProtectorChestplate][i:FloretProtectorLegs]护花员套装
-		在击败万籁携生时允许转化
-		[i:MonkBrows][i:MonkShirt][i:MonkPants]武僧盔甲/[i:MonkAltHead][i:MonkAltShirt][i:MonkAltPants]渗透忍者盔甲
-		获得代行者版本
+		感谢下载此模组！如果对模组有什么建议
+		或者遇到Bug，想与开发者交流的话可以添加QQ群：996268241
 		同时你可以按下Alt以查看鸣谢名单
 		'''
 	ThanksList:
 		'''
 		[c/CC0340:主开发人员：]
 		家养白毛小孩 - 主编程
-		Inoljw，名字，芙蕾雅 Freya - 贴图画师
+		Inoljw，名字，芙蕾雅 - 贴图画师
 		[c/BAEE1B:支援人员：]
-		樱羽一花，Demon Lilies，世纪小花 Plantare、中学生、稻染狐
-		锯角 Serrat Antler，南鸢北笙，梦山之主，依琳 Yilyn，TIM
+		樱羽一花，Demon Lilies，世纪小花，中学生，稻染狐
+		锯角，南鸢北笙，梦山之主，依琳，TIM，小凯
 		[c/B19CD9:测试人员：]
 		论时间的涟漪，Woodi Stigma，妩媚の5妹儿，步出夏门行，冰川咲
 		溯月 Shizuku
 		[c/FFC0CB:捐赠人员：]
 		巴雷难破长夜，初镜巡弱杂骸音，曦，丰川祥子，苏利，池堂爱吃糖
-		咕咕叶子，Kagura Kino，银九，林为简，星火，橘对莉，Eosia、喵
+		咕咕叶子，Kagura Kino，银九，林为简，星火，橘对莉，Eosia，喵
+		一桶诺亚酱
 		[c/AACCCC:非常感谢各位让本模组得以顺利落地并推进]
 		'''
 }
@@ -316,8 +314,10 @@ FishingPaper: {
 		因此，这里有一张指引纸条
 		在开始获得异闻旅者添加的特殊渔获之前，你需要先获得并佩戴[i:LostbeltTraveler/BitingClaw]咬合蟹爪
 		特殊渔获列表：
-		[i:LostbeltTraveler/DiverHead][i:LostbeltTraveler/DiverBody][i:LostbeltTraveler/DiverLegs]潜航员护甲，击败[i:EaterMask]世界吞噬者/[i:BrainMask]克苏鲁之脑后，于海洋钓鱼获取
 		[i:LostbeltTraveler/EnchantedSwordfish]附魔剑鱼，困难模式下，于海洋获取
+		[i:LostbeltTraveler/EnchantedReaverShark]附魔掠夺鲨，困难模式下，于海洋获取
+		[i:LostbeltTraveler/EnchantedSawtoothShark]附魔锯齿鲨，困难模式下，于海洋获取
+		[i:LostbeltTraveler/EnchantedRockfish]附魔岩石鱼，困难模式下，于海洋获取
 		[i:LostbeltTraveler/EthrealSwordfish]永恒剑鱼，击败极视钟表后，于沙漠获取
 		[i:LostbeltTraveler/LivingReaverShark]生命掠夺鲨，击败万籁携生后，于丛林获取
 		[i:LostbeltTraveler/MatterSawtoothShark]物质锯齿鲨，击败化物天匠后，于雪原获取

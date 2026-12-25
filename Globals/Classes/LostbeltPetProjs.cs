@@ -34,7 +34,9 @@ namespace LostbeltTraveler.Globals.Classes
             //SimplePetAnimation(FrameSpeed);
             PetAI();
         }
-
+        /// <summary>
+        /// 这里才是实际写宠物AI的方式
+        /// </summary>
         public virtual void PetAI()
         {
         }

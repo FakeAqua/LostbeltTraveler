@@ -267,7 +267,7 @@ namespace LostbeltTraveler.Projs.Executor.Thrown
                 StateSwitchTo(State.Strike);
                 Projectile.velocity = Vector2.UnitX * Main.rand.NextFloat(32f, 38f) * Math.Sign(Projectile.velocity.X - Owner.velocity.X);
                 ScarletSound(LostbeltSoundAssets.Smash_GroundHeavy, Projectile.Center, pitch: -.2f);
-                ScreenShakeSystem.AddScreenShakes(Projectile.Center, 30f, 40, Projectile.velocity.ToRotation(), ToRadians(30f));
+                ScreenShakeSystem.AddScreenShakes(Projectile.Center, 10f, 10, Projectile.velocity.ToRotation(), ToRadians(30f));
                 SpawnFireball(target);
                 UpdateMiscHitParticle(target.Center);
                 IsHit = false;
@@ -282,7 +282,7 @@ namespace LostbeltTraveler.Projs.Executor.Thrown
                     Helper.Progress[0] = 0;
                     HeavyStrike += 1;
                     ScarletSound(LostbeltSoundAssets.Smash_GroundHeavy, Projectile.Center, pitch: .2f);
-                    ScreenShakeSystem.AddScreenShakes(Projectile.Center, 40f, 40, Projectile.velocity.ToRotation(), ToRadians(20f));
+                    ScreenShakeSystem.AddScreenShakes(Projectile.Center, 10f, 10, Projectile.velocity.ToRotation(), ToRadians(20f));
                 }
                 else
                 {
@@ -290,7 +290,7 @@ namespace LostbeltTraveler.Projs.Executor.Thrown
                     Projectile.velocity = (Projectile.velocity).RotatedBy(ToRadians(20)).ToSafeNormalize() * speed;
                     StateSwitchTo(State.Return);
                     ScarletSound(LostbeltSoundAssets.Smash_GroundHeavy, Projectile.Center, pitch: .4f);
-                    ScreenShakeSystem.AddScreenShakes(Projectile.Center, 40f, 40, Projectile.velocity.ToRotation(), ToRadians(10f));
+                    ScreenShakeSystem.AddScreenShakes(Projectile.Center, 10f, 10, Projectile.velocity.ToRotation(), ToRadians(10f));
                 }
                 SpawnFireball(target);
                 UpdateMiscHitParticle(target.Center);

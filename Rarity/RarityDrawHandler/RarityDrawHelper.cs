@@ -152,6 +152,15 @@ namespace LostbeltTraveler.Rarity.RarityDrawHandler
                 case ShinyRarityType.Hallowed:
                     HallowedRarity.DrawItemName(tooltipLine);
                     break;
+                case ShinyRarityType.VortexFance:
+                    break;
+                case ShinyRarityType.StardustFancy:
+                    StardustFancyText.DrawFlavor(tooltipLine);
+                    break;
+                case ShinyRarityType.Gunwitch:
+                    break;
+                case ShinyRarityType.Final:
+                    break;
             }
         }
         public static void UpdateItemNameParticle(DrawableTooltipLine tooltipLine, ShinyRarityType type)
