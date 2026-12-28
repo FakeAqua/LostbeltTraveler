@@ -432,3 +432,8 @@ FrostMoonShuriken: {
 	DisplayName: Frost Moon Shuriken
 	Tooltip: ""
 }
+
+ReceptiveVirtue: {
+	DisplayName: Receptive Virtue
+	Tooltip: ""
+}

@@ -1,4 +1,5 @@
 ﻿using LostbeltTraveler.Globals.Configs;
+using LostbeltTraveler.Globals.Database.Interfaces;
 using System;
 using Terraria;
 using Terraria.GameContent;
@@ -10,11 +11,32 @@ namespace LostbeltTraveler.Globals.Instances.Items
     {
         public override bool PreDrawInInventory(Item item, SpriteBatch spriteBatch, Vector2 position, Rectangle frame, Color drawColor, Color itemColor, Vector2 origin, float scale)
         {
+            if(item.ModItem is not null && item.ModItem is IOverrideInventoryDraw i)
+            {
+                return false;
+            }
+            if (overrideVanillaInventoryDraw)
+            {
+                return false;
+            }
             return true;
         }
         public override void PostDrawInInventory(Item item, SpriteBatch spriteBatch, Vector2 position, Rectangle frame, Color drawColor, Color itemColor, Vector2 origin, float scale)
         {
             DrawSpecialIconDisplay(item, spriteBatch, position);
+            if(item.ModItem is not null && item.ModItem is IOverrideInventoryDraw inventoryDraw)
+            {
+Texture2D tex = TextureAssets.Item[item.type].Value;
+                spriteBatch.Draw(tex, position, frame, drawColor, inventoryDraw.OverrideRotation, origin, scale * inventoryDraw.OverrideScale, 0, 0);
+            }
+            if (overrideVanillaInventoryDraw)
+            {
+                //spriteBatch.EnterHudArea(BlendState.AlphaBlend, SamplerState.PointClamp);
+                Texture2D tex = TextureAssets.Item[item.type].Value;
+                spriteBatch.Draw(tex, position, frame, drawColor, overrideDrawRotation, origin, scale * overrideScale, 0, 0);
+                //spriteBatch.EndHudArea();
+            }
+
             if (LostbeltConfigClient.Instance.DrawIcon && CanDrawGhost && (tintIconDrawLerp) <= .98f)
             {
                 Vector2 iconPosition = position + new Vector2(15f * Main.inventoryScale, 15f * Main.inventoryScale);

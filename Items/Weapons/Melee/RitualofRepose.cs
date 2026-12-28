@@ -50,13 +50,12 @@ namespace LostbeltTraveler.Items.Weapons.Melee
         {
             player.longInvince = true;
             player.AddBuff(BuffType<DivineKillerBuff>(), 2);
-            ScreenDarknessSystem.AddScreenDarkness(0.80f, 10, 2, 5, player, easeOut: EaseInCubic, holdCondition: () => Main.LocalPlayer.IsHolding(Type));
             if (!player.IsOwnerSide())
                 return;
             if (player.HasProj(Item.shoot) || player.HasProj<RitualofReposeRest>())
                 return;
             int dmg = (int)player.GetTotalDamage<MeleeDamageClass>().ApplyTo(Item.damage);
-            Projectile proj = Projectile.NewProjectileDirect(player.GetSource_ItemUse(Item), player.MountedCenter, Vector2.Zero, Item.shoot, dmg, Item.knockBack, player.whoAmI);
+            Projectile.NewProjectileDirect(player.GetSource_ItemUse(Item), player.MountedCenter, Vector2.Zero, Item.shoot, dmg, Item.knockBack, player.whoAmI);
 
         }
         public override void AddRecipes()

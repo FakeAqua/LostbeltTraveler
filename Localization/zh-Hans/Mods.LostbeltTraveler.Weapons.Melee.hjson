@@ -449,3 +449,13 @@ FrostMoonShuriken: {
 	// DisplayName: Frost Moon Shuriken
 	// Tooltip: ""
 }
+
+ReceptiveVirtue: {
+	DisplayName: 厚德载物
+	Tooltip:
+		'''
+		手持时提供[ScarletBuff/LostbeltTraveler/DivineKillerBuff]
+		攻击无视敌人防御力
+		“海纳百川”
+		'''
+}

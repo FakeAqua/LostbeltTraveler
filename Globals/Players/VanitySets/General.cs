@@ -56,6 +56,11 @@ namespace LostbeltTraveler.Globals.Players.VanitySets
             "arisu",
             "AL-IS"
         ];
+        public List<string> NitsaName =
+        [
+            "妮夏",
+            "Nitsa"
+        ];
 
 
         public int accVanityID = -1;
@@ -66,6 +71,7 @@ namespace LostbeltTraveler.Globals.Players.VanitySets
         public bool keiVanity = false;
         public bool arisuVanity = false;
         public bool mollyVanity = false;
+        public bool nitsaVanity = false;
         public override void ResetEffects()
         {
             accVanityID = -1;
@@ -78,7 +84,8 @@ namespace LostbeltTraveler.Globals.Players.VanitySets
             nameof(lacrimosaVanity),
             nameof(arisuVanity),
             nameof(keiVanity),
-            nameof(mollyVanity)
+            nameof(mollyVanity),
+            nameof(nitsaVanity)
         };
         //这里的saveload采用了反射
         //由于进入退出游戏只会执行一次，开销问题不大
@@ -120,6 +127,7 @@ namespace LostbeltTraveler.Globals.Players.VanitySets
             GetVanityQuick(ref keiVanity, ItemType<TendouKeiItem>(), [.. KeiName]);
             GetVanityQuick(ref arisuVanity, ItemType<TendouArisuItem>(), [.. ArisuName]);
             GetVanityQuick(ref mollyVanity, ItemType<MollyItem>(), "初镜巡弱杂骸音");
+            GetVanityQuick(ref nitsaVanity, ItemType<NitsaItem>(), [.. NitsaName]);
         }
         public override void UpdateDead()
         {

@@ -1,5 +1,6 @@
 ﻿using LostbeltTraveler.Core.NetCode;
 using LostbeltTraveler.Globals.Database.IDSets;
+using LostbeltTraveler.Globals.Database.Interfaces;
 using LostbeltTraveler.Globals.Executor;
 using LostbeltTraveler.Projs.Executor.ColdSteel;
 using Terraria;
@@ -8,7 +9,7 @@ using Terraria.ID;
 
 namespace LostbeltTraveler.Items.Weapons.Executor.ColdSteel
 {
-    public class BloodMoonMachet : ExecutorWeaponClass
+    public class BloodMoonMachet : ExecutorWeaponClass, IOverrideInventoryDraw
     {
         public override int ExecutionProgress => 20;
         public override ExecutorWeaponType ExecutorWeaponType => ExecutorWeaponType.ColdSteel;

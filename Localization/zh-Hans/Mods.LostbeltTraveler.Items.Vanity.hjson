@@ -81,3 +81,8 @@ TendouArisuItem: {
 	DisplayName: 蓝色科技光环
 	Tooltip: ""
 }
+
+NitsaItem: {
+	// DisplayName: Nitsa Item
+	// Tooltip: ""
+}

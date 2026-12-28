@@ -3,6 +3,7 @@ Keybinds: {
 	GenerialSkillKeybind.DisplayName: Generial Skill Keybind
 	ParryActionKeybind.DisplayName: Parry Action Keybind
 	DashKeybind.DisplayName: Dash Keybind
+	InspectionKeybind.DisplayName: Inspection Keybind
 }
 
 Items: {
@@ -38,4 +39,10 @@ Projectiles: {
 	TechBladeLaser.DisplayName: Tech Blade Laser
 }
 
-Projs.Enemy.SuicideKnifeInvisProj.DisplayName: Suicide Knife Invis Proj
+Projs: {
+	Enemy: {
+		SuicideKnifeInvisProj.DisplayName: Suicide Knife Invis Proj
+		GazerBomb.DisplayName: Gazer Bomb
+		GazerLaser.DisplayName: Gazer Laser
+	}
+}

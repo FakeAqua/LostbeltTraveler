@@ -203,20 +203,21 @@ namespace LostbeltTraveler.Globals.Methods
         private static readonly Func<string, string, string, TooltipLine> CreateLineFunc = BuildFactory();
         private static Func<string, string, string, TooltipLine> BuildFactory()
         {
-            ConstructorInfo ctor = typeof(TooltipLine).GetConstructor(BindingFlags.NonPublic | BindingFlags.Instance,
-                null, [typeof(string), typeof(string), typeof(string)], null);
+            //todo：我不确定未来这里会不会改为public，现在是默认其为非公开，如果之后公开了这段那就不需要将这里反射
+            ConstructorInfo ctor = typeof(TooltipLine).GetConstructor(BindingFlags.NonPublic | BindingFlags.Instance,null,
+                [typeof(string), typeof(string), typeof(string)], null);
 
-            //todo：我不确定未来这里会不会改为public，现在是默认其为internal
-            ParameterExpression a = Expression.Parameter(typeof(string), "mod");
-            ParameterExpression b = Expression.Parameter(typeof(string), "name");
-            ParameterExpression c = Expression.Parameter(typeof(string), "text");
+            ParameterExpression mod = Expression.Parameter(typeof(string), "mod");
+            ParameterExpression name = Expression.Parameter(typeof(string), "name");
+            ParameterExpression text = Expression.Parameter(typeof(string), "text");
             //返回我们需要的反射构造
-            return Expression.Lambda<Func<string, string, string, TooltipLine>>(Expression.New(ctor, a, b, c), a, b, c).Compile();
+            return Expression.Lambda<Func<string, string, string, TooltipLine>>(Expression.New(ctor, mod, name, text), mod, name, text).Compile();
         }
 
         /// <summary>
         /// 创建来自于原版内容的工具方法
         /// 这个才是我们会公开的内容
+        /// <br>这一段用于注册标记为"Terraria"的原版TooltipLine</br>
         /// </summary>
         /// <param name="name"></param>
         /// <param name="text"></param>

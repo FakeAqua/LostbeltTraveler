@@ -5,6 +5,7 @@ using LostbeltTraveler.Core.Cooldowns;
 using LostbeltTraveler.Core.NetCode;
 using LostbeltTraveler.Core.ParticleECS;
 using LostbeltTraveler.Globals.Graphics.Particles;
+using LostbeltTraveler.Globals.Keybinds;
 using LostbeltTraveler.Items.Accessories;
 using LostbeltTraveler.Projs.General;
 using Terraria;
@@ -16,8 +17,20 @@ namespace LostbeltTraveler.Globals.Players
 {
     public partial class LostbeltPlayer : ModPlayer
     {
+        public bool IsInsecpting = false;
+        public int InsecptingItemID = 0;
         public override void ProcessTriggers(TriggersSet triggersSet)
         {
+            if(LostbeltKeybinds.InspectionKeybind.JustPressed&&!IsInsecpting&&!LostbeltKeybinds.InspectionKeybind.JustReleased&&Player.IsInInventory()&&Main.HoverItem.IsLegal())
+            {
+                IsInsecpting = true;
+                InsecptingItemID = Main.HoverItem.type;
+            }
+            else
+            if(LostbeltKeybinds.InspectionKeybind.JustPressed&&IsInsecpting&&!LostbeltKeybinds.InspectionKeybind.JustReleased)
+            {
+                IsInsecpting = false;
+            }
             if (LostbeltNetInput.ParryCurrent)
             {
                 ParryShieldHelper();

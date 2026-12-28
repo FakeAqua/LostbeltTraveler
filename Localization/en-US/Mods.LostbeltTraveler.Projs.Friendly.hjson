@@ -522,6 +522,7 @@ Melee: {
 	FrostMoonShurikenSnow.DisplayName: Frost Moon Shuriken Snow
 	VibrantProj.DisplayName: Vibrant Proj
 	VibrantVine.DisplayName: Vibrant Vine
+	ReceptiveVirtueHeldProj.DisplayName: Receptive Virtue Held Proj
 }
 
 Pets: {

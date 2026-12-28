@@ -21,6 +21,7 @@ namespace LostbeltTraveler.Globals.Keybinds
         /// 冲刺键
         /// </summary>
         public static ModKeybind DashKeybind { get; private set; }
+        public static ModKeybind InspectionKeybind { get; private set; }
 
         public override void Load()
         {
@@ -30,6 +31,7 @@ namespace LostbeltTraveler.Globals.Keybinds
             GeneralSkillKeybind = KeybindLoader.RegisterKeybind(Mod, "GenerialSkillKeybind", "T");
             ParryActionKeybind = KeybindLoader.RegisterKeybind(Mod, "ParryActionKeybind", "F");
             DashKeybind = KeybindLoader.RegisterKeybind(Mod, "DashKeybind", "X");
+            InspectionKeybind= KeybindLoader.RegisterKeybind(Mod, "InspectionKeybind", "N");
         }
 
         // Please see ExampleMod.cs' Unload() method for a detailed explanation of the unloading process.
@@ -40,6 +42,7 @@ namespace LostbeltTraveler.Globals.Keybinds
             GeneralSkillKeybind = null;
             ParryActionKeybind = null;
             DashKeybind = null;
+            InspectionKeybind = null;
         }
     }
 }

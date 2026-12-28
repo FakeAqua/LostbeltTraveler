@@ -79,3 +79,8 @@ TendouArisuItem: {
 	DisplayName: Blue Technical Halo
 	Tooltip: ""
 }
+
+NitsaItem: {
+	DisplayName: Nitsa Item
+	Tooltip: ""
+}

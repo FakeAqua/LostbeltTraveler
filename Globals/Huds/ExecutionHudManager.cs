@@ -3,9 +3,11 @@ using LostbeltTraveler.Globals.Database.IDSets;
 using LostbeltTraveler.Globals.Database.List;
 using LostbeltTraveler.Globals.Players;
 using ReLogic.Graphics;
+using System.Collections.Generic;
 using Terraria;
 using Terraria.Graphics.Effects;
 using Terraria.ModLoader;
+using Terraria.UI;
 using Terraria.UI.Chat;
 
 namespace LostbeltTraveler.Globals.Huds
@@ -24,6 +26,7 @@ namespace LostbeltTraveler.Globals.Huds
         public LostbeltPlayer ModPlayer => LocalPlayer.Lostbelt();
         public static bool FadeInCounter = false;
         public static float GeneralOpacity = 0;
+        public Vector2 PositionOffset = Vector2.Zero;
         public static Vector2 TargetSize = new Vector2(600, 600);
         /// <summary>
         /// 仅仅用于计时
@@ -37,7 +40,6 @@ namespace LostbeltTraveler.Globals.Huds
 
         }
         public static void DrawExecutorHud(On_FilterManager.orig_EndCapture orig, FilterManager self, RenderTarget2D finalTexture, RenderTarget2D screenTarget1, RenderTarget2D screenTarget2, Color clearColor)
-
         {
             orig(self, finalTexture, screenTarget1, screenTarget2, clearColor);
             if (Main.dedServ || Main.gameMenu)
@@ -182,6 +184,26 @@ namespace LostbeltTraveler.Globals.Huds
             }
             else
                 CurExecutionCounter = 0;
+        }
+        public override void ModifyInterfaceLayers(List<GameInterfaceLayer> layers)
+        {
+            if (Main.dedServ)
+                return;
+            if (!LostbeltConfigClient.Instance.DrawExecutionCounter)
+                return;
+            int mouseIndex = layers.FindIndex(layer => layer.Name == "Vanilla: Mouse Text");
+            if (mouseIndex != -1)
+            {
+                layers.Insert(mouseIndex, new LegacyGameInterfaceLayer("LAP Focus Bar UI", delegate ()
+                {
+                    SetMouseTest();
+                    return true;
+                }, InterfaceScaleType.UI));
+            }
+        }
+        public static void SetMouseTest()
+        {
+
         }
     }
 }

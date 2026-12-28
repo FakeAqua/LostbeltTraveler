@@ -115,6 +115,26 @@ LostbeltConfigClient: {
 		Label: Draw Item Name Rarity
 		Tooltip: ""
 	}
+
+	Headers: {
+		GameEffects: Game Effects Header
+		GameHuds: Game Huds Header
+	}
+
+	ExecutionBarOffsetX: {
+		Label: Execution Bar Offset X
+		Tooltip: ""
+	}
+
+	ExecutionBarOffsetY: {
+		Label: Execution Bar Offset Y
+		Tooltip: ""
+	}
+
+	LockExecutionBarPosition: {
+		Label: Lock Execution Bar Position
+		Tooltip: ""
+	}
 }
 
 LostbeltConfigServer: {

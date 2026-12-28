@@ -10,6 +10,7 @@ namespace LostbeltTraveler.Projs.NPCs.Enemy
 {
     public class GazerLaser:LostbeltEnemyProj
     {
+        public override string Texture => LostbeltModAssets.InvisAsset.Path;
         public override void ExSD()
         {
             base.ExSD();

@@ -76,8 +76,10 @@ namespace LostbeltTraveler.Projs.Melee
             Owner.itemAnimation = 2;
             Owner.heldProj = Projectile.whoAmI;
             Projectile.position.Y += Owner.gfxOffY;
-            if (!Owner.dead && !Owner.CCed && Owner.IsHolding(ItemType<StardustGreatsword>()))
+            if (!Owner.dead && !Owner.CCed && Owner.IsHolding(ItemType<Tepeyollotl>()))
                 Projectile.timeLeft = 2;
+            else
+                Projectile.Kill();
         }
 
         public void UpdateAnimation()

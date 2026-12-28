@@ -24,6 +24,9 @@ namespace LostbeltTraveler.Globals.Instances.Items
         private int GhostFrame = 0;
         public bool EnableExecutorVersion = false;
         public bool CanDrawGhost = false;
+        public bool overrideVanillaInventoryDraw = false;
+        public float overrideDrawRotation = 0;
+        public float overrideScale = 1f;
         public int ExecutionProj = -1;
         public bool ForceAutomaticExecution = false;
         public bool NotFinished = false;

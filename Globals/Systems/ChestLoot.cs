@@ -169,13 +169,12 @@ namespace LostbeltTraveler.Globals.Systems
         {
         }
         /// <summary>
-        /// 在指定类型的箱子中放置物品（常用于世界生成时向特定箱子添加内容）
-        /// <br>让AI进行了封装</br>
+        /// 在指定类型的箱子中放置物品
         /// </summary>
-        /// <param name="chestTileFrameX">箱子的 TileFrameX 值（如 11 * 36 对应冰冻箱）</param>
-        /// <param name="itemsToPlace">要放置的物品 type 数组</param>
+        /// <param name="chestTileFrameX">箱子的TileFrameX值</param>
+        /// <param name="itemsToPlace">要放置的物品type数组</param>
         /// <param name="maxItemsToPlace">总共最多放置多少件物品</param>
-        /// <param name="skipChance">跳过某个箱子的概率（0~1，0 表示每个箱子都放）</param>
+        /// <param name="skipChance">跳过某个箱子的概率，0表示每个箱子都放</param>
         /// <returns>实际放置的物品数量</returns>
         public static int PlaceItemsInSpecificChests(int chestTileFrameX, int[] itemsToPlace, int maxItemsToPlace, float skipChance = 0.33f, ushort tileID = TileID.Containers)
         {
@@ -183,7 +182,7 @@ namespace LostbeltTraveler.Globals.Systems
                 return 0;
 
             int itemsPlaced = 0;
-            int nextItemIndex = 0; // 循环选择物品
+            int nextItemIndex = 0;
 
             for (int chestIndex = 0; chestIndex < Main.maxChests; chestIndex++)
             {
@@ -192,22 +191,19 @@ namespace LostbeltTraveler.Globals.Systems
                     continue;
 
                 Tile chestTile = Main.tile[chest.x, chest.y];
-                // 检查是否为目标箱子
                 if (chestTile.TileType == tileID && chestTile.TileFrameX == chestTileFrameX * 36)
                 {
-                    // 随机跳过（如果 skipChance > 0）
                     if (skipChance > 0f && WorldGen.genRand.NextFloat() < skipChance)
                         continue;
 
-                    // 寻找空栏位
                     for (int slot = 0; slot < Chest.maxItems; slot++)
                     {
                         if (chest.item[slot].type == ItemID.None)
                         {
                             chest.item[slot].SetDefaults(itemsToPlace[nextItemIndex]);
-                            nextItemIndex = (nextItemIndex + 1) % itemsToPlace.Length; // 循环使用物品列表
+                            nextItemIndex = (nextItemIndex + 1) % itemsToPlace.Length;
                             itemsPlaced++;
-                            break; // 一个箱子只放一件
+                            break;
                         }
                     }
 

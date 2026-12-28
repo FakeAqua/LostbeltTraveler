@@ -108,13 +108,41 @@ LostbeltConfigClient: {
 	}
 
 	UseDefaultFont: {
-		// Label: Use Default Font
-		// Tooltip: ""
+		Label: 使用原版默认字体
+		Tooltip:
+			'''
+			启用后，将会把异闻旅者内一些文本的自定义字体样式修改为原版的样式
+			默认关闭
+			'''
 	}
 
 	DrawItemNameRarity: {
-		// Label: Draw Item Name Rarity
-		// Tooltip: ""
+		Label: 热键栏绘制稀有度颜色
+		Tooltip: ""
+	}
+
+	Headers: {
+		GameEffects: 游戏设置
+		GameHuds: 界面设置
+	}
+
+	ExecutionBarOffsetX: {
+		Label: 处决进程条水平位置修正
+		Tooltip: ""
+	}
+
+	ExecutionBarOffsetY: {
+		Label: 处决进程条垂直位置修正
+		Tooltip: ""
+	}
+
+	LockExecutionBarPosition: {
+		Label: 锁定处决进程条位置
+		Tooltip:
+			'''
+			启用后锁定代行者处决进程条的位置
+			默认开启
+			'''
 	}
 }
 

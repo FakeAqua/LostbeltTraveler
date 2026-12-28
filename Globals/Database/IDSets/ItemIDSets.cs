@@ -53,8 +53,12 @@ namespace LostbeltTraveler.Globals.Database.IDSets
         /// 如果为<see langword="true"/>，将该物品标记为“武器”，使其能通过<see cref="Methods.LostbeltMethods.IsWeapon(Terraria.Item)"/>
         /// <br>对于部分具备其他非武器性质功能的物品而言可用，或者一些为饰品，但表现为武器的</br>
         /// </summary>
-
         public static bool[] CountAsWeapon = ItemID.Sets.Factory.CreateBoolSet();
+        /// <summary>
+        /// 输入对应的射弹ID，从而标记这个物品需要在检视功能内使用他的射弹贴图
+        /// </summary>
+
+        public static int[] NeedsToUseProjectileTextureInInsepction = ItemID.Sets.Factory.CreateIntSet();
         public static bool[] CountAsWings = ItemID.Sets.Factory.CreateBoolSet(
             ItemID.WingsVortex, ItemID.AngelWings, ItemID.ArkhalisWings, ItemID.WingsNebula, ItemID.WingsofEvil, ItemID.WingsSolar, ItemID.WingsStardust, ItemID.BatWings, ItemID.BeetleWings, ItemID.BeeWings, ItemID.BetsyWings,
             ItemID.BoneWings, ItemID.BoneWings, ItemID.ButterflyWings, ItemID.FoodBarbarianWings, ItemID.CenxsWings, ItemID.CreativeWings, ItemID.CrownosWings, ItemID.DemonWings, ItemID.DTownsWings, ItemID.FairyWings, ItemID.FestiveWings,
